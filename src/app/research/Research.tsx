@@ -33,6 +33,17 @@ const research: ResearchEntry[] = [
     featured: true,
   },
   {
+    id: 'nairobi-mall-owners-put-property-on-market-ksh-1-32-billion-annual-rent-2026',
+    title: "Nairobi Mall Owners Put Property on Market, Listing KSh 1.32 Billion Annual Rent",
+    excerpt: 'Institutional analysis of FAPCL Group\'s simultaneous disposition of three Nairobi shopping malls, examining the KSh 1.32 billion rent roll, the 70% vacancy signal on the largest asset, and the dual land-value and income-based valuation framework that institutional buyers must underwrite.',
+    author: getAuthor('investment'),
+    image: '/research-images/nairobi-mall-owners-put-property-on-market-2026.webp',
+    category: 'Market Intelligence',
+    date: '2026-11-24',
+    readTime: '8 min read',
+    featured: true
+},
+  {
     id: 'murivest-2026-east-africa-capital-markets-report',
     title: '2026 East Africa Capital Markets Report',
     excerpt:

@@ -1,8 +1,48 @@
 'use client';
 
+/* ─────────────────────────────────────────────────────────────────────────────
+   MURIVEST GROUP — CRE UNDERWRITING & LETTER OF INTENT TOOL (fully revised)
+
+   Design system: aligned 1:1 with the current brand revision (USA homepage,
+   About, Advisory hub + subpages, Contact) — a single self-contained client
+   component with no shared-component dependencies.
+   Fonts:   Cinzel 400 (HERO ONLY — the two tab H1s) via next/font/google.
+            The Seasons (header wordmark, metric figures, taglines, panel
+            titles) — licensed display serif by My Creative Land; NOT on
+            Google Fonts or any free CDN, so it is self-hosted via @font-face
+            with a Georgia → Times fallback stack.
+            Times New Roman (body copy, the generated LOI document, notes).
+            Jost 300/400 (chrome: labels, tabs, buttons, compliance lines)
+            via next/font/google, mounted on the root wrapper.
+   Palette: ivory #F8F7F4 · white panels · hairline #E5E2DC · ink #2C2C2C ·
+            stone #5A5A5A · bronze #8B7355 · gold #C9A87C ·
+            hero dark #17251D (quick-LOI banner, metric band, LOI preview
+            bar) · deep green #0B3D2E (primary buttons, pass states).
+   Motion:  CSS keyframes only (hero-reveal stagger, tab fade, success pop-in)
+            with a prefers-reduced-motion guard. framer-motion removed.
+   Functional logic preserved VERBATIM from the original tool: currency
+            conversion table, amortisation math, monthly operating statement,
+            deal checklist, LOI generator (LSK conditions of sale, 16
+            clauses), print/PDF window, copy-to-clipboard, POST /api/send-loi
+            with /dashboard redirect, JSON-LD structured data.
+─────────────────────────────────────────────────────────────────────────────── */
+
 import { useState, useMemo, useCallback, useId, ChangeEvent } from 'react';
-import { motion } from 'framer-motion';
+import { Cinzel, Jost } from 'next/font/google';
 import { ArrowLeft, ArrowRight, Check, Circle, CheckCircle, Printer, Copy, RefreshCw } from 'lucide-react';
+
+/* ─── FONTS (Google-hosted) ───────────────────────────────────── */
+const cinzel = Cinzel({
+  subsets: ['latin'],
+  weight: ['400'],
+  display: 'swap',
+});
+
+const jost = Jost({
+  subsets: ['latin'],
+  weight: ['300', '400'],
+  display: 'swap',
+});
 
 /* ─── Types ───────────────────────────────────────────────────────────── */
 type Currency = 'KES' | 'USD' | 'EUR' | 'GBP';
@@ -276,27 +316,71 @@ For and on behalf of ${loi.vendor || '[Vendor]'}
 Date: ____________________________`;
 }
 
-/* ─── Design tokens (shared with Contact component) ───────────────────── */
+/* ─── Component CSS (self-contained, safe to duplicate) ───────────────── */
+const TOOL_CSS = `
+@font-face {
+  font-family: 'The Seasons';
+  src: url('/fonts/TheSeasons-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'The Seasons';
+  src: url('/fonts/TheSeasons-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'The Seasons';
+  src: url('/fonts/TheSeasons-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+.seasons { font-family: 'The Seasons', Georgia, 'Times New Roman', serif; }
+.tnr { font-family: 'Times New Roman', Times, Georgia, serif; }
+@keyframes mrFadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.hero-reveal { animation: mrFadeUp .9s cubic-bezier(.25,.1,.25,1) .05s both; }
+.hero-reveal-delayed { animation: mrFadeUp .9s cubic-bezier(.25,.1,.25,1) .3s both; }
+.mr-fade { animation: mrFadeUp .7s cubic-bezier(.25,.1,.25,1) both; }
+@keyframes mrPopIn { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }
+.mr-pop-in { animation: mrPopIn .5s cubic-bezier(.25,.1,.25,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal, .hero-reveal-delayed, .mr-fade, .mr-pop-in { animation: none; }
+}`;
+
+/* ─── Design tokens ───────────────────────────────────────────────────── */
 /*  ivory #F8F7F4 · ink #2C2C2C · stone #5A5A5A · hairline #E5E2DC
-    brass #8B7355 · forest #0B3D2E                                        */
+    bronze #8B7355 · gold #C9A87C · hero dark #17251D · forest #0B3D2E      */
+const SEASONS = 'seasons'; // The Seasons display serif — see TOOL_CSS above
 const INPUT_CLS =
-  'w-full px-0 py-3 bg-transparent border-0 border-b border-[#E5E2DC] text-[#2C2C2C] font-light ' +
+  'w-full px-0 py-3 bg-transparent border-0 border-b border-[#E5E2DC] font-light text-[#2C2C2C] ' +
   'placeholder:text-[#B9B4A8] focus:border-[#8B7355] focus:outline-none transition-colors duration-300 rounded-none';
 const LABEL_CLS = 'block text-[11px] tracking-[0.2em] uppercase text-[#5A5A5A] mb-2';
 const BTN_PRIMARY =
   'inline-flex items-center justify-center gap-3 px-10 py-4 bg-[#0B3D2E] text-[#F8F7F4] text-[12px] ' +
   'tracking-[0.2em] uppercase font-medium hover:bg-[#8B7355] transition-colors duration-500 ' +
   'disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B7355]';
+const BTN_ON_DARK =
+  'inline-flex items-center justify-center gap-3 px-10 py-4 bg-[#F8F7F4] text-[#0B3D2E] text-[12px] ' +
+  'tracking-[0.2em] uppercase font-medium hover:bg-[#C9A87C] hover:text-[#17251D] transition-colors duration-500 ' +
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A87C]';
 const BTN_GHOST =
   'inline-flex items-center justify-center gap-2 px-5 py-3 border border-[#E5E2DC] text-[#2C2C2C] text-[11px] ' +
   'tracking-[0.2em] uppercase font-medium hover:border-[#8B7355] hover:text-[#8B7355] transition-colors duration-300 ' +
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B7355]';
+const BTN_GHOST_DARK =
+  'inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-white/30 text-[#F8F7F4] text-[11px] ' +
+  'tracking-[0.2em] uppercase font-medium hover:border-[#C9A87C] hover:text-[#C9A87C] transition-colors duration-300 ' +
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A87C]';
 
 /* ─── Shared components ───────────────────────────────────────────────── */
 function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
     <div className="flex items-center gap-3">
-      <div className="w-8 h-[1px] bg-[#8B7355]" />
+      <div className={`w-8 h-[1px] ${light ? 'bg-[#C9A87C]' : 'bg-[#8B7355]'}`} />
       <p className={`text-[11px] tracking-[0.4em] uppercase font-medium ${light ? 'text-[#F8F7F4]/70' : 'text-[#8B7355]'}`}>
         {children}
       </p>
@@ -351,7 +435,7 @@ function FI({ label, type = 'text', value, onChange, placeholder, note, step, mi
           </span>
         )}
       </div>
-      {note && <span className="block mt-2 text-[11px] text-[#5A5A5A] italic">{note}</span>}
+      {note && <span className="tnr block mt-2 text-[11px] text-[#5A5A5A] italic">{note}</span>}
     </div>
   );
 }
@@ -381,14 +465,14 @@ function FTA({ label, value, onChange, rows = 3, placeholder }: FTAProps) {
   );
 }
 
-/** Dark primary metric: label, large serif figure, hairline, qualifier. */
+/** Dark primary metric: label, Seasons figure, gold rule, qualifier. */
 function Metric({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <div className="px-6 py-8 md:px-8">
       <p className="text-[11px] tracking-[0.25em] uppercase text-[#F8F7F4]/60 mb-4">{label}</p>
-      <p className="font-serif text-3xl md:text-4xl text-[#F8F7F4] leading-none mb-4 break-words">{value}</p>
-      <div className="w-8 h-[1px] bg-[#8B7355] mb-3" />
-      {sub && <p className="text-[12px] text-[#F8F7F4]/60 font-light">{sub}</p>}
+      <p className="seasons text-3xl md:text-4xl text-[#F8F7F4] leading-none mb-4 break-words">{value}</p>
+      <div className="w-8 h-[1px] bg-[#C9A87C] mb-3" />
+      {sub && <p className="tnr text-[12px] text-[#F8F7F4]/60">{sub}</p>}
     </div>
   );
 }
@@ -398,8 +482,8 @@ function MCard({ label, value, sub }: { label: string; value: string; sub?: stri
   return (
     <div className="border border-[#E5E2DC] bg-white p-6">
       <p className="text-[11px] tracking-[0.2em] uppercase text-[#5A5A5A] mb-3">{label}</p>
-      <p className="font-serif text-2xl text-[#2C2C2C] leading-tight break-words">{value}</p>
-      {sub && <p className="text-[12px] text-[#5A5A5A] font-light mt-2">{sub}</p>}
+      <p className="seasons text-2xl text-[#2C2C2C] leading-tight break-words">{value}</p>
+      {sub && <p className="tnr text-[12px] text-[#5A5A5A] mt-2">{sub}</p>}
     </div>
   );
 }
@@ -551,15 +635,10 @@ export default function MurivestatUW(): React.ReactElement {
       ? 'border-[#8B7355] text-[#8B7355]'
       : 'border-transparent text-[#5A5A5A] hover:text-[#8B7355]');
 
-  const fade = {
-    initial: { opacity: 0, y: 16 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
-  };
-
   /* ── Render ─────────────────────────────────────────────────────────── */
   return (
-    <div className="min-h-screen bg-[#F8F7F4] text-[#2C2C2C] font-light antialiased text-[14px]">
+    <div className={`${jost.className} min-h-screen bg-[#F8F7F4] text-[#2C2C2C] antialiased text-[14px]`}>
+      <style dangerouslySetInnerHTML={{ __html: TOOL_CSS }} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -567,9 +646,21 @@ export default function MurivestatUW(): React.ReactElement {
 
       {/* Header */}
       <header className="sticky top-0 z-50 bg-[#F8F7F4]/95 backdrop-blur border-b border-[#E5E2DC] print:hidden">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12 lg:px-16 h-16 flex items-center gap-2 sm:gap-4">
-          <span className="font-serif text-lg sm:text-xl text-[#2C2C2C] tracking-tight">
-            Muri<span className="italic text-[#8B7355] font-light">vest</span>
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12 lg:px-16 h-16 flex items-center gap-3 sm:gap-4">
+          <span className="flex shrink-0 items-center gap-3">
+            <span className="seasons text-[17px] sm:text-[18px] leading-none tracking-[0.14em] text-[#17251D]">
+              MURIVEST
+            </span>
+            <span className="flex flex-col gap-[5px] pt-[2px]">
+              <span className="block h-px w-7 bg-[#C9A87C]" />
+              <span className="text-[8px] uppercase leading-none tracking-[0.42em] text-[#8B7355]">
+                Kenya
+              </span>
+            </span>
+          </span>
+          <span className="hidden lg:block h-4 w-px bg-[#E5E2DC]" aria-hidden="true" />
+          <span className="hidden lg:block text-[10px] uppercase tracking-[0.3em] text-[#5A5A5A]">
+            Underwriting &amp; LOI Desk
           </span>
           <nav className="ml-auto flex items-center gap-1 sm:gap-2" aria-label="Underwriting sections">
             <button className={navBtn(tab === 'uw')} onClick={() => setTab('uw')} aria-current={tab === 'uw' ? 'page' : undefined}>
@@ -579,7 +670,7 @@ export default function MurivestatUW(): React.ReactElement {
               LOI
             </button>
             <button className={`${navBtn(false)} inline-flex items-center gap-1 text-[#8B7355]`} onClick={goLOI}>
-              Skip <ArrowRight className="w-3 h-3" strokeWidth={1.25} /> LOI
+              Skip <ArrowRight className="w-3 h-3" strokeWidth={1.25} aria-hidden="true" /> LOI
             </button>
             <select
               className="ml-1 sm:ml-2 bg-transparent border-0 border-b border-[#E5E2DC] text-[11px] tracking-[0.15em] uppercase text-[#8B7355] py-2 focus:border-[#8B7355] focus:outline-none"
@@ -598,33 +689,38 @@ export default function MurivestatUW(): React.ReactElement {
       {/* ═══════════ UNDERWRITING TAB ═══════════════════════════════════ */}
       {tab === 'uw' && (
         <main className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12 lg:px-16 py-12 md:py-20">
-          <motion.div {...fade}>
+          <div className="mr-fade">
             <div className="mb-12 md:mb-16 max-w-3xl">
-              <Eyebrow>Acquisition Underwriting</Eyebrow>
-              <h1 className="mt-8 text-3xl md:text-4xl lg:text-5xl font-serif leading-[1.1] text-[#2C2C2C]">
-                Underwrite the<br />
-                <span className="italic text-[#8B7355] font-light">Acquisition</span>
+              <div className="hero-reveal">
+                <Eyebrow>Acquisition Underwriting · Investment Desk</Eyebrow>
+              </div>
+              <h1
+                className={`${cinzel.className} hero-reveal mt-8 text-3xl md:text-[2.6rem] lg:text-[3rem] leading-[1.18] tracking-[0.01em] text-[#2C2C2C]`}
+              >
+                Underwrite the Acquisition.
               </h1>
-              <div className="w-16 h-[1px] bg-[#E5E2DC] my-8" />
-              <p className="text-[15px] leading-[1.8] text-[#5A5A5A] font-light">
+              <p className={`${SEASONS} italic hero-reveal mt-5 text-xl md:text-2xl leading-snug text-[#8B7355]`}>
+                Numbers first — every assumption tested before the offer.
+              </p>
+              <p className="hero-reveal-delayed tnr mt-7 text-[15px] leading-[1.9] text-[#5A5A5A]">
                 Enter the property, financing and income assumptions. Cap rate, debt service
                 coverage and net operating income are calculated as you type.
+              </p>
+              <p className="hero-reveal-delayed mt-8 text-[10px] tracking-[0.3em] uppercase text-[#5A5A5A]">
+                Indicative analysis · Not investment, legal or tax advice · Advisory-only engagement
               </p>
             </div>
 
             {/* Quick LOI banner */}
-            <div className="bg-[#0B3D2E] text-[#F8F7F4] p-8 md:p-10 flex flex-col md:flex-row md:items-center gap-6 mb-12 print:hidden">
+            <div className="bg-[#17251D] text-[#F8F7F4] p-8 md:p-10 flex flex-col md:flex-row md:items-center gap-6 mb-12 print:hidden">
               <div className="flex-1">
-                <h2 className="font-serif text-2xl mb-2">Ready to make an offer?</h2>
-                <p className="text-[14px] leading-[1.8] text-[#F8F7F4]/70 font-light">
+                <h2 className="seasons text-2xl mb-2">Ready to make an offer?</h2>
+                <p className="tnr text-[14px] leading-[1.8] text-[#F8F7F4]/70">
                   Skip underwriting and go straight to the LOI — fill deal terms and submit instantly.
                 </p>
               </div>
-              <button
-                className="inline-flex items-center justify-center gap-3 px-10 py-4 bg-[#F8F7F4] text-[#0B3D2E] text-[12px] tracking-[0.2em] uppercase font-medium hover:bg-[#8B7355] hover:text-[#F8F7F4] transition-colors duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8F7F4]"
-                onClick={goLOI}
-              >
-                Generate LOI <ArrowRight className="w-4 h-4" strokeWidth={1.25} />
+              <button className={BTN_ON_DARK} onClick={goLOI}>
+                Generate LOI <ArrowRight className="w-4 h-4" strokeWidth={1.25} aria-hidden="true" />
               </button>
             </div>
 
@@ -664,7 +760,7 @@ export default function MurivestatUW(): React.ReactElement {
                       ].map(([label, val]) => (
                         <div key={label} className="flex justify-between mb-2 last:mb-0 text-[13px]">
                           <span className="text-[#5A5A5A]">{label}</span>
-                          <span className="font-serif text-[15px]">{val}</span>
+                          <span className="seasons text-[15px]">{val}</span>
                         </div>
                       ))}
                     </div>
@@ -700,7 +796,7 @@ export default function MurivestatUW(): React.ReactElement {
 
               {/* Right — results */}
               <div className="lg:col-span-7 lg:sticky lg:top-24">
-                <section aria-label="Key return metrics" className="bg-[#0B3D2E] grid grid-cols-2 divide-x divide-y divide-[#F8F7F4]/10 mb-6">
+                <section aria-label="Key return metrics" className="bg-[#17251D] grid grid-cols-2 divide-x divide-y divide-[#F8F7F4]/10 mb-6">
                   <Metric
                     label="Cap Rate"
                     value={fPct(c.capRate)}
@@ -752,7 +848,7 @@ export default function MurivestatUW(): React.ReactElement {
                         )}
                       </tbody>
                     </table>
-                    <p className="text-[11px] text-[#5A5A5A] italic mt-5 leading-relaxed">
+                    <p className="tnr text-[11px] text-[#5A5A5A] italic mt-5 leading-relaxed">
                       Annual NOI {fc(c.noiA)} · Annual GSI {fc(c.gsiA)} · OpEx {fc(c.opexA)}
                     </p>
                   </Panel>
@@ -762,7 +858,7 @@ export default function MurivestatUW(): React.ReactElement {
                 <Panel>
                   <div className="flex items-center justify-between mb-5">
                     <h2 className="text-[11px] tracking-[0.3em] uppercase text-[#8B7355] font-medium">Deal Checklist</h2>
-                    <span className="font-serif text-[15px] text-[#2C2C2C]">
+                    <span className="seasons text-[15px] text-[#2C2C2C]">
                       {checksOk}/{checks.length}
                     </span>
                   </div>
@@ -781,38 +877,47 @@ export default function MurivestatUW(): React.ReactElement {
                 </Panel>
 
                 <button className={`${BTN_PRIMARY} w-full`} onClick={goLOI}>
-                  Proceed to Letter of Intent <ArrowRight className="w-4 h-4" strokeWidth={1.25} />
+                  Proceed to Letter of Intent <ArrowRight className="w-4 h-4" strokeWidth={1.25} aria-hidden="true" />
                 </button>
-                <p className="text-[11px] text-[#5A5A5A] italic text-center mt-4">
-                  UW figures auto-populate the LOI. Not investment advice.
+                <p className="tnr text-[11px] text-[#5A5A5A] italic text-center mt-4">
+                  UW figures auto-populate the LOI. Indicative only — not investment, legal or tax advice.
                 </p>
               </div>
             </div>
-          </motion.div>
+          </div>
         </main>
       )}
 
       {/* ═══════════ LOI TAB ════════════════════════════════════════════ */}
       {tab === 'loi' && (
         <main className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12 lg:px-16 py-12 md:py-20" id="loi-section">
-          <motion.div {...fade}>
+          <div className="mr-fade">
             <div className="flex flex-wrap items-end justify-between gap-6 mb-12 md:mb-16">
               <div className="max-w-3xl">
-                <Eyebrow>Indicative Offer</Eyebrow>
-                <h1 className="mt-8 text-3xl md:text-4xl lg:text-5xl font-serif leading-[1.1] text-[#2C2C2C]">
-                  Letter of <span className="italic text-[#8B7355] font-light">Intent</span>
+                <div className="hero-reveal">
+                  <Eyebrow>Indicative Offer · Kenya</Eyebrow>
+                </div>
+                <h1
+                  className={`${cinzel.className} hero-reveal mt-8 text-3xl md:text-[2.6rem] lg:text-[3rem] leading-[1.18] tracking-[0.01em] text-[#2C2C2C]`}
+                >
+                  Letter of Intent.
                 </h1>
-                <div className="w-16 h-[1px] bg-[#E5E2DC] my-6" />
-                <p className="text-[15px] leading-[1.8] text-[#5A5A5A] font-light">
+                <p className={`${SEASONS} italic hero-reveal mt-5 text-xl md:text-2xl leading-snug text-[#8B7355]`}>
+                  A non-binding offer, drafted for Kenyan conveyancing.
+                </p>
+                <p className="hero-reveal-delayed tnr mt-7 text-[15px] leading-[1.9] text-[#5A5A5A]">
                   Non-binding indicative offer · LSK Conditions of Sale · Republic of Kenya
                 </p>
+                <p className="hero-reveal-delayed mt-8 text-[10px] tracking-[0.3em] uppercase text-[#5A5A5A]">
+                  Indicative only · No binding obligation until a formal Sale Agreement is executed
+                </p>
               </div>
-              <div className="flex flex-wrap gap-3 print:hidden">
+              <div className="hero-reveal-delayed flex flex-wrap gap-3 print:hidden">
                 <button className={BTN_GHOST} onClick={() => setTab('uw')}>
-                  <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.25} /> Back to UW
+                  <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.25} aria-hidden="true" /> Back to UW
                 </button>
                 <button className={BTN_GHOST} onClick={goLOI}>
-                  <RefreshCw className="w-3.5 h-3.5" strokeWidth={1.25} /> Re-sync from UW
+                  <RefreshCw className="w-3.5 h-3.5" strokeWidth={1.25} aria-hidden="true" /> Re-sync from UW
                 </button>
               </div>
             </div>
@@ -842,7 +947,7 @@ export default function MurivestatUW(): React.ReactElement {
                   {n(d.price) > 0 && (
                     <div className="border-l border-[#8B7355] pl-4 mb-6 text-[13px]">
                       <span className="text-[#5A5A5A]">Purchase Price from UW: </span>
-                      <strong className="font-serif text-[15px] font-normal">{fc(c.price)}</strong>
+                      <strong className="seasons text-[15px] font-normal">{fc(c.price)}</strong>
                       {cur !== 'KES' && (
                         <span className="text-[#5A5A5A] text-[11px]">
                           {' '}· KES {c.price.toLocaleString('en-KE')}
@@ -884,25 +989,22 @@ export default function MurivestatUW(): React.ReactElement {
               {/* Preview + submit */}
               <div className="lg:col-span-7">
                 {/* Preview bar */}
-                <div className="bg-[#0B3D2E] px-6 md:px-8 py-5 flex flex-wrap items-center justify-between gap-4 print:hidden">
+                <div className="bg-[#17251D] px-6 md:px-8 py-5 flex flex-wrap items-center justify-between gap-4 print:hidden">
                   <div>
-                    <p className="font-serif text-lg text-[#F8F7F4]">Letter of Intent</p>
+                    <p className="seasons text-lg text-[#F8F7F4]">Letter of Intent</p>
                     <p className="text-[11px] tracking-[0.2em] uppercase text-[#F8F7F4]/60 mt-1">
                       Indicative · Non-Binding · Republic of Kenya
                     </p>
                   </div>
                   <div className="flex gap-3">
-                    <button
-                      className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#F8F7F4]/30 text-[#F8F7F4] text-[11px] tracking-[0.2em] uppercase hover:border-[#F8F7F4] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8F7F4]"
-                      onClick={printLOI}
-                    >
-                      <Printer className="w-3.5 h-3.5" strokeWidth={1.25} /> Print / PDF
+                    <button className={BTN_GHOST_DARK} onClick={printLOI}>
+                      <Printer className="w-3.5 h-3.5" strokeWidth={1.25} aria-hidden="true" /> Print / PDF
                     </button>
                     <button
-                      className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#F8F7F4]/30 text-[#F8F7F4] text-[11px] tracking-[0.2em] uppercase hover:border-[#F8F7F4] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8F7F4]"
+                      className={BTN_GHOST_DARK}
                       onClick={() => navigator.clipboard?.writeText(loiText)}
                     >
-                      <Copy className="w-3.5 h-3.5" strokeWidth={1.25} /> Copy
+                      <Copy className="w-3.5 h-3.5" strokeWidth={1.25} aria-hidden="true" /> Copy
                     </button>
                   </div>
                 </div>
@@ -912,7 +1014,7 @@ export default function MurivestatUW(): React.ReactElement {
                   className="bg-white border border-[#E5E2DC] border-t-0 p-6 md:p-10 max-h-[66vh] overflow-y-auto print:max-h-none print:border-0 print:p-0"
                   aria-label="Letter of Intent preview"
                 >
-                  <pre className="font-serif text-[12px] leading-[1.9] whitespace-pre-wrap break-words text-[#2C2C2C]">
+                  <pre className="tnr text-[12px] leading-[1.9] whitespace-pre-wrap break-words text-[#2C2C2C]">
                     {loiText}
                   </pre>
                 </article>
@@ -920,9 +1022,9 @@ export default function MurivestatUW(): React.ReactElement {
                 {/* Submit panel */}
                 {!sent ? (
                   <Panel className="mt-6 print:hidden" title="Submit LOI to Murivest">
-                    <p className="text-[14px] leading-[1.8] text-[#5A5A5A] mb-6">
+                    <p className="tnr text-[14px] leading-[1.8] text-[#5A5A5A] mb-6">
                       Enter your email — the LOI is sent to{' '}
-                      <strong className="font-medium text-[#2C2C2C]">capital@murivest.com</strong> and a copy
+                      <strong className="font-bold text-[#2C2C2C]">capital@murivest.com</strong> and a copy
                       to you simultaneously.
                     </p>
                     <FI
@@ -939,40 +1041,51 @@ export default function MurivestatUW(): React.ReactElement {
                     )}
                     <button className={`${BTN_PRIMARY} w-full mt-2`} onClick={sendLOI} disabled={sending}>
                       <span>{sending ? 'Sending…' : 'Submit LOI to Murivest'}</span>
-                      {!sending && <ArrowRight className="w-4 h-4" strokeWidth={1.25} />}
+                      {!sending && <ArrowRight className="w-4 h-4" strokeWidth={1.25} aria-hidden="true" />}
                     </button>
-                    <p className="text-[11px] text-[#5A5A5A] italic text-center mt-4">
+                    <p className="tnr text-[11px] text-[#5A5A5A] italic text-center mt-4">
                       You will be redirected to your investor dashboard after submission.
                     </p>
                   </Panel>
                 ) : (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="mt-6 border border-[#E5E2DC] bg-white text-center py-16 px-6 print:hidden"
+                  <div
+                    className="mr-pop-in mt-6 border border-[#E5E2DC] bg-white text-center py-16 px-6 print:hidden"
                     role="status"
                   >
-                    <CheckCircle className="w-16 h-16 text-[#8B7355] mx-auto mb-6" strokeWidth={1} />
-                    <h2 className="text-2xl font-serif mb-4 text-[#2C2C2C]">LOI Submitted</h2>
-                    <p className="text-[15px] leading-[1.8] text-[#5A5A5A] font-light">
+                    <CheckCircle className="w-16 h-16 text-[#8B7355] mx-auto mb-6" strokeWidth={1} aria-hidden="true" />
+                    <h2 className="seasons text-2xl mb-4 text-[#2C2C2C]">LOI Submitted</h2>
+                    <p className="tnr text-[15px] leading-[1.8] text-[#5A5A5A]">
                       Your Letter of Intent has been sent to the Murivest Investment Desk and a
                       copy to{' '}
-                      <strong className="font-medium text-[#2C2C2C]">{investorEmail}</strong>.
+                      <strong className="font-bold text-[#2C2C2C]">{investorEmail}</strong>.
                       <br />Redirecting to your investor dashboard…
                     </p>
-                  </motion.div>
+                  </div>
                 )}
 
-                <p className="print:hidden text-[11px] text-[#5A5A5A] italic mt-6 leading-[1.8]">
+                <p className="print:hidden tnr text-[11px] text-[#5A5A5A] italic mt-6 leading-[1.8]">
                   This LOI is non-binding and indicative only. Prepared in accordance with LSK
                   Conditions of Sale (Kenya). Binding obligations arise only upon execution of a
                   formal Sale Agreement by both parties. Governing law: Republic of Kenya.
                 </p>
               </div>
             </div>
-          </motion.div>
+          </div>
         </main>
       )}
+
+      {/* Footer */}
+      <footer className="border-t border-[#E5E2DC] print:hidden">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12 lg:px-16 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="seasons text-[13px] tracking-[0.14em] text-[#17251D]">MURIVEST</span>
+            <span className="tnr italic text-[12px] text-[#5A5A5A]">The Concierge of Capital</span>
+          </div>
+          <p className="text-[10px] tracking-[0.25em] uppercase text-[#5A5A5A]">
+            Advisory-only engagement · capital@murivest.com · Nairobi
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }
@@ -994,7 +1107,7 @@ function StatRow({
         {dim ? `— ${label}` : label}
       </td>
       <td
-        className={`py-3 px-2 text-right font-serif tabular-nums ${
+        className={`py-3 px-2 text-right seasons tabular-nums ${
           neg ? 'text-[#9B2C2C]' : pos ? 'text-[#0B3D2E]' : ''
         }`}
       >

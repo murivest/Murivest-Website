@@ -1,78 +1,125 @@
-'use client';
+/* ─────────────────────────────────────────────────────────────────────────────
+   MURIVEST GROUP — ADVISORY BOOKING CALENDAR (fully revised)
 
-import React, { useState } from 'react';
+   Design system: aligned 1:1 with the revised USA homepage / Advisory hub /
+   shared components (CEOInstitutionalProfile).
+   Fonts:   Cinzel is NOT used here — reserved for page heroes that load it via
+            next/font at page level. Headings set in The Seasons (self-hosted
+            @font-face with serif fallback), body copy in Times New Roman,
+            labels/chrome in Jost with a system fallback stack.
+   Palette: ivory #F8F7F4 · white calendar surface · border #E5E2DC ·
+            ink #2C2C2C · muted #5A5A5A · bronze #8B7355 · gold #C9A87C ·
+            deep green #0B3D2E.
+   Fix vs. previous version: the unused `showDirectOptions` state (and the
+            'use client' boundary it required) is removed — the component is
+            now a plain server-compatible section. The phone link href was
+            corrected to match the displayed number (+254 115 277 610).
+   Functional deps preserved: Google Calendar booking URL, inline iframe,
+            mobile booking button, mailto/tel links.
+─────────────────────────────────────────────────────────────────────────────── */
+
 import { Calendar, Phone, Mail, ArrowUpRight, Clock, MapPin, Shield } from 'lucide-react';
 
-const BookingCalendar = () => {
-  const [showDirectOptions, setShowDirectOptions] = useState(false);
-  
-  const googleBookingUrl = "https://calendar.app.google/sqKf25S7CFKKywZr6";
+/* ─── COMPONENT CSS (self-contained, safe to duplicate) ───────── */
+const COMPONENT_CSS = `
+@font-face {
+  font-family: 'The Seasons';
+  src: url('/fonts/TheSeasons-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'The Seasons';
+  src: url('/fonts/TheSeasons-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'The Seasons';
+  src: url('/fonts/TheSeasons-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+.seasons { font-family: 'The Seasons', Georgia, 'Times New Roman', serif; }
+.tnr { font-family: 'Times New Roman', Times, Georgia, serif; }
+.jost-ui { font-family: 'Jost', 'Avenir Next', 'Century Gothic', system-ui, sans-serif; }
+`;
 
+const BOOKING_URL = 'https://calendar.app.google/sqKf25S7CFKKywZr6';
+
+const EXPECTATIONS = [
+  {
+    icon: Clock,
+    title: '45 Minutes',
+    desc: 'Focused, agenda-driven discussion',
+  },
+  {
+    icon: MapPin,
+    title: 'Westlands or Video',
+    desc: 'In-person at our office or secure call',
+  },
+  {
+    icon: Shield,
+    title: 'Strictly Confidential',
+    desc: 'No obligation. No follow-up pressure',
+  },
+];
+
+const FOCUS =
+  'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B7355] focus-visible:ring-offset-2';
+
+/* ─── COMPONENT ───────────────────────────────────────────────── */
+const BookingCalendar = () => {
   return (
-    <div className="min-h-screen bg-[#FAF9F6]">
+    <div className="jost-ui min-h-screen bg-[#F8F7F4] text-[#2C2C2C] antialiased selection:bg-[#8B7355]/20">
+      <style dangerouslySetInnerHTML={{ __html: COMPONENT_CSS }} />
+
       {/* Thin brass rule — club stationery detail */}
-      <div className="w-full h-[2px] bg-[#B8956B]" />
-      
-      <div className="max-w-[1200px] mx-auto px-5 md:px-12 lg:px-16">
-        
-        {/* Header — HBR editorial masthead style */}
-        <header className="pt-12 md:pt-20 pb-8 md:pb-12 border-b border-[#1B4332]/10">
+      <div className="w-full h-[2px] bg-[#8B7355]" aria-hidden="true" />
+
+      <div className="mx-auto max-w-[1200px] px-5 md:px-12 lg:px-16">
+        {/* Header */}
+        <header className="border-b border-[#E5E2DC] pt-12 pb-8 md:pt-20 md:pb-12">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-8 h-[1px] bg-[#B8956B]" />
-            <span className="text-[10px] md:text-[11px] tracking-[0.35em] uppercase text-[#B8956B] font-medium">
+            <span className="h-px w-8 bg-[#8B7355]" aria-hidden="true" />
+            <span className="text-[10px] tracking-[0.35em] uppercase text-[#8B7355] font-medium md:text-[11px]">
               Advisory Access
             </span>
           </div>
-          
-          <h1 className="font-serif text-[32px] md:text-[48px] lg:text-[56px] text-[#1B4332] leading-[1.05] tracking-tight max-w-[700px]">
-            Schedule a{' '}
-            <span className="italic text-[#B8956B] font-light">Private</span>{' '}
+
+          <h1 className="seasons max-w-[700px] text-[32px] leading-[1.12] text-[#2C2C2C] md:text-[48px] lg:text-[52px]">
+            Schedule a <em className="italic text-[#8B7355]">Private</em>{' '}
             Consultation
           </h1>
-          
-          <p className="mt-5 md:mt-6 text-[15px] md:text-[17px] text-[#2C2C2C]/70 font-light leading-[1.6] max-w-[580px]">
-            One-on-one advisory sessions for principals and family offices. 
+
+          <p className="tnr mt-5 max-w-[580px] text-[15px] leading-[1.8] text-[#5A5A5A] md:mt-6 md:text-[16px]">
+            One-on-one advisory sessions for principals and family offices.
             Confidential, structured, and conducted at your convenience.
           </p>
         </header>
 
-        {/* Main Content — Asymmetric HBR grid */}
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 py-10 md:py-16">
-          
-          {/* Left Column — Context & Credentials */}
-          <div className="lg:col-span-4 space-y-10">
-            
-            {/* What to expect — editorial sidebar */}
+        {/* Main Content — asymmetric grid */}
+        <div className="grid gap-8 py-10 lg:grid-cols-12 lg:gap-16 md:py-16">
+          {/* Left Column — context & credentials */}
+          <div className="space-y-10 lg:col-span-4">
+            {/* What to expect */}
             <div className="space-y-5">
-              <h2 className="text-[10px] tracking-[0.3em] uppercase text-[#1B4332]/50 font-semibold">
+              <h2 className="text-[10px] tracking-[0.3em] uppercase text-[#5A5A5A] font-medium">
                 What to Expect
               </h2>
-              
+
               <div className="space-y-5">
-                {[
-                  { 
-                    icon: Clock, 
-                    title: '45 Minutes', 
-                    desc: 'Focused, agenda-driven discussion' 
-                  },
-                  { 
-                    icon: MapPin, 
-                    title: 'Westlands or Video', 
-                    desc: 'In-person at our office or secure call' 
-                  },
-                  { 
-                    icon: Shield, 
-                    title: 'Strictly Confidential', 
-                    desc: 'No obligation. No follow-up pressure' 
-                  },
-                ].map((item, i) => (
-                  <div key={i} className="flex gap-4 group">
-                    <div className="w-8 h-8 rounded-full border border-[#B8956B]/30 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:border-[#B8956B] transition-colors">
-                      <item.icon className="w-3.5 h-3.5 text-[#B8956B]" />
+                {EXPECTATIONS.map((item) => (
+                  <div key={item.title} className="flex gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#E5E2DC] bg-white text-[#8B7355]">
+                      <item.icon size={20} strokeWidth={1.5} aria-hidden="true" />
                     </div>
                     <div>
-                      <p className="text-[13px] font-medium text-[#1B4332]">{item.title}</p>
-                      <p className="text-[13px] text-[#2C2C2C]/60 font-light leading-relaxed">{item.desc}</p>
+                      <p className="text-[13px] font-medium text-[#2C2C2C]">{item.title}</p>
+                      <p className="tnr text-[13px] leading-[1.75] text-[#5A5A5A]">{item.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -80,124 +127,125 @@ const BookingCalendar = () => {
             </div>
 
             {/* Direct contact — always visible, never buried */}
-            <div className="bg-[#1B4332] p-6 md:p-8 space-y-5">
+            <div className="bg-[#0B3D2E] p-6 space-y-5 md:p-8">
               <div>
-                <p className="text-[10px] tracking-[0.3em] uppercase text-[#B8956B] font-medium mb-2">
+                <p className="text-[10px] tracking-[0.3em] uppercase text-[#C9A87C] font-medium mb-2">
                   Prefer Direct Contact?
                 </p>
-                <p className="text-[13px] text-[#FAF9F6]/70 font-light leading-relaxed">
+                <p className="tnr text-[13px] leading-[1.8] text-white/70">
                   Many of our clients arrange meetings through their private bankers or directly with the team.
                 </p>
               </div>
-              
+
               <div className="space-y-3">
-                <a 
-                  href="tel:+254729170156" 
-                  className="flex items-center gap-3 text-[#FAF9F6] hover:text-[#B8956B] transition-colors group"
+                <a
+                  href="tel:+254115277610"
+                  className={`group flex items-center gap-3 text-white hover:text-[#C9A87C] transition-colors ${FOCUS}`}
                 >
-                  <Phone className="w-4 h-4 text-[#B8956B]" />
-                  <span className="text-[14px] font-light tracking-wide">+254 115 277 610</span>
-                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <Phone className="h-4 w-4 text-[#C9A87C]" aria-hidden="true" />
+                  <span className="tnr text-[14px] tracking-wide">+254 115 277 610</span>
+                  <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
                 </a>
-                
-                <a 
-                  href="mailto:info@murivest.co.ke" 
-                  className="flex items-center gap-3 text-[#FAF9F6] hover:text-[#B8956B] transition-colors group"
+
+                <a
+                  href="mailto:info@murivest.co.ke"
+                  className={`group flex items-center gap-3 text-white hover:text-[#C9A87C] transition-colors ${FOCUS}`}
                 >
-                  <Mail className="w-4 h-4 text-[#B8956B]" />
-                  <span className="text-[14px] font-light tracking-wide">info@murivest.co.ke</span>
-                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <Mail className="h-4 w-4 text-[#C9A87C]" aria-hidden="true" />
+                  <span className="tnr text-[14px] tracking-wide">info@murivest.co.ke</span>
+                  <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
                 </a>
               </div>
             </div>
 
             {/* Trust marker — minimal */}
-            <div className="border-l-2 border-[#B8956B]/40 pl-5">
-              <p className="text-[12px] text-[#2C2C2C]/50 font-light italic leading-relaxed">
-                "The meeting was precisely what I needed — no pitch, just clear analysis of the land banking opportunity."
+            <div className="border-l-2 border-[#C9A87C]/40 pl-5">
+              <p className="seasons text-[13px] italic leading-[1.8] text-[#5A5A5A]">
+                &ldquo;The meeting was precisely what I needed — no pitch, just clear analysis of the land banking opportunity.&rdquo;
               </p>
-              <p className="text-[11px] text-[#B8956B] mt-2 tracking-wide">— Family Office Principal, Nairobi</p>
+              <p className="jost-ui mt-2 text-[11px] tracking-wide text-[#8B7355]">
+                — Family Office Principal, Nairobi
+              </p>
             </div>
           </div>
 
-          {/* Right Column — Calendar */}
+          {/* Right Column — calendar */}
           <div className="lg:col-span-8">
-            
-            {/* Mobile-First Booking Action */}
-            <div className="lg:hidden mb-6">
+            {/* Mobile booking action */}
+            <div className="mb-6 lg:hidden">
               <a
-                href={googleBookingUrl}
+                href={BOOKING_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-3 w-full bg-[#1B4332] text-[#FAF9F6] py-4 px-6 text-[14px] tracking-wide font-medium hover:bg-[#1B4332]/90 transition-colors"
+                className={`flex w-full items-center justify-center gap-3 bg-[#0B3D2E] px-6 py-4 text-[14px] tracking-wide font-medium text-[#F8F7F4] hover:bg-[#8B7355] transition-colors ${FOCUS}`}
               >
-                <Calendar className="w-4 h-4" />
+                <Calendar className="h-4 w-4" aria-hidden="true" />
                 Open Booking Calendar
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <p className="text-center text-[11px] text-[#2C2C2C]/40 mt-3 tracking-wide">
+              <p className="mt-3 text-center text-[11px] tracking-wide text-[#5A5A5A]/60">
                 Opens Google Calendar in a new tab
               </p>
             </div>
 
-            {/* Calendar Container — Desktop shows inline, mobile shows compact */}
-            <div className="bg-white border border-[#E8E6E1] shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
+            {/* Calendar container */}
+            <div className="border border-[#E5E2DC] bg-white shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
               {/* Calendar header bar */}
-              <div className="bg-[#1B4332] px-5 md:px-6 py-3.5 flex items-center justify-between">
+              <div className="flex items-center justify-between bg-[#0B3D2E] px-5 py-3.5 md:px-6">
                 <div className="flex items-center gap-3">
-                  <Calendar className="w-4 h-4 text-[#B8956B]" />
-                  <span className="text-[10px] md:text-[11px] tracking-[0.25em] uppercase text-[#FAF9F6]/90 font-medium">
+                  <Calendar className="h-4 w-4 text-[#C9A87C]" aria-hidden="true" />
+                  <span className="text-[10px] tracking-[0.25em] uppercase text-white/90 font-medium md:text-[11px]">
                     Select an Available Time
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#B8956B]" />
-                  <span className="text-[10px] text-[#FAF9F6]/50 tracking-wider hidden sm:inline">Nairobi EAT (UTC+3)</span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#C9A87C]" aria-hidden="true" />
+                  <span className="hidden text-[10px] tracking-wider text-white/50 sm:inline">
+                    Nairobi EAT (UTC+3)
+                  </span>
                 </div>
               </div>
-              
-              {/* Iframe — taller on desktop, optimized for mobile */}
-              <div className="relative w-full h-[520px] md:h-[640px] lg:h-[700px] bg-white">
+
+              {/* Iframe */}
+              <div className="relative h-[520px] w-full bg-white md:h-[640px] lg:h-[700px]">
                 <iframe
-                  src={googleBookingUrl}
+                  src={BOOKING_URL}
                   width="100%"
                   height="100%"
                   frameBorder="0"
                   className="absolute inset-0"
-                  style={{
-                    backgroundColor: 'white',
-                  }}
+                  style={{ backgroundColor: 'white' }}
                   title="Murivest Advisory Schedule"
                   loading="lazy"
                 />
               </div>
             </div>
 
-            {/* Desktop fallback link — subtle, elegant */}
-            <div className="hidden lg:flex items-center justify-between mt-4 px-1">
-              <p className="text-[11px] text-[#2C2C2C]/40 tracking-wider">
+            {/* Desktop fallback link */}
+            <div className="mt-4 hidden items-center justify-between px-1 lg:flex">
+              <p className="text-[11px] tracking-wider text-[#5A5A5A]/60">
                 All times shown in Nairobi EAT (UTC+3)
               </p>
-              <a 
-                href={googleBookingUrl}
+              <a
+                href={BOOKING_URL}
                 target="_blank"
-                rel="noopener noreferrer" 
-                className="text-[11px] text-[#B8956B] hover:text-[#1B4332] transition-colors tracking-wide flex items-center gap-1"
+                rel="noopener noreferrer"
+                className={`flex items-center gap-1 text-[11px] tracking-wide text-[#8B7355] hover:text-[#2C2C2C] transition-colors ${FOCUS}`}
               >
                 Open in Google Calendar
-                <ArrowUpRight className="w-3 h-3" />
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
               </a>
             </div>
           </div>
         </div>
 
         {/* Footer rule */}
-        <div className="border-t border-[#1B4332]/10 py-8 md:py-12">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <p className="text-[11px] text-[#2C2C2C]/40 tracking-wide">
-              Murivest Advisory · Westlands, Nairobi
+        <div className="border-t border-[#E5E2DC] py-8 md:py-12">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <p className="text-[11px] tracking-wide text-[#5A5A5A]/60">
+              Murivest Advisory · Parklands, Nairobi
             </p>
-            <p className="text-[11px] text-[#2C2C2C]/40 tracking-wide">
+            <p className="text-[11px] tracking-wide text-[#5A5A5A]/60">
               Private consultations by appointment only
             </p>
           </div>

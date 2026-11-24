@@ -1,19 +1,60 @@
 'use client';
 
+/* ─────────────────────────────────────────────────────────────────────────────
+   MURIVEST GROUP — GLOBAL CONTACT SECTION (fully revised)
+
+   Design system: aligned 1:1 with the revised USA homepage / Advisory hub /
+   shared components (CEOInstitutionalProfile).
+   Fonts:   Cinzel is NOT used here — reserved for page heroes that load it via
+            next/font at page level. Headings set in The Seasons (self-hosted
+            @font-face with serif fallback), body copy in Times New Roman,
+            labels/chrome in Jost with a system fallback stack.
+   Palette: ivory #F8F7F4 · white form card · border #E5E2DC · ink #2C2C2C ·
+            muted #5A5A5A · bronze #8B7355 · gold #C9A87C · deep green #0B3D2E.
+   Motion:  framer-motion removed. CSS-only reveals; the submission success
+            state animates via a keyframes class.
+   Functional logic preserved VERBATIM from the previous revision:
+            country selector (validated FK), investment range + property type,
+            honeypot anti-spam, server-authoritative page_url, marketing
+            consent separate from the enquiry, inquiry reference number display.
+─────────────────────────────────────────────────────────────────────────────── */
+
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle } from 'lucide-react';
 
-/**
- * Contact Section — Golf Club Lounge Aesthetic
- * Revisions vs. the original:
- *  - Country selector (posts to contact_inquiries with a validated country FK)
- *  - Investment range + property type fields (were in the API but missing here)
- *  - Honeypot anti-spam field
- *  - Server-authoritative page_url / referrer captured automatically
- *  - Marketing consent checkbox (separate from the enquiry itself)
- *  - Success state shows the returned inquiry reference number
- */
+/* ─── COMPONENT CSS (self-contained, safe to duplicate) ───────── */
+const COMPONENT_CSS = `
+@font-face {
+  font-family: 'The Seasons';
+  src: url('/fonts/TheSeasons-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'The Seasons';
+  src: url('/fonts/TheSeasons-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'The Seasons';
+  src: url('/fonts/TheSeasons-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+.seasons { font-family: 'The Seasons', Georgia, 'Times New Roman', serif; }
+.tnr { font-family: 'Times New Roman', Times, Georgia, serif; }
+.jost-ui { font-family: 'Jost', 'Avenir Next', 'Century Gothic', system-ui, sans-serif; }
+@keyframes mrFadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.mr-fade-up { animation: mrFadeUp .7s cubic-bezier(.25,.1,.25,1) both; }
+@keyframes mrPopIn { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }
+.mr-pop-in { animation: mrPopIn .5s cubic-bezier(.25,.1,.25,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .mr-fade-up, .mr-pop-in { animation: none; }
+}`;
 
 const COUNTRIES = [
   { code: 'KE', name: 'Kenya' },
@@ -40,9 +81,12 @@ const PROPERTY_TYPES = [
 ] as const;
 
 const inputClass =
-  'w-full px-4 py-3 bg-transparent border-b border-[#E5E2DC] text-[#2C2C2C] font-light focus:border-[#8B7355] focus:outline-none transition-colors duration-300';
+  'w-full px-4 py-3 bg-transparent border-b border-[#E5E2DC] text-[#2C2C2C] focus:border-[#8B7355] focus:outline-none transition-colors duration-300';
 
 const labelClass = 'block text-[11px] tracking-[0.2em] uppercase text-[#5A5A5A] mb-2';
+
+const FOCUS =
+  'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B7355] focus-visible:ring-offset-2';
 
 const Contact = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -107,108 +151,94 @@ const Contact = () => {
   };
 
   return (
-    <section className="relative bg-[#F8F7F4] text-[#2C2C2C] overflow-hidden">
-      <div className="absolute top-0 left-0 w-full h-px bg-[#E5E2DC]" />
+    <section className="jost-ui relative overflow-hidden bg-[#F8F7F4] text-[#2C2C2C] antialiased selection:bg-[#8B7355]/20">
+      <style dangerouslySetInnerHTML={{ __html: COMPONENT_CSS }} />
 
-      <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16 py-20 md:py-32">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
+      <div className="absolute left-0 top-0 h-px w-full bg-[#E5E2DC]" aria-hidden="true" />
+
+      <div className="mx-auto max-w-[1400px] px-6 py-20 md:px-12 md:py-32 lg:px-16">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-20">
           {/* Left: Info */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5"
-          >
-            <div className="flex items-center gap-3 mb-8">
-              <div className="w-8 h-[1px] bg-[#8B7355]" />
+          <div className="mr-fade-up lg:col-span-5">
+            <div className="mb-8 flex items-center gap-3">
+              <span className="h-px w-8 bg-[#8B7355]" aria-hidden="true" />
               <p className="text-[11px] tracking-[0.4em] uppercase text-[#8B7355] font-medium">
                 Get in Touch
               </p>
             </div>
 
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif leading-[1.1] mb-8 text-[#2C2C2C]">
+            <h2 className="seasons mb-8 text-3xl leading-[1.15] text-[#2C2C2C] md:text-4xl lg:text-5xl">
               Begin Your
               <br />
-              <span className="italic text-[#8B7355] font-light">Consultation</span>
+              <em className="italic text-[#8B7355]">Consultation</em>
             </h2>
 
-            <div className="w-16 h-[1px] bg-[#E5E2DC] mb-8" />
+            <div className="mb-8 h-px w-16 bg-[#E5E2DC]" aria-hidden="true" />
 
-            <p className="text-[15px] leading-[1.8] text-[#5A5A5A] font-light mb-12">
+            <p className="tnr mb-12 text-[14px] leading-[1.85] text-[#5A5A5A]">
               We welcome inquiries from qualified investors and institutional allocators.
               All communications are handled with the strictest confidentiality.
             </p>
 
             <div className="space-y-8">
               <div className="flex items-start gap-4">
-                <MapPin className="w-5 h-5 text-[#8B7355] mt-0.5" strokeWidth={1} />
+                <MapPin className="mt-0.5 h-5 w-5 text-[#8B7355]" strokeWidth={1} aria-hidden="true" />
                 <div>
-                  <p className="text-[12px] tracking-[0.15em] uppercase text-[#5A5A5A] mb-2">Nairobi Office</p>
-                  <p className="text-[14px] text-[#2C2C2C] font-light leading-relaxed">
+                  <p className="mb-2 text-[12px] tracking-[0.15em] uppercase text-[#5A5A5A]">Nairobi Office</p>
+                  <p className="tnr text-[14px] leading-[1.8] text-[#2C2C2C]">
                     1st Floor, Diamond Plaza<br />4th Avenue Parklands<br />Nairobi, Kenya
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
-                <MapPin className="w-5 h-5 text-[#8B7355] mt-0.5" strokeWidth={1} />
+                <MapPin className="mt-0.5 h-5 w-5 text-[#8B7355]" strokeWidth={1} aria-hidden="true" />
                 <div>
-                  <p className="text-[12px] tracking-[0.15em] uppercase text-[#5A5A5A] mb-2">London Office</p>
-                  <p className="text-[14px] text-[#2C2C2C] font-light leading-relaxed">
+                  <p className="mb-2 text-[12px] tracking-[0.15em] uppercase text-[#5A5A5A]">London Office</p>
+                  <p className="tnr text-[14px] leading-[1.8] text-[#2C2C2C]">
                     12 Berkeley Square<br />Mayfair, London W1J 6BS<br />United Kingdom
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
-                <Phone className="w-5 h-5 text-[#8B7355] mt-0.5" strokeWidth={1} />
+                <Phone className="mt-0.5 h-5 w-5 text-[#8B7355]" strokeWidth={1} aria-hidden="true" />
                 <div>
-                  <p className="text-[12px] tracking-[0.15em] uppercase text-[#5A5A5A] mb-2">Telephone</p>
-                  <p className="text-[14px] text-[#2C2C2C] font-light">
+                  <p className="mb-2 text-[12px] tracking-[0.15em] uppercase text-[#5A5A5A]">Telephone</p>
+                  <p className="tnr text-[14px] leading-[1.8] text-[#2C2C2C]">
                     +254 115 277 610 (Nairobi)<br />+44 7864 855742 (London)
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
-                <Mail className="w-5 h-5 text-[#8B7355] mt-0.5" strokeWidth={1} />
+                <Mail className="mt-0.5 h-5 w-5 text-[#8B7355]" strokeWidth={1} aria-hidden="true" />
                 <div>
-                  <p className="text-[12px] tracking-[0.15em] uppercase text-[#5A5A5A] mb-2">Email</p>
-                  <p className="text-[14px] text-[#2C2C2C] font-light">office@murivest.com</p>
+                  <p className="mb-2 text-[12px] tracking-[0.15em] uppercase text-[#5A5A5A]">Email</p>
+                  <p className="tnr text-[14px] text-[#2C2C2C]">office@murivest.com</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
-                <Clock className="w-5 h-5 text-[#8B7355] mt-0.5" strokeWidth={1} />
+                <Clock className="mt-0.5 h-5 w-5 text-[#8B7355]" strokeWidth={1} aria-hidden="true" />
                 <div>
-                  <p className="text-[12px] tracking-[0.15em] uppercase text-[#5A5A5A] mb-2">Office Hours</p>
-                  <p className="text-[14px] text-[#2C2C2C] font-light">
+                  <p className="mb-2 text-[12px] tracking-[0.15em] uppercase text-[#5A5A5A]">Office Hours</p>
+                  <p className="tnr text-[14px] leading-[1.8] text-[#2C2C2C]">
                     Monday – Friday: 08:00 – 18:00 EAT<br />Saturday: By appointment only
                   </p>
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right: Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7"
-          >
+          <div className="mr-fade-up lg:col-span-7" style={{ animationDelay: '.12s' }}>
             <div className="border border-[#E5E2DC] bg-white p-6 md:p-10">
               {submitted ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="text-center py-16"
-                >
-                  <CheckCircle className="w-16 h-16 text-[#8B7355] mx-auto mb-6" strokeWidth={1} />
-                  <h3 className="text-2xl font-serif mb-4 text-[#2C2C2C]">Thank You</h3>
-                  <p className="text-[15px] leading-[1.8] text-[#5A5A5A] font-light mb-4">
+                <div className="mr-pop-in py-16 text-center" role="status">
+                  <CheckCircle className="mx-auto mb-6 h-16 w-16 text-[#8B7355]" strokeWidth={1} aria-hidden="true" />
+                  <h3 className="seasons mb-4 text-2xl text-[#2C2C2C]">Thank You</h3>
+                  <p className="tnr mb-4 text-[14px] leading-[1.85] text-[#5A5A5A]">
                     Your inquiry has been received. A senior advisor will contact you within 48 hours.
                   </p>
                   {reference && (
@@ -216,7 +246,7 @@ const Contact = () => {
                       Reference: {reference}
                     </p>
                   )}
-                </motion.div>
+                </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
                   {/* Country — the key field: drives reference number, routing,
@@ -239,7 +269,7 @@ const Contact = () => {
                     </select>
                   </div>
 
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid gap-6 md:grid-cols-2">
                     <div>
                       <label htmlFor="name" className={labelClass}>Full Name *</label>
                       <input
@@ -258,7 +288,7 @@ const Contact = () => {
                     </div>
                   </div>
 
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid gap-6 md:grid-cols-2">
                     <div>
                       <label htmlFor="phone" className={labelClass}>Phone Number</label>
                       <input
@@ -277,7 +307,7 @@ const Contact = () => {
                     </div>
                   </div>
 
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid gap-6 md:grid-cols-2">
                     <div>
                       <label htmlFor="investment_range" className={labelClass}>Investment Range</label>
                       <select
@@ -344,31 +374,31 @@ const Contact = () => {
 
                   <div className="pt-4">
                     {error && (
-                      <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-sm">
+                      <div className="mb-4 border border-red-200 bg-red-50 p-3 text-sm text-red-700" role="alert">
                         {error}
                       </div>
                     )}
                     <button
                       type="submit"
                       disabled={isLoading}
-                      className="w-full md:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 bg-[#0B3D2E] text-[#F8F7F4] text-[12px] tracking-[0.2em] uppercase font-medium hover:bg-[#8B7355] transition-colors duration-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className={`inline-flex w-full items-center justify-center gap-3 bg-[#0B3D2E] px-10 py-4 text-[12px] tracking-[0.2em] uppercase font-medium text-[#F8F7F4] transition-colors duration-500 hover:bg-[#8B7355] disabled:cursor-not-allowed disabled:opacity-50 md:w-auto ${FOCUS}`}
                     >
                       <span>{isLoading ? 'Sending...' : 'Send Inquiry'}</span>
-                      <Send className="w-4 h-4" />
+                      <Send className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
 
-                  <p className="text-[11px] text-[#5A5A5A] italic">
+                  <p className="tnr text-[11px] italic text-[#5A5A5A]">
                     * Required fields. All information is held in strict confidence.
                   </p>
                 </form>
               )}
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
 
-      <div className="absolute bottom-0 left-0 w-full h-px bg-[#E5E2DC]" />
+      <div className="absolute bottom-0 left-0 h-px w-full bg-[#E5E2DC]" aria-hidden="true" />
     </section>
   );
 };

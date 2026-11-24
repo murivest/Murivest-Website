@@ -1,7 +1,41 @@
-﻿import { Cinzel, Jost } from 'next/font/google';
+﻿/* ─────────────────────────────────────────────────────────────────────────────
+   MURIVEST GROUP — USA ABOUT PAGE (fully revised)
+
+   Design system: aligned 1:1 with the revised USA homepage.
+   Fonts:   Cinzel 400 (H1 / H2 / display statements & numerals)
+            + Jost 300/400 (body, labels, buttons, nav, FAQ) — via next/font.
+   Palette: hero #17251D · ivory #F8F7F4 · border #E5E2DC · ink #2C2C2C ·
+            muted #5A5A5A · bronze #8B7355 · gold #C9A87C · deep green #0B3D2E.
+   Motifs:  hairline gap-px grids · gold-rule eyebrows · hero-reveal motion ·
+            details/summary FAQ with rotating gold tick.
+─────────────────────────────────────────────────────────────────────────────── */
+
+import { Cinzel, Jost } from 'next/font/google';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import CEOInstitutionalProfile from '@/components/CEOInstitutionalProfile';
+
+/* ─── FONTS ───────────────────────────────────────────────────── */
+const cinzel = Cinzel({
+  subsets: ['latin'],
+  weight: ['400'],
+  display: 'swap',
+});
+
+const jost = Jost({
+  subsets: ['latin'],
+  weight: ['300', '400'],
+  display: 'swap',
+});
+
+/* ─── HERO MOTION (same as homepage; safe if globals.css defines it too) ─── */
+const HERO_CSS = `
+@keyframes mrFadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.hero-reveal { animation: mrFadeUp .9s cubic-bezier(.25,.1,.25,1) .05s both; }
+.hero-reveal-delayed { animation: mrFadeUp .9s cubic-bezier(.25,.1,.25,1) .3s both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal, .hero-reveal-delayed { animation: none; }
+}`;
 
 /* ─── SEO ─────────────────────────────────────────────────────── */
 const BASE = 'https://murivest.com';
@@ -9,7 +43,9 @@ const PATH = '/usa/about';
 const URL = `${BASE}${PATH}`;
 const ORG_ID = `${BASE}/#organization`;
 const WEBSITE_ID = `${BASE}/#website`;
-const LAST_REVIEWED = '2026-11-03';
+const LAST_REVIEWED = '2026-11-21';
+const HERO_IMAGE =
+  'https://images.pexels.com/photos/12589487/pexels-photo-12589487.jpeg?auto=compress&cs=tinysrgb&w=1920';
 
 const TITLE = 'Murivest USA | Institutional Commercial Real Estate Services';
 const DESCRIPTION =
@@ -37,8 +73,19 @@ export const metadata: Metadata = {
     siteName: 'Murivest Group Ltd',
     locale: 'en_US',
     type: 'website',
+    images: [
+      {
+        url: HERO_IMAGE,
+        alt: 'Murivest USA — institutional commercial real estate advisory',
+      },
+    ],
   },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [HERO_IMAGE],
+  },
   robots: {
     index: true,
     follow: true,
@@ -211,13 +258,10 @@ const RELATED = [
   { label: 'Governance & Mandate Standards', href: '/governance' },
 ];
 
-/* ─── FONTS ───────────────────────────────────────────────────── */
-const cinzel = Cinzel({ subsets: ['latin'], weight: ['400'], display: 'swap' });
-const jost = Jost({ subsets: ['latin'], weight: ['300', '400'], display: 'swap' });
-
 /* ─── SHARED STYLES ───────────────────────────────────────────── */
-const H2 = 'font-serif text-3xl md:text-4xl lg:text-[2.75rem] text-[#2C2C2C] leading-[1.1]';
-const H2_DARK = 'font-serif text-3xl md:text-4xl lg:text-[2.75rem] text-[#F8F7F4] leading-[1.1]';
+const H2 = `${cinzel.className} text-3xl md:text-4xl lg:text-[2.75rem] text-[#2C2C2C] leading-[1.15] tracking-[0.01em]`;
+const H2_DARK = `${cinzel.className} text-3xl md:text-4xl lg:text-[2.75rem] text-[#F8F7F4] leading-[1.15] tracking-[0.01em]`;
+const CARD_TITLE = 'text-[13px] tracking-[0.18em] uppercase mb-3';
 const BODY = 'text-[14px] leading-[1.9] text-[#5A5A5A] font-light';
 const SECTION_PAD = 'max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16 py-24 lg:py-36';
 const FOCUS =
@@ -274,6 +318,7 @@ const schema = {
       alternateName: ['Murivest', 'Murivest USA'],
       url: BASE,
       logo: `${BASE}/logo.png`,
+      slogan: 'The Concierge of Capital',
       foundingDate: '2025',
       description: DESCRIPTION,
       address: {
@@ -363,7 +408,12 @@ const schema = {
 /* ─── MAIN PAGE ───────────────────────────────────────────────── */
 export default function USAAboutPage() {
   return (
-    <main className="bg-[#F8F7F4] text-[#2C2C2C] antialiased selection:bg-[#8B7355]/20">
+    <main
+      className={`${jost.className} bg-[#F8F7F4] text-[#2C2C2C] antialiased selection:bg-[#8B7355]/20`}
+    >
+      {/* HERO MOTION */}
+      <style dangerouslySetInnerHTML={{ __html: HERO_CSS }} />
+
       {/* SCHEMA.ORG */}
       <script
         type="application/ld+json"
@@ -373,14 +423,23 @@ export default function USAAboutPage() {
       />
 
       {/* ═══════════════════════════════════════════════════════════
-          HERO
+          HERO — cinematic, same treatment as the USA homepage
       ═══════════════════════════════════════════════════════════ */}
-      <section className="relative w-full overflow-hidden bg-[#17251D] text-white">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#0B3D2E]/40 via-transparent to-black/30"
-        />
-        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16 pt-16 pb-24 lg:pt-24 lg:pb-32">
+      <section className="relative flex min-h-[88svh] flex-col overflow-hidden bg-[#17251D] text-white">
+        <div aria-hidden="true" className="absolute inset-0">
+          <video
+            className="h-full w-full object-cover"
+            src="/images/hero.mp4"
+            poster={HERO_IMAGE}
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#17251D]/80 via-[#17251D]/45 to-[#17251D]/95" />
+        </div>
+
+        <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-6 pt-16 pb-20 md:px-12 lg:px-16 lg:pt-20 lg:pb-28">
           <nav aria-label="Breadcrumb" className="mb-16 lg:mb-24">
             <ol className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] tracking-[0.25em] uppercase">
               {CRUMBS.map((c, i) => {
@@ -408,31 +467,40 @@ export default function USAAboutPage() {
             </ol>
           </nav>
 
-          <p className={`${cinzel.className} text-sm sm:text-base uppercase tracking-[0.3em] text-[#C9A87C]`}>
-            Murivest
-            <span className={`${jost.className} ml-4 text-[10px] font-light tracking-[0.5em]`}>
-              United States
-            </span>
-          </p>
-          <div className="mt-3 h-px w-16 bg-[#C9A87C]/60" />
+          <div className="mt-auto">
+            <div className="hero-reveal">
+              <p
+                className={`${cinzel.className} text-sm sm:text-base uppercase tracking-[0.3em] text-[#C9A87C]`}
+              >
+                Murivest
+                <span className={`${jost.className} ml-4 text-[10px] font-light tracking-[0.5em]`}>
+                  United States
+                </span>
+              </p>
+              <div className="mt-4 h-px w-16 bg-[#C9A87C]/60" />
+            </div>
 
-          <h1 className="mt-10 max-w-4xl font-serif text-4xl sm:text-5xl lg:text-[4rem] leading-[1.08] text-[#F8F7F4]">
-            The Concierge of Capital.
-          </h1>
-          <p className="mt-8 max-w-2xl text-[15px] sm:text-[16px] leading-[1.9] text-white/80 font-light">
-            Murivest is an independent advisory practice for institutional investors, family
-            offices and private principals acquiring and exiting US commercial property, with a
-            focus on multifamily apartments. We advise. We do not manage funds, pool capital or
-            carry inventory.
-          </p>
+            <h1
+              className={`${cinzel.className} hero-reveal mt-10 max-w-4xl text-3xl sm:text-5xl lg:text-[3.75rem] leading-[1.15] tracking-[0.01em] text-[#F8F7F4]`}
+            >
+              The Concierge of Capital.
+            </h1>
 
-          <div className="mt-12 flex flex-col sm:flex-row gap-4">
-            <Link href="/usa/contact" className={BTN_DARK}>
-              Request a Mandate
-            </Link>
-            <a href="#method" className={BTN_GHOST}>
-              How We Work
-            </a>
+            <p className="hero-reveal-delayed mt-8 max-w-2xl text-[15px] sm:text-[16px] leading-[1.9] text-white/80 font-light">
+              Murivest is an independent advisory practice for institutional investors, family
+              offices and private principals acquiring and exiting US commercial property, with a
+              focus on multifamily apartments. We advise. We do not manage funds, pool capital or
+              carry inventory.
+            </p>
+
+            <div className="hero-reveal-delayed mt-12 flex flex-col gap-4 sm:flex-row">
+              <Link href="/usa/contact" className={BTN_DARK}>
+                Request a Mandate
+              </Link>
+              <a href="#method" className={BTN_GHOST}>
+                How We Work
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -451,7 +519,9 @@ export default function USAAboutPage() {
                 key={f.label}
                 className="text-center lg:text-left lg:border-l lg:border-[#E5E2DC] lg:pl-8 lg:first:border-l-0 lg:first:pl-0"
               >
-                <dt className="text-2xl sm:text-3xl md:text-4xl font-serif text-[#2C2C2C] mb-2 break-words">
+                <dt
+                  className={`${cinzel.className} text-2xl sm:text-[1.7rem] md:text-3xl text-[#2C2C2C] mb-2 break-words leading-[1.3]`}
+                >
                   {f.value}
                 </dt>
                 <dd className="text-[11px] tracking-[0.2em] uppercase text-[#5A5A5A] font-medium">
@@ -538,7 +608,9 @@ export default function USAAboutPage() {
                 <p className="text-[11px] tracking-[0.2em] text-[#8B7355] font-medium mb-4">
                   {String(i + 1).padStart(2, '0')}
                 </p>
-                <h3 className="text-[15px] font-semibold tracking-wide text-[#2C2C2C] mb-3 group-hover:text-[#8B7355] transition-colors duration-300">
+                <h3
+                  className={`${CARD_TITLE} text-[#2C2C2C] group-hover:text-[#8B7355] transition-colors duration-300`}
+                >
                   {s.title}
                 </h3>
                 <p className="text-[13px] leading-[1.75] text-[#5A5A5A] font-light mb-6">{s.desc}</p>
@@ -554,7 +626,9 @@ export default function USAAboutPage() {
       ═══════════════════════════════════════════════════════════ */}
       <section className="bg-[#17251D] text-white">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16 py-16 lg:py-20 flex flex-col md:flex-row md:items-center justify-between gap-8">
-          <p className="max-w-2xl font-serif text-2xl md:text-3xl leading-[1.3] text-[#F8F7F4]">
+          <p
+            className={`${cinzel.className} max-w-2xl text-2xl md:text-3xl leading-[1.4] tracking-[0.01em] text-[#F8F7F4]`}
+          >
             Every mandate begins with a conversation, not a pitch.{' '}
             <span className="text-[#C9A87C]">Begin yours in confidence.</span>
           </p>
@@ -589,7 +663,7 @@ export default function USAAboutPage() {
                 >
                   <div className="sm:max-w-md">
                     <h3
-                      className={`font-serif ${
+                      className={`${cinzel.className} ${
                         s.primary ? 'text-3xl' : 'text-2xl'
                       } text-[#2C2C2C] group-hover:text-[#8B7355] transition-colors duration-300`}
                     >
@@ -632,12 +706,10 @@ export default function USAAboutPage() {
           <ol className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-[#E5E2DC] border border-[#E5E2DC]">
             {METHOD.map((m, i) => (
               <li key={m.title} className="bg-[#F8F7F4] p-8 lg:p-10">
-                <p className="font-serif text-4xl text-[#8B7355] mb-6">
+                <p className={`${cinzel.className} text-4xl text-[#8B7355] mb-6`}>
                   {String(i + 1).padStart(2, '0')}
                 </p>
-                <h3 className="text-[15px] font-semibold tracking-wide text-[#2C2C2C] mb-3">
-                  {m.title}
-                </h3>
+                <h3 className={`${CARD_TITLE} text-[#2C2C2C]`}>{m.title}</h3>
                 <p className="text-[13px] leading-[1.75] text-[#5A5A5A] font-light">{m.desc}</p>
               </li>
             ))}
@@ -672,9 +744,7 @@ export default function USAAboutPage() {
                 <p className="text-[11px] tracking-[0.2em] text-[#C9A87C] font-medium mb-4">
                   {String(i + 1).padStart(2, '0')}
                 </p>
-                <h3 className="text-[15px] font-semibold tracking-wide text-[#F8F7F4] mb-3">
-                  {p.title}
-                </h3>
+                <h3 className={`${CARD_TITLE} text-[#F8F7F4]`}>{p.title}</h3>
                 <p className="text-[13px] leading-[1.75] text-white/70 font-light">{p.desc}</p>
               </article>
             ))}
@@ -703,7 +773,9 @@ export default function USAAboutPage() {
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-24">
             <div className="lg:col-span-4">
               <Eyebrow>Institutional Enquiries</Eyebrow>
-              <h2 className="font-serif text-3xl md:text-4xl text-[#2C2C2C] leading-[1.1] mb-6">
+              <h2
+                className={`${cinzel.className} text-3xl md:text-4xl text-[#2C2C2C] leading-[1.15] tracking-[0.01em] mb-6`}
+              >
                 About Murivest USA: Frequently Asked Questions
               </h2>
               <p className="text-[14px] leading-[1.8] text-[#5A5A5A] font-light">
@@ -767,7 +839,7 @@ export default function USAAboutPage() {
                 advice.
               </p>
               <p className="text-[11px] text-[#5A5A5A]/70 mt-4 italic">
-                Last reviewed <time dateTime={LAST_REVIEWED}>3 November 2026</time>.
+                Last reviewed <time dateTime={LAST_REVIEWED}>21 November 2026</time>.
               </p>
             </div>
           </div>
@@ -786,7 +858,9 @@ export default function USAAboutPage() {
             </p>
             <span className="w-8 h-[1px] bg-[#C9A87C]" />
           </div>
-          <h2 className="mx-auto max-w-3xl font-serif text-3xl md:text-4xl lg:text-[2.75rem] text-[#F8F7F4] leading-[1.15]">
+          <h2
+            className={`${cinzel.className} mx-auto max-w-3xl text-3xl md:text-4xl lg:text-[2.75rem] text-[#F8F7F4] leading-[1.2] tracking-[0.01em]`}
+          >
             Capital deserves an adviser with nothing to sell but judgement.
           </h2>
           <p className="mx-auto mt-8 max-w-2xl text-[14px] leading-[1.9] text-white/70 font-light">

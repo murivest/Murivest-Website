@@ -377,7 +377,7 @@ export default function researchPost({ post: postProp, analystSummary: analystSu
   if (!post) return <NotFoundPage />;
 
   const readTime = post.readTime || calcReadTime(post.content);
-  const postUrl = typeof window !== 'undefined' ? window.location.href : `https://murivest.com/research/${id}`;
+  const postUrl = `https://murivest.com/research/${id}`;
   const heroImage = post.image || 'https://murivest.com/default-research-image.webp';
   const relatedPosts = getRelatedPosts(id, post.category);
   const processedContent = injectHeadingIds(post.content);

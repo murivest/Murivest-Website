@@ -1364,7 +1364,7 @@ export default function GlobalMarketsPage() {
           Explore Markets
         </a>
         <a
-          href="/portal"
+          href="https://investors.murivest.com"
           className="cta-btn-ghost-light"
           style={{
             fontFamily: "'Montserrat', sans-serif",
@@ -2059,7 +2059,7 @@ export default function GlobalMarketsPage() {
               Active Investment Pipeline
             </h2>
             <a
-              href="/portal"
+              href="https://investors.murivest.com"
               style={{
                 fontFamily: "'Montserrat', sans-serif",
                 fontSize: "10px",
@@ -2164,7 +2164,7 @@ export default function GlobalMarketsPage() {
                     </p>
                   </div>
                   <a
-                    href="/portal"
+                    href="https://investors.murivest.com"
                     style={{
                       fontFamily: "'Montserrat', sans-serif",
                       fontSize: "10px",
@@ -2398,10 +2398,10 @@ export default function GlobalMarketsPage() {
           </p>
 
           <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
-            <a href="/portal" className="cta-btn-primary">
+            <a href="https://investors.murivest.com" className="cta-btn-primary">
               Enter Deal Room
             </a>
-            <a href="/portal/off-market" className="cta-btn-ghost-light">
+            <a href="https://investors.murivest.com" className="cta-btn-ghost-light">
               View Investment Pipeline
             </a>
           </div>

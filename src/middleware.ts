@@ -166,7 +166,7 @@ export async function middleware(request: NextRequest) {
   }
 
   if (isInvestorPath(path)) {
-    const redirect = await guardRoute(supabase, request, '/portal/login')
+    const redirect = await guardRoute(supabase, request, 'https://investors.murivest.com')
     if (redirect) return redirect
   }
 

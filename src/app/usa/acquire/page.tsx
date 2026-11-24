@@ -1,7 +1,54 @@
-﻿import { Cinzel, Jost } from 'next/font/google';
+﻿/* ─────────────────────────────────────────────────────────────────────────────
+   MURIVEST GROUP — USA ACQUIRE PAGE (fully revised)
+
+   Type system (per brief):
+   - Cinzel 400          → hero ONLY (wordmark + H1).
+   - The Seasons         → all headings outside the hero (H2, card titles, FAQ
+                           questions, CTA statements). "The Seasons" is not on
+                           Google Fonts, so .font-seasons resolves it first and
+                           falls back to Cormorant Garamond (loaded via
+                           next/font with variable --font-cormorant).
+                           TO ACTIVATE THE REAL "THE SEASONS": add one
+                           @font-face { font-family: 'The Seasons'; ... } to
+                           globals.css (or use next/font/local) — the stack
+                           picks it up automatically, no further edits.
+   - Times New Roman     → every paragraph (websafe system stack, .font-times).
+   - Jost 300/400        → base UI sans on <main>: eyebrows, buttons, breadcrumb,
+                           TOC, numerals, links.
+   Palette: hero #17251D · ivory #F8F7F4 · border #E5E2DC · ink #2C2C2C ·
+            muted #5A5A5A · bronze #8B7355 · gold #C9A87C · deep green #0B3D2E.
+─────────────────────────────────────────────────────────────────────────────── */
+
+import { Cinzel, Cormorant_Garamond, Jost } from 'next/font/google';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PROPERTY_TYPES } from '../lib/site';
+
+/* ─── FONTS ───────────────────────────────────────────────────── */
+const cinzel = Cinzel({
+  subsets: ['latin'],
+  weight: ['400'],
+  display: 'swap',
+});
+
+const jost = Jost({
+  subsets: ['latin'],
+  weight: ['300', '400'],
+  display: 'swap',
+});
+
+/* Fallback for "The Seasons" until the licensed font files are registered */
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '600'],
+  display: 'swap',
+  variable: '--font-cormorant',
+});
+
+/* ─── TYPE UTILITIES ──────────────────────────────────────────── */
+const TYPE_CSS = `
+.font-seasons { font-family: 'The Seasons', var(--font-cormorant), 'Times New Roman', Times, Georgia, serif; }
+.font-times { font-family: 'Times New Roman', Times, Georgia, serif; }`;
 
 /* ─── SEO ─────────────────────────────────────────────────────── */
 const BASE = 'https://murivest.com';
@@ -9,7 +56,9 @@ const PATH = '/usa/acquire';
 const URL = `${BASE}${PATH}`;
 const ORG_ID = `${BASE}/#organization`;
 const WEBSITE_ID = `${BASE}/#website`;
-const LAST_REVIEWED = '2026-11-03';
+const LAST_REVIEWED = '2026-11-21';
+const HERO_IMAGE =
+  'https://images.pexels.com/photos/12589487/pexels-photo-12589487.jpeg?auto=compress&cs=tinysrgb&w=1920';
 
 const TITLE = 'US Multifamily & Commercial Real Estate Acquisition Services | Murivest';
 const DESCRIPTION =
@@ -35,8 +84,19 @@ export const metadata: Metadata = {
     siteName: 'Murivest Group Ltd',
     locale: 'en_US',
     type: 'website',
+    images: [
+      {
+        url: HERO_IMAGE,
+        alt: 'Murivest USA — buy-side acquisition advisory',
+      },
+    ],
   },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [HERO_IMAGE],
+  },
   robots: {
     index: true,
     follow: true,
@@ -222,14 +282,12 @@ const TOC = [
   { id: 'faq', label: 'FAQ' },
 ];
 
-/* ─── FONTS ───────────────────────────────────────────────────── */
-const cinzel = Cinzel({ subsets: ['latin'], weight: ['400'], display: 'swap' });
-const jost = Jost({ subsets: ['latin'], weight: ['300', '400'], display: 'swap' });
-
 /* ─── SHARED STYLES ───────────────────────────────────────────── */
-const H2 = 'font-serif text-3xl md:text-4xl lg:text-[2.75rem] text-[#2C2C2C] leading-[1.1]';
-const H2_DARK = 'font-serif text-3xl md:text-4xl lg:text-[2.75rem] text-[#F8F7F4] leading-[1.1]';
-const BODY = 'text-[14px] leading-[1.9] text-[#5A5A5A] font-light';
+const H2 = 'font-seasons text-3xl md:text-4xl lg:text-[2.75rem] text-[#2C2C2C] leading-[1.1]';
+const H2_DARK =
+  'font-seasons text-3xl md:text-4xl lg:text-[2.75rem] text-[#F8F7F4] leading-[1.1]';
+const H3_CARD = 'font-seasons text-[17px] tracking-[0.01em] mb-3 transition-colors duration-300';
+const BODY = 'font-times text-[14px] leading-[1.9] text-[#5A5A5A]';
 const SECTION_PAD = 'max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16 py-24 lg:py-36';
 const FOCUS =
   'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B7355] focus-visible:ring-offset-2';
@@ -292,7 +350,7 @@ function SectionHead({
         <h2 className={dark ? H2_DARK : H2}>{title}</h2>
       </div>
       <div className="lg:col-span-5 lg:self-end">
-        <p className={dark ? 'text-[14px] leading-[1.9] text-white/70 font-light' : BODY}>{intro}</p>
+        <p className={dark ? 'font-times text-[14px] leading-[1.9] text-white/70' : BODY}>{intro}</p>
       </div>
     </div>
   );
@@ -329,13 +387,13 @@ function Cards({
             {String(i + 1).padStart(2, '0')}
           </p>
           <h3
-            className={`text-[15px] font-semibold tracking-wide mb-3 transition-colors duration-300 ${
+            className={`${H3_CARD} ${
               dark ? 'text-[#F8F7F4]' : 'text-[#2C2C2C] group-hover:text-[#8B7355]'
             }`}
           >
             {it.title}
           </h3>
-          <p className={`text-[13px] leading-[1.75] font-light ${dark ? 'text-white/70' : 'text-[#5A5A5A]'}`}>
+          <p className={`font-times text-[13px] leading-[1.8] ${dark ? 'text-white/70' : 'text-[#5A5A5A]'}`}>
             {it.desc}
           </p>
           {it.href && (
@@ -433,7 +491,12 @@ const schema = {
 /* ─── MAIN PAGE ───────────────────────────────────────────────── */
 export default function USAAcquirePage() {
   return (
-    <main className="bg-[#F8F7F4] text-[#2C2C2C] antialiased selection:bg-[#8B7355]/20">
+    <main
+      className={`${jost.className} ${cormorant.variable} bg-[#F8F7F4] text-[#2C2C2C] antialiased selection:bg-[#8B7355]/20`}
+    >
+      {/* TYPE UTILITIES */}
+      <style dangerouslySetInnerHTML={{ __html: TYPE_CSS }} />
+
       {/* SCHEMA.ORG */}
       <script
         type="application/ld+json"
@@ -441,7 +504,7 @@ export default function USAAcquirePage() {
       />
 
       {/* ═══════════════════════════════════════════════════════════
-          HERO
+          HERO — the only section set in Cinzel
       ═══════════════════════════════════════════════════════════ */}
       <section className="relative w-full overflow-hidden bg-[#17251D] text-white">
         <div
@@ -479,10 +542,12 @@ export default function USAAcquirePage() {
           </p>
           <div className="mt-3 h-px w-16 bg-[#C9A87C]/60" />
 
-          <h1 className="mt-10 max-w-4xl font-serif text-4xl sm:text-5xl lg:text-[4rem] leading-[1.08] text-[#F8F7F4]">
+          <h1
+            className={`${cinzel.className} mt-10 max-w-4xl text-4xl sm:text-5xl lg:text-[4rem] leading-[1.08] text-[#F8F7F4]`}
+          >
             Buy the asset you underwrote, not the one you were shown.
           </h1>
-          <p className="mt-8 max-w-2xl text-[15px] sm:text-[16px] leading-[1.9] text-white/80 font-light">
+          <p className="font-times mt-8 max-w-2xl text-[15px] sm:text-[16px] leading-[1.9] text-white/80">
             Murivest is the independent buy-side adviser for institutional investors, family
             offices and private principals acquiring US multifamily and commercial real estate. We
             define the brief, source against it, underwrite with discipline and coordinate the
@@ -535,7 +600,7 @@ export default function USAAcquirePage() {
       ═══════════════════════════════════════════════════════════ */}
       <section className="bg-[#17251D] text-white">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16 py-16 lg:py-20 flex flex-col md:flex-row md:items-center justify-between gap-8">
-          <p className="max-w-2xl font-serif text-2xl md:text-3xl leading-[1.3] text-[#F8F7F4]">
+          <p className="font-seasons max-w-2xl text-2xl md:text-3xl leading-[1.3] text-[#F8F7F4]">
             The price you pay is set at the table. The return you earn is set before it.{' '}
             <span className="text-[#C9A87C]">Define the brief first.</span>
           </p>
@@ -557,7 +622,7 @@ export default function USAAcquirePage() {
               <div className="w-16 h-[1px] bg-[#E5E2DC] mt-8 hidden lg:block" />
             </div>
             <div className="lg:col-span-8 lg:border-l lg:border-[#E5E2DC] lg:pl-16">
-              <p className="text-[16px] leading-[1.9] text-[#2C2C2C] font-light mb-6">
+              <p className="font-times text-[16px] leading-[1.9] text-[#2C2C2C] mb-6">
                 Apartments are where Murivest concentrates its US work. A well-built acquisition
                 brief answers six questions before a single property is reviewed.
               </p>
@@ -605,10 +670,10 @@ export default function USAAcquirePage() {
                   <p className="text-[11px] tracking-[0.2em] text-[#8B7355] font-medium mb-4">
                     {String(i + 1).padStart(2, '0')}
                   </p>
-                  <h3 className="text-[15px] font-semibold tracking-wide text-[#2C2C2C] mb-3 group-hover:text-[#8B7355] transition-colors duration-300">
+                  <h3 className={`${H3_CARD} text-[#2C2C2C] group-hover:text-[#8B7355]`}>
                     {p.title}
                   </h3>
-                  <p className="text-[14px] leading-[1.8] text-[#5A5A5A] font-light max-w-2xl">{p.desc}</p>
+                  <p className="font-times text-[14px] leading-[1.8] text-[#5A5A5A] max-w-2xl">{p.desc}</p>
                 </li>
               ))}
             </ol>
@@ -636,7 +701,7 @@ export default function USAAcquirePage() {
                 }`}
               >
                 <span>
-                  <span className="block font-serif text-2xl text-[#2C2C2C] group-hover:text-[#8B7355] transition-colors duration-300">
+                  <span className="block font-seasons text-2xl text-[#2C2C2C] group-hover:text-[#8B7355] transition-colors duration-300">
                     {type.label}
                   </span>
                   {i === 0 && (
@@ -685,8 +750,8 @@ export default function USAAcquirePage() {
                 className="group flex flex-col justify-between gap-8 bg-[#17251D] p-8 lg:p-10 hover:bg-[#0B3D2E]/60 transition-colors duration-500"
               >
                 <div>
-                  <h3 className="font-serif text-2xl text-[#F8F7F4]">{l.title}</h3>
-                  <p className="mt-3 text-[13px] leading-[1.75] text-white/70 font-light">{l.desc}</p>
+                  <h3 className="font-seasons text-2xl text-[#F8F7F4]">{l.title}</h3>
+                  <p className="font-times mt-3 text-[13px] leading-[1.8] text-white/70">{l.desc}</p>
                 </div>
                 <span aria-hidden="true" className="w-6 h-[1px] bg-[#C9A87C] group-hover:w-10 transition-all duration-300" />
               </Link>
@@ -703,10 +768,10 @@ export default function USAAcquirePage() {
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-24">
             <div className="lg:col-span-4">
               <Eyebrow>Institutional Enquiries</Eyebrow>
-              <h2 className="font-serif text-3xl md:text-4xl text-[#2C2C2C] leading-[1.1] mb-6">
+              <h2 className="font-seasons text-3xl md:text-4xl text-[#2C2C2C] leading-[1.1] mb-6">
                 Acquisition Advisory: Frequently Asked Questions
               </h2>
-              <p className="text-[14px] leading-[1.8] text-[#5A5A5A] font-light">
+              <p className="font-times text-[14px] leading-[1.8] text-[#5A5A5A]">
                 Direct answers on how a buy-side mandate works and what we do not do.
               </p>
             </div>
@@ -716,7 +781,7 @@ export default function USAAcquirePage() {
                   <summary
                     className={`list-none flex cursor-pointer items-start justify-between gap-4 [&::-webkit-details-marker]:hidden ${FOCUS}`}
                   >
-                    <span className="text-[14px] md:text-[15px] text-[#2C2C2C] font-medium leading-relaxed group-hover:text-[#8B7355] transition-colors duration-300">
+                    <span className="font-seasons text-[16px] text-[#2C2C2C] leading-relaxed group-hover:text-[#8B7355] transition-colors duration-300">
                       {faq.question}
                     </span>
                     <span
@@ -726,7 +791,7 @@ export default function USAAcquirePage() {
                       +
                     </span>
                   </summary>
-                  <p className="text-[14px] leading-[1.8] text-[#5A5A5A] font-light mt-4 max-w-2xl">
+                  <p className="font-times text-[14px] leading-[1.8] text-[#5A5A5A] mt-4 max-w-2xl">
                     {faq.answer}
                   </p>
                 </details>
@@ -756,7 +821,7 @@ export default function USAAcquirePage() {
               <p className="text-[10px] tracking-[0.35em] uppercase text-[#8B7355] font-medium mb-6">
                 Important Notice
               </p>
-              <p className="text-[12px] leading-[1.8] text-[#5A5A5A] font-light">
+              <p className="font-times text-[12px] leading-[1.8] text-[#5A5A5A]">
                 Murivest provides advisory services and is not a tax adviser, securities broker,
                 mortgage broker, appraiser or licensed US real estate broker. It works alongside the
                 investor&rsquo;s own advisers and appropriately licensed US professionals, who
@@ -764,8 +829,8 @@ export default function USAAcquirePage() {
                 not tax, legal or investment advice. Past or described strategies do not guarantee
                 any outcome or the availability of any opportunity.
               </p>
-              <p className="text-[11px] text-[#5A5A5A]/70 mt-4 italic">
-                Last reviewed <time dateTime={LAST_REVIEWED}>3 November 2026</time>.
+              <p className="font-times text-[11px] text-[#5A5A5A]/70 mt-4 italic">
+                Last reviewed <time dateTime={LAST_REVIEWED}>21 November 2026</time>.
               </p>
             </div>
           </div>
@@ -782,10 +847,10 @@ export default function USAAcquirePage() {
             <p className="text-[10px] tracking-[0.35em] uppercase text-[#C9A87C] font-medium">Engage Murivest</p>
             <span className="w-8 h-[1px] bg-[#C9A87C]" />
           </div>
-          <h2 className="mx-auto max-w-3xl font-serif text-3xl md:text-4xl lg:text-[2.75rem] text-[#F8F7F4] leading-[1.15]">
+          <h2 className="font-seasons mx-auto max-w-3xl text-3xl md:text-4xl lg:text-[2.75rem] text-[#F8F7F4] leading-[1.15]">
             The deals you decline define the portfolio you build.
           </h2>
-          <p className="mx-auto mt-8 max-w-2xl text-[14px] leading-[1.9] text-white/70 font-light">
+          <p className="font-times mx-auto mt-8 max-w-2xl text-[14px] leading-[1.9] text-white/70">
             Tell us the return profile, sector and geography you intend to deploy into. We will
             help you define the brief and set the scope in writing before any work begins.
           </p>

@@ -1245,7 +1245,7 @@ export const researchData: Record<string, researchPostData> = {
         Contact Advisory
       </a>
 
-      <a href="/kenya/portal" class="article-button">
+      <a href="https://investors.murivest.com" class="article-button">
         Investor Portal
       </a>
     </div>
