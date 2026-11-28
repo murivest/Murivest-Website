@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 
 import UAEHeader from '@/components/layout/UAEheader';
+import './globals.css';
 
 // ---------------------------------------------------------------------------
 // Metadata base – ensures all relative URLs resolve correctly
@@ -276,7 +277,7 @@ const uaeFAQSchema = {
 // ---------------------------------------------------------------------------
 export default function UAELayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
+    <div className="mvx-root">
       {/* Inline JSON‑LD structured data */}
       <Script
         id="uae-organization-schema"
@@ -312,6 +313,6 @@ export default function UAELayout({ children }: { children: React.ReactNode }) {
 
       {/* Page content */}
       {children}
-    </>
+    </div>
   );
 }

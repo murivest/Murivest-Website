@@ -4,6 +4,7 @@ import {
   TreePine, 
   Star, 
   CheckCircle2, 
+  Briefcase,
   Clock, 
   FileText, 
   Users, 
@@ -165,6 +166,19 @@ export const structure: StructureResolver = (S) =>
         ),
 
       S.divider(),
+
+      S.listItem()
+        .title('Careers')
+        .icon(Briefcase)
+        .child(
+          S.list()
+            .title('Job Openings')
+            .items([
+              S.documentTypeListItem('career')
+                .title('All Job Openings')
+                .icon(Briefcase),
+            ])
+        ),
 
       // ═══════════════════════════════════════════════════════════════
       // INSIGHTS & EDITORIAL

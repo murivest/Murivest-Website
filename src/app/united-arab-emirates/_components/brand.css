@@ -1,0 +1,533 @@
+/* ————————————————————————————————————————————————
+   MURIVEST UAE — BRAND STYLESHEET (scoped)
+   THE INSTITUTIONAL MERGE
+   Institutionalism — restraint, authority, quiet surfaces,
+   perfect alignment of financial data, zero decorative
+   noise, auditability.
+   Modern fintech tactility — soft geometry, weighted
+   spring motion, inertial scroll, subtle depth, and
+   micro-interactions that remove friction without ever
+   feeling consumer or playful.
+
+   Colour system (locked — no new primaries, secondaries
+   or accents):
+   · Primary dark green  #1B4332  rgb(27, 67, 50)
+   · Cream background    #FAF9F6  rgb(250, 249, 246)
+   · Gold accent         #B8956B  rgb(184, 149, 107)
+   Surface tinting only (neutrals at 2–4% lightness
+   difference) plus disciplined status colours.
+
+   Type — H1 display: "The Seasons" role (self-hosted Fraunces
+   as the open-licence equivalent until licensed files are
+   added; see layout.tsx) + Cinzel (secondary display: section
+   heads, plaques, card titles) + Jost (body / UI) + Amiri
+   (Arabic). Geometry: radius-micro 3px · standard 5px ·
+   card 16px · pill CTAs. Elevation: one soft card shadow
+   and one overlay shadow — nothing else.
+
+   Everything is scoped under .mvx-root. Tailwind v4
+   registers the palette through the @theme block; the
+   scoped fallbacks below mirror the same classes so the
+   design holds in any host.
+   ———————————————————————————————————————————————— */
+
+@theme inline {
+  --color-forest: #1B4332;
+  --color-charcoal: #212521;
+  --color-gold: #B8956B;
+  --color-champagne: #D8C5A0;
+  --color-ivory: #FAF9F6;
+  --color-pure: #FFFFFF;
+  --color-grey: #575C54;
+  --font-display: var(--font-cinzel), "Cinzel", Georgia, serif;
+  --font-body: var(--font-jost), "Jost", "Segoe UI", sans-serif;
+  --font-arabic: var(--font-amiri), "Amiri", "Noto Naskh Arabic", serif;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 16px;
+  --radius-xl: 16px;
+}
+
+/* ————— Palette variables ————— */
+.mvx-root {
+  /* brand (locked) */
+  --mvx-forest: #1B4332;
+  --mvx-forest-hover: #22503B;              /* same hue, slight brightness shift */
+  --mvx-charcoal: #212521;
+  --mvx-gold: #B8956B;
+  --mvx-champagne: #D8C5A0;                 /* gold tint — hairlines and soft text on dark surfaces */
+  --mvx-ivory: #FAF9F6;
+  --mvx-pure: #FFFFFF;
+  --mvx-grey: #575C54;
+
+  /* neutral ramp — surface tinting at 2–4% lightness steps */
+  --mvx-tint: #F3F1EC;                      /* grouped band below cream */
+  --mvx-tint-2: #ECE9E1;
+  --mvx-line: #E4E0D7;
+  --mvx-line-soft: #EDEAE2;
+  --mvx-ink-3: #8A8D82;                     /* meta text only */
+
+  /* disciplined status colours */
+  --mvx-pos: #23694C;
+  --mvx-neg: #9C4A2E;
+  --mvx-warn: #9A742A;
+
+  /* geometry (locked) */
+  --mvx-r-micro: 3px;
+  --mvx-r-standard: 5px;
+  --mvx-r-card: 16px;
+  --mvx-r-pill: 9999px;
+
+  /* elevation (locked) */
+  --mvx-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --mvx-shadow-overlay: 0 4px 12px rgba(0, 0, 0, 0.10);
+
+  /* motion */
+  --mvx-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --mvx-dur-micro: 200ms;
+  --mvx-dur-small: 260ms;
+  --mvx-dur-medium: 450ms;
+  --mvx-dur-cinematic: 700ms;
+
+  background-color: var(--mvx-ivory);
+  color: var(--mvx-charcoal);
+  font-family: var(--font-jost), "Jost", "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  letter-spacing: 0.008em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Scrolling is native browser default — no smooth-scroll takeover,
+   no scroll-linked motion on the platform. */
+html:has(.mvx-root) {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.mvx-root input,
+.mvx-root select,
+.mvx-root textarea,
+.mvx-root button {
+  font-family: var(--font-jost), "Jost", "Segoe UI", sans-serif;
+}
+
+.mvx-root ::selection {
+  background: rgba(184, 149, 107, 0.28);
+  color: inherit;
+}
+
+.mvx-root :focus-visible {
+  outline: 2px solid var(--mvx-forest);
+  outline-offset: 2px;
+}
+
+.mvx-root ::-webkit-scrollbar { width: 10px; height: 10px; }
+.mvx-root ::-webkit-scrollbar-track { background: rgba(33, 37, 33, 0.04); }
+.mvx-root ::-webkit-scrollbar-thumb { background: rgba(184, 149, 107, 0.45); border-radius: 9999px; }
+.mvx-root ::-webkit-scrollbar-thumb:hover { background: rgba(184, 149, 107, 0.7); }
+
+/* ————————————————————————————————————————————————
+   RESPONSIVE FLUID SCALE
+   Display sizes and rhythm scale continuously with the
+   viewport (clamp), so every screen — 320px phones to
+   ultra-wide desktops — sees proportional type, buttons
+   and spacing. Palette, type families and geometry tokens
+   are untouched.
+   ———————————————————————————————————————————————— */
+.mvx-root {
+  /* shared page gutter: 20px on phones → 40px on desktop */
+  --mvx-gutter: clamp(20px, 4.5vw, 40px);
+  /* vertical section rhythm */
+  --mvx-section-y: clamp(54px, 8.5vw, 112px);
+  --mvx-section-y-tight: clamp(42px, 6.5vw, 80px);
+  /* display type ramp */
+  --mvx-h1: clamp(33px, 8.6vw, 74px);
+  --mvx-h2: clamp(26px, 5.4vw, 42px);
+  --mvx-h3: clamp(19px, 3.2vw, 24px);
+  --mvx-h4: clamp(17px, 2.7vw, 20px);
+  --mvx-lede: clamp(16px, 2.7vw, 22px);
+  /* numeral ramp (gold ordinals, results) */
+  --mvx-numeral-lg: clamp(30px, 6vw, 40px);
+  --mvx-numeral-md: clamp(23px, 4.8vw, 30px);
+}
+
+@media (max-width: 400px) {
+  .mvx-root { font-size: 14px; }
+  .mvx-root .eyebrow { letter-spacing: 0.26em; }
+}
+
+/* Hero height helpers — small-view dynamic units with vh fallback */
+.mvx-root .mvx-hero-full { min-height: 92vh; min-height: 88dvh; }
+.mvx-root .mvx-hero-tall { min-height: 72vh; min-height: 66dvh; }
+.mvx-root .mvx-hero-mid { min-height: 56vh; min-height: 52dvh; }
+@media (min-width: 768px) {
+  .mvx-root .mvx-hero-full { min-height: 92vh; }
+  .mvx-root .mvx-hero-tall { min-height: 72vh; }
+  .mvx-root .mvx-hero-mid { min-height: 56vh; }
+}
+
+/* 44px minimum touch targets for small ghost controls */
+.mvx-root .mvx-tap { min-height: 44px; min-width: 44px; }
+
+/* ————— Atlas mobile adaptation ————— */
+@media (max-width: 640px) {
+  .mvx-root .atlas-marker-label { display: none; }
+  .mvx-root .atlas-marker-dot { r: 7px; }
+  .mvx-root .atlas-emirate-label { font-size: 19px; letter-spacing: 1.5px; }
+  .mvx-root .atlas-sea-label { font-size: 14px; }
+  .mvx-root .atlas-corridor-label { display: none; }
+}
+@media (min-width: 641px) {
+  .mvx-root .atlas-emirate-label { font-size: 13px; }
+  .mvx-root .atlas-sea-label { font-size: 13px; }
+}
+
+/* ————— Typography utilities ————— */
+.mvx-root .font-display { font-family: var(--font-cinzel), "Cinzel", Georgia, serif; }
+.mvx-root .font-body { font-family: var(--font-jost), "Jost", "Segoe UI", sans-serif; }
+.mvx-root .font-arabic { font-family: var(--font-amiri), "Amiri", "Noto Naskh Arabic", serif; }
+
+/* eyebrow: uppercase, tracked, gold (locked) */
+.mvx-root .eyebrow {
+  font-family: var(--font-jost), "Jost", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--mvx-gold);
+}
+
+/* H1 — the only monumental face on any page. One per page.
+   Fraunces carries the role until licensed "The Seasons" files
+   replace the source in layout.tsx. Single weight 400 — the
+   authority comes from scale and contrast, not boldness. */
+.mvx-root .h1-display {
+  font-family: var(--font-h1), "Fraunces", "The Seasons", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: 0;
+  font-optical-sizing: auto;
+}
+
+.mvx-root .tabular { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+/* ————— Hairlines and rules ————— */
+.mvx-root .hairline { border-color: var(--mvx-line); }
+.mvx-root .hairline-strong { border-color: #D5D0C5; }
+.mvx-root .hairline-ivory { border-color: rgba(216, 197, 160, 0.22); }
+.mvx-root .hairline-grey { border-color: rgba(133, 135, 128, 0.3); }
+.mvx-root .rule-gold { height: 1px; background-color: rgba(184, 149, 107, 0.55); }
+.mvx-root .rule-champagne { height: 1px; background-color: rgba(216, 197, 160, 0.28); }
+
+/* ————— Prose ————— */
+.mvx-root .prose-murivest p { margin-bottom: 1.15rem; }
+.mvx-root .prose-murivest p:last-child { margin-bottom: 0; }
+
+/* ————— Links ————— */
+.mvx-root .link-gold {
+  color: var(--mvx-gold);
+  text-decoration-color: rgba(184, 149, 107, 0.4);
+  text-underline-offset: 4px;
+  transition: color var(--mvx-dur-micro) var(--mvx-ease), text-decoration-color var(--mvx-dur-micro) var(--mvx-ease);
+}
+.mvx-root .link-gold:hover {
+  color: var(--mvx-forest);
+  text-decoration-color: rgba(27, 67, 50, 0.5);
+}
+
+/* ————— Hero photo overlays — the only permitted gradients ————— */
+.mvx-root .hero-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(27, 67, 50, 0.55) 0%,
+    rgba(27, 67, 50, 0.72) 55%,
+    rgba(23, 26, 24, 0.88) 100%
+  );
+}
+.mvx-root .hero-overlay-side {
+  background: linear-gradient(
+    90deg,
+    rgba(27, 67, 50, 0.86) 0%,
+    rgba(27, 67, 50, 0.6) 45%,
+    rgba(27, 67, 50, 0.28) 100%
+  );
+}
+
+/* ————— Atlas ————— */
+.mvx-root .atlas-region { cursor: pointer; transition: fill var(--mvx-dur-small) var(--mvx-ease); }
+
+/* ————— Institutional component grammar ————— */
+
+/* Card: white surface, one soft shadow, quiet border */
+.mvx-root .mvx-card {
+  background-color: var(--mvx-pure);
+  border: 1px solid var(--mvx-line);
+  border-radius: var(--mvx-r-card);
+  box-shadow: var(--mvx-shadow-card);
+}
+
+/* Grouped quiet surface (2–4% tint band) */
+.mvx-root .mvx-surface-tint { background-color: var(--mvx-tint); }
+.mvx-root .mvx-surface-tint-2 { background-color: var(--mvx-tint-2); }
+
+/* Buttons — primary pill / secondary 5px / ghost */
+.mvx-root .mvx-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  padding: 12px 28px;
+  border: 1px solid var(--mvx-forest);
+  border-radius: var(--mvx-r-pill);
+  background-color: var(--mvx-forest);
+  color: var(--mvx-ivory);
+  font-family: var(--font-jost), "Jost", sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--mvx-dur-micro) var(--mvx-ease), transform var(--mvx-dur-micro) var(--mvx-ease);
+  will-change: transform;
+}
+.mvx-root .mvx-btn-primary:hover { background-color: var(--mvx-forest-hover); border-color: var(--mvx-forest-hover); }
+.mvx-root .mvx-btn-primary:active { transform: scale(0.97); }
+
+.mvx-root .mvx-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  padding: 11px 24px;
+  border: 1.5px solid var(--mvx-forest);
+  border-radius: var(--mvx-r-standard);
+  background-color: transparent;
+  color: var(--mvx-forest);
+  font-family: var(--font-jost), "Jost", sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--mvx-dur-micro) var(--mvx-ease), color var(--mvx-dur-micro) var(--mvx-ease);
+}
+.mvx-root .mvx-btn-secondary:hover { background-color: rgba(27, 67, 50, 0.06); }
+
+.mvx-root .mvx-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  padding: 11px 24px;
+  border: 1.5px solid var(--mvx-gold);
+  border-radius: var(--mvx-r-standard);
+  background-color: transparent;
+  color: var(--mvx-gold);
+  font-family: var(--font-jost), "Jost", sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--mvx-dur-micro) var(--mvx-ease), color var(--mvx-dur-micro) var(--mvx-ease), border-color var(--mvx-dur-micro) var(--mvx-ease);
+}
+.mvx-root .mvx-btn-gold:hover { background-color: rgba(184, 149, 107, 0.12); }
+
+.mvx-root .mvx-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: var(--mvx-r-standard);
+  background-color: transparent;
+  color: var(--mvx-gold);
+  font-family: var(--font-jost), "Jost", sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--mvx-dur-micro) var(--mvx-ease), color var(--mvx-dur-micro) var(--mvx-ease);
+}
+.mvx-root .mvx-btn-ghost:hover { background-color: rgba(184, 149, 107, 0.12); color: var(--mvx-forest); }
+
+/* Chip / badge — micro radius or pill */
+.mvx-root .mvx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 4px 10px;
+  border-radius: var(--mvx-r-micro);
+  background-color: var(--mvx-tint-2);
+  color: var(--mvx-grey);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.mvx-root .mvx-chip-gold {
+  background-color: rgba(184, 149, 107, 0.14);
+  color: var(--mvx-gold);
+}
+.mvx-root .mvx-chip-pill { border-radius: var(--mvx-r-pill); }
+
+/* Inputs — 1.5px stroke, 5px radius, quiet focus */
+.mvx-root .mvx-input {
+  border: 1.5px solid var(--mvx-line);
+  border-radius: var(--mvx-r-standard);
+  background-color: var(--mvx-pure);
+  color: var(--mvx-charcoal);
+  transition: border-color var(--mvx-dur-micro) var(--mvx-ease), background-color var(--mvx-dur-micro) var(--mvx-ease);
+}
+.mvx-root .mvx-input:hover { border-color: #D5D0C5; }
+.mvx-root .mvx-input:focus { outline: none; border-color: var(--mvx-forest); }
+.mvx-root select.mvx-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23575C54' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 34px;
+}
+
+/* KPI numeral — financial alignment */
+.mvx-root .mvx-kpi-value {
+  font-family: var(--font-jost), "Jost", sans-serif;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  color: var(--mvx-forest);
+}
+
+/* Institutional table — stable columns, aligned numerals */
+.mvx-root .mvx-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.mvx-root .mvx-table th {
+  text-align: left;
+  font-family: var(--font-jost), "Jost", sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mvx-grey);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--mvx-line);
+  white-space: nowrap;
+}
+.mvx-root .mvx-table td {
+  padding: 12px 14px;
+  font-size: 13.5px;
+  color: var(--mvx-charcoal);
+  border-bottom: 1px solid var(--mvx-line-soft);
+  vertical-align: middle;
+}
+.mvx-root .mvx-table tbody tr { transition: background-color var(--mvx-dur-micro) var(--mvx-ease); }
+.mvx-root .mvx-table tbody tr:hover { background-color: var(--mvx-tint); }
+.mvx-root .mvx-table .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; text-align: right; }
+
+/* Nav pill — active state sits in a soft green pill */
+.mvx-root .mvx-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: var(--mvx-r-pill);
+  transition: background-color var(--mvx-dur-micro) var(--mvx-ease), color var(--mvx-dur-micro) var(--mvx-ease);
+}
+.mvx-root .mvx-nav-pill:hover { background-color: rgba(250, 249, 246, 0.08); }
+.mvx-root .mvx-nav-pill[data-active="true"] { background-color: rgba(250, 249, 246, 0.12); color: var(--mvx-champagne); }
+
+/* Filter pill row (research index) */
+.mvx-root .mvx-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 38px;
+  padding: 7px 16px;
+  border: 1.5px solid var(--mvx-line);
+  border-radius: var(--mvx-r-pill);
+  background-color: transparent;
+  color: var(--mvx-grey);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--mvx-dur-micro) var(--mvx-ease);
+}
+.mvx-root .mvx-filter-pill:hover { border-color: var(--mvx-forest); color: var(--mvx-forest); }
+.mvx-root .mvx-filter-pill[data-active="true"] {
+  background-color: var(--mvx-forest);
+  border-color: var(--mvx-forest);
+  color: var(--mvx-ivory);
+}
+
+/* Mega menu / overlay panel */
+.mvx-root .mvx-panel {
+  background-color: var(--mvx-pure);
+  border: 1px solid var(--mvx-line);
+  border-radius: var(--mvx-r-card);
+  box-shadow: var(--mvx-shadow-overlay);
+}
+
+/* Reduced motion — everything settles instantly */
+@media (prefers-reduced-motion: reduce) {
+  .mvx-root *,
+  .mvx-root *::before,
+  .mvx-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ————— Scoped colour fallbacks (for non-Tailwind-v4 hosts) ————— */
+/* Solid colours */
+.mvx-root .bg-forest { background-color: var(--mvx-forest); }
+.mvx-root .bg-ivory { background-color: var(--mvx-ivory); }
+.mvx-root .bg-charcoal { background-color: var(--mvx-charcoal); }
+.mvx-root .bg-pure { background-color: var(--mvx-pure); }
+.mvx-root .bg-gold { background-color: var(--mvx-gold); }
+.mvx-root .bg-tint { background-color: var(--mvx-tint); }
+.mvx-root .text-forest { color: var(--mvx-forest); }
+.mvx-root .text-charcoal { color: var(--mvx-charcoal); }
+.mvx-root .text-ivory { color: var(--mvx-ivory); }
+.mvx-root .text-gold { color: var(--mvx-gold); }
+.mvx-root .text-champagne { color: var(--mvx-champagne); }
+.mvx-root .text-grey { color: var(--mvx-grey); }
+.mvx-root .text-ink-3 { color: var(--mvx-ink-3); }
+.mvx-root .border-gold { border-color: var(--mvx-gold); }
+.mvx-root .border-champagne { border-color: var(--mvx-champagne); }
+
+/* Opacity variants (color-mix keeps everything within the locked palette) */
+.mvx-root .bg-forest\/5 { background-color: color-mix(in srgb, var(--mvx-forest) 5%, transparent); }
+.mvx-root .bg-forest\/25 { background-color: color-mix(in srgb, var(--mvx-forest) 25%, transparent); }
+.mvx-root .bg-forest\/40 { background-color: color-mix(in srgb, var(--mvx-forest) 40%, transparent); }
+.mvx-root .bg-charcoal\/70 { background-color: color-mix(in srgb, var(--mvx-charcoal) 70%, transparent); }
+.mvx-root .bg-champagne\/20 { background-color: color-mix(in srgb, var(--mvx-champagne) 20%, transparent); }
+.mvx-root .bg-gold\/30 { background-color: color-mix(in srgb, var(--mvx-gold) 30%, transparent); }
+.mvx-root .bg-white\/40 { background-color: color-mix(in srgb, #FFFFFF 40%, transparent); }
+.mvx-root .text-ivory\/85 { color: color-mix(in srgb, var(--mvx-ivory) 85%, transparent); }
+.mvx-root .text-ivory\/80 { color: color-mix(in srgb, var(--mvx-ivory) 80%, transparent); }
+.mvx-root .text-ivory\/75 { color: color-mix(in srgb, var(--mvx-ivory) 75%, transparent); }
+.mvx-root .text-ivory\/70 { color: color-mix(in srgb, var(--mvx-ivory) 70%, transparent); }
+.mvx-root .text-ivory\/60 { color: color-mix(in srgb, var(--mvx-ivory) 60%, transparent); }
+.mvx-root .text-ivory\/50 { color: color-mix(in srgb, var(--mvx-ivory) 50%, transparent); }
+.mvx-root .text-champagne\/85 { color: color-mix(in srgb, var(--mvx-champagne) 85%, transparent); }
+.mvx-root .text-champagne\/80 { color: color-mix(in srgb, var(--mvx-champagne) 80%, transparent); }
+.mvx-root .text-champagne\/75 { color: color-mix(in srgb, var(--mvx-champagne) 75%, transparent); }
+.mvx-root .text-champagne\/70 { color: color-mix(in srgb, var(--mvx-champagne) 70%, transparent); }
+.mvx-root .text-champagne\/60 { color: color-mix(in srgb, var(--mvx-champagne) 60%, transparent); }
+.mvx-root .text-charcoal\/85 { color: color-mix(in srgb, var(--mvx-charcoal) 85%, transparent); }
+.mvx-root .text-charcoal\/90 { color: color-mix(in srgb, var(--mvx-charcoal) 90%, transparent); }
+.mvx-root .text-charcoal\/70 { color: color-mix(in srgb, var(--mvx-charcoal) 70%, transparent); }
+.mvx-root .text-grey\/80 { color: color-mix(in srgb, var(--mvx-grey) 80%, transparent); }
+.mvx-root .text-grey\/70 { color: color-mix(in srgb, var(--mvx-grey) 70%, transparent); }
+.mvx-root .border-forest\/30 { border-color: color-mix(in srgb, var(--mvx-forest) 30%, transparent); }
+.mvx-root .bg-forest\/100 { background-color: var(--mvx-forest); }

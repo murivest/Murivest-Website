@@ -3,6 +3,7 @@ import usProperty from './usProperty'
 import ukProperty from './ukProperty'
 import post from './post'
 import insight from './insights'
+import career from './career'
 import land from './land'
 import broker from './broker'
 import siteSettings from './siteSettings'
@@ -17,6 +18,7 @@ export const schemaTypes = [
   land,
   usProperty,
   uaeProperty,
+  career,
   ukProperty,
   sgProperty,
   post,

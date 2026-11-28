@@ -38,7 +38,7 @@ interface FormData {
   propertyLocation: string
   propertyName: string
   budget: string
-  shopSize: 'small_stall' | 'large_shop' | ''
+  shopSize: 'small_stall' | 'large_shop' | 'Office space' | ''
   preferredDate: string
   preferredTime: string
   mpesaMessage: string
@@ -60,10 +60,11 @@ const RECIPIENT_NAME = 'MARK MAINA MURIITHI'
 const SHOP_SIZES = [
   { value: 'small_stall', label: 'Small Stall' },
   { value: 'large_shop', label: 'Large Shop' },
+  { value: 'Office space', label: 'Office Space' },
 ]
 
 // MORNING ONLY — 08:00, 09:00, 10:00
-const TIME_SLOTS = ['08:00 AM', '09:00 AM', '10:00 AM']
+const TIME_SLOTS = ['08:00 AM', '09:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM']
 
 const STORAGE_KEY = 'murivest-visit-session'
 

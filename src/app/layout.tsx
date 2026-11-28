@@ -257,22 +257,11 @@ export default function RootLayout({
         </noscript>
 
         {/* Google Consent Default */}
-        <Script id="google-consent-default" strategy="beforeInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('consent', 'default', {
-              analytics_storage: 'denied',
-              ad_storage: 'denied',
-              ad_user_data: 'denied',
-              ad_personalization: 'denied',
-              functionality_storage: 'denied',
-              personalization_storage: 'denied',
-              wait_for_update: 2000,
-            });
-            gtag('js', new Date());
-          `}
-        </Script>
+        <Script
+          id="google-consent-default"
+          src="/google-consent-default.js"
+          strategy="beforeInteractive"
+        />
 
         {/* Google Analytics */}
         <Script

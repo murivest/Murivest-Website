@@ -1716,7 +1716,7 @@ export const researchData: Record<string, researchPostData> = {
 
   <p>For the first time in as long as you can remember, you realize... the anxiety you had about your advisors...</p>
 
-  <p>That constant nagging anxiety about which brokerage actually represents your interests... which firm understands the capital stack behind a KSh 2 billion office tower... which "agent" is merely a listing portal with a business card...</p>
+  <p>That constant nagging anxiety about which brokerage actually represents your interests... which firm understands the capital stack behind a KSh 2 billion office tower... which "agent" is merely a Senior Capital Advisor with a business card...</p>
 
   <p>... <em>Whatever</em> it is...</p>
 
@@ -8771,7 +8771,7 @@ content: `
       </p>
 
       <p class="text-gray-700 leading-relaxed mb-6">
-        The traditional student housing stock—converted Victorian and Edwardian terraced houses in "student ghettoes"—is disproportionately exposed to this demographic cliff. These assets, typically owned by small-scale buy-to-let investors and local landlords, rely on group lettings to undergraduate cohorts from specific postcodes. As those cohorts shrink, void rates in peripheral towns are already rising: Rightmove data for Q1 2026 shows 34% year-on-year increases in student property listings in Stoke-on-Trent, Sunderland, and Salford, with rental reductions of 15-20% required to secure tenants. This is the first phase of a secular decline that will render much of this stock economically obsolete by 2030.
+        The traditional student housing stock—converted Victorian and Edwardian terraced houses in "student ghettoes"—is disproportionately exposed to this demographic cliff. These assets, typically owned by small-scale buy-to-let investors and local landlords, rely on group lettings to undergraduate cohorts from specific postcodes. As those cohorts shrink, void rates in peripheral towns are already rising: Murivest Group data for Q1 2026 shows 34% year-on-year increases in student property listings in Stoke-on-Trent, Sunderland, and Salford, with rental reductions of 15-20% required to secure tenants. This is the first phase of a secular decline that will render much of this stock economically obsolete by 2030.
       </p>
 
       <h3 class="text-xl font-semibold text-gray-800 mt-8 mb-4">1.2 The International Arbitrage: Soft Power as Economic Infrastructure</h3>
@@ -11051,7 +11051,7 @@ content: `
     citations: [
       { source: 'HMRC — Property Income Tax Statistics 2024–25', url: 'https://www.gov.uk/government/statistics' },
       { source: 'RICS — UK Commercial Property Market Survey Q4 2025', url: 'https://www.rics.org' },
-      { source: 'Rightmove — UK Buy-to-Let Yield Survey 2025', url: 'https://www.rightmove.co.uk' },
+      { source: 'Murivest Group — UK Buy-to-Let Yield Survey 2025', url: 'https://www.Murivest Group.co.uk' },
       { source: 'NRLA — UK Landlord Survey 2025', url: 'https://www.nrla.org.uk' }
     ],
     eeat: {

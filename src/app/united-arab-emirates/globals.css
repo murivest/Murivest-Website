@@ -1,6 +1,66 @@
+@import "./_components/brand.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ————————————————————————————————————————————————
+   Neutral root stylesheet (shadcn compatibility tokens only).
+   All Murivest UAE brand tokens, typography and rules live in
+   app/united-arab-emirates/_components/brand.css, scoped under
+   .mvx-root so they never affect the rest of the site.
+   ———————————————————————————————————————————————— */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --radius: 0rem;
+  --background: #F8F6F0;
+  --foreground: #171A18;
+  --card: #F8F6F0;
+  --card-foreground: #171A18;
+  --popover: #F8F6F0;
+  --popover-foreground: #171A18;
+  --primary: #102B21;
+  --primary-foreground: #F8F6F0;
+  --secondary: #102B21;
+  --secondary-foreground: #F8F6F0;
+  --muted: #F8F6F0;
+  --muted-foreground: #858780;
+  --accent: #B8956B;
+  --accent-foreground: #102B21;
+  --destructive: #171A18;
+  --border: rgba(184, 149, 107, 0.35);
+  --input: rgba(184, 149, 107, 0.45);
+  --ring: #B8956B;
+}
+
+html {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
 
 @layer base {
   * {
