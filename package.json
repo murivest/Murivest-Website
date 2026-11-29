@@ -11,6 +11,7 @@
     "freebuff": "freebuff"
   },
   "dependencies": {
+    "@radix-ui/react-accordion": "^1.3.1",
     "@react-google-maps/api": "^2.20.8",
     "@react-pdf/renderer": "^4.3.2",
     "@sanity/image-url": "^1.2.0",
