@@ -34,7 +34,7 @@
 import React, { useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Jost } from 'next/font/google';
+import { Jost } from '@/lib/fonts';
 import {
   Phone,
   Mail,

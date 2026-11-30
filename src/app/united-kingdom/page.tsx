@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import InteractiveButton from "@/components/InteractiveButton";
-import { Cinzel, Jost } from 'next/font/google';
+import { Cinzel, Jost } from '@/lib/fonts';
 import UkMarketOutlookSection from "@/components/sections/UKMarketOutlook";
 
 const cinzel = Cinzel({

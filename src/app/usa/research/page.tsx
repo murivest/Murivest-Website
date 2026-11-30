@@ -1,4 +1,4 @@
-﻿import { Cinzel, Jost } from 'next/font/google';
+import { Cinzel, Jost } from '@/lib/fonts';
 import type { ComponentType } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';

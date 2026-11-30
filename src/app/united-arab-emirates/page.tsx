@@ -18,7 +18,7 @@ import {
   Mail,
 } from 'lucide-react'
 import Image from 'next/image';
-import { Cinzel, Jost } from 'next/font/google';
+import { Cinzel, Jost } from '@/lib/fonts';
 
 const cinzel = Cinzel({
   subsets: ['latin'],

@@ -18,7 +18,7 @@
             US real estate broker, securities broker, QI or tax adviser.
 ─────────────────────────────────────────────────────────────────────────────── */
 
-import { Cinzel, Jost } from 'next/font/google';
+import { Cinzel, Jost } from '@/lib/fonts';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {

@@ -17,7 +17,7 @@
             written mandate · KYC/AML · not a licensed US real estate broker.
 ─────────────────────────────────────────────────────────────────────────────── */
 
-import { Cinzel, Jost } from 'next/font/google';
+import { Cinzel, Jost } from '@/lib/fonts';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Wrench, TrendingUp, Layers, ShieldAlert } from 'lucide-react';

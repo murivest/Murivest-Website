@@ -28,7 +28,7 @@
 ─────────────────────────────────────────────────────────────────────────────── */
 
 import { useState, useMemo, useCallback, useId, ChangeEvent } from 'react';
-import { Cinzel, Jost } from 'next/font/google';
+import { Cinzel, Jost } from '@/lib/fonts';
 import { ArrowLeft, ArrowRight, Check, Circle, CheckCircle, Printer, Copy, RefreshCw } from 'lucide-react';
 
 /* ─── FONTS (Google-hosted) ───────────────────────────────────── */

@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Cinzel, Jost } from 'next/font/google';
+import { Cinzel, Jost } from '@/lib/fonts';
 
 const cinzel = Cinzel({ subsets: ['latin'], weight: ['400'], display: 'swap' });
 const jost = Jost({ subsets: ['latin'], weight: ['300', '400'], display: 'swap' });

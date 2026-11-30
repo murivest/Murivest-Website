@@ -34,7 +34,7 @@
             tax/legal/investment advice.
 ─────────────────────────────────────────────────────────────────────────────── */
 
-import { Cinzel, Jost } from 'next/font/google';
+import { Cinzel, Jost } from '@/lib/fonts';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';

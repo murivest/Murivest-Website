@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { Cinzel, Jost } from 'next/font/google';
+import { Cinzel, Jost } from '@/lib/fonts';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PROPERTY_TYPES } from '../lib/site';

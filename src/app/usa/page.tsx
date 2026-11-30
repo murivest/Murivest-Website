@@ -47,8 +47,7 @@ import { SITE, PROPERTY_TYPES } from "./lib/site";
 import { supabase } from "./lib/supabase";
 import type { PropertyListing, InsightArticle } from "./lib/types";
 import PropertyCard from "./components/PropertyCard";
-import { Playfair_Display, Inter } from "next/font/google";
-import { Cinzel, Jost } from 'next/font/google';
+import { Playfair_Display, Inter, Cinzel, Jost } from '@/lib/fonts';
 
 const cinzel = Cinzel({
   subsets: ['latin'],

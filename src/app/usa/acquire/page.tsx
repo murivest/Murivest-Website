@@ -19,7 +19,7 @@
             muted #5A5A5A · bronze #8B7355 · gold #C9A87C · deep green #0B3D2E.
 ─────────────────────────────────────────────────────────────────────────────── */
 
-import { Cinzel, Cormorant_Garamond, Jost } from 'next/font/google';
+import { Cinzel, Cormorant_Garamond, Jost } from '@/lib/fonts';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PROPERTY_TYPES } from '../lib/site';

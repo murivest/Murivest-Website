@@ -10,7 +10,7 @@
             details/summary FAQ with rotating gold tick.
 ─────────────────────────────────────────────────────────────────────────────── */
 
-import { Cinzel, Jost } from 'next/font/google';
+import { Cinzel, Jost } from '@/lib/fonts';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import CEOInstitutionalProfile from '@/components/CEOInstitutionalProfile';

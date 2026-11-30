@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Shield, Lock, TrendingUp, ArrowUpRight, MapPin } from 'lucide-react';
 import Image from 'next/image';
-import { Cinzel, Jost } from 'next/font/google';
+import { Cinzel, Jost } from '@/lib/fonts';
 
 const cinzel = Cinzel({
   subsets: ['latin'],

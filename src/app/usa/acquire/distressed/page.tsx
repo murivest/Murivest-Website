@@ -21,7 +21,7 @@
    numbered hairline-grid card treatment used across /usa.
 ─────────────────────────────────────────────────────────────────────────────── */
 
-import { Cinzel, Cormorant_Garamond, Jost } from 'next/font/google';
+import { Cinzel, Cormorant_Garamond, Jost } from '@/lib/fonts';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 

@@ -42,7 +42,7 @@
 ─────────────────────────────────────────────────────────────────────────────── */
 
 import React, { useState, useCallback, useRef, useEffect } from 'react'
-import { Cinzel, Jost } from 'next/font/google'
+import { Cinzel, Jost } from '@/lib/fonts'
 import {
   Building2, User, Briefcase, ChevronRight, ChevronLeft,
   Upload, X, Check, AlertCircle, FileText, Image,
