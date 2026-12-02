@@ -2,7 +2,7 @@
 
 import { Shield, Lock, AlertCircle, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils/cn'
 
 interface ProtectedRouteNoticeProps {

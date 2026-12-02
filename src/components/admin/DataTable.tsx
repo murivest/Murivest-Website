@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import { Table, TableColumn } from '@/components/ui/Table'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/Badge'
 
 interface DataTableColumn<T> extends TableColumn<T> {

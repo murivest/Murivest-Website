@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Button } from './Button'
+import { Button } from './button'
 
 export interface EmptyStateProps {
   title: string
