@@ -23,6 +23,7 @@ const buttonVariants = cva(
         success: 'bg-green-600 text-white hover:bg-green-700 focus:ring-green-500'
       },
       size: {
+        default: '',
         sm: 'text-sm px-3 py-1.5',
         md: 'text-sm px-4 py-2',
         lg: 'text-base px-6 py-3',
