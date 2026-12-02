@@ -562,7 +562,7 @@ export default function HospitalityPage() {
             UAE Hotel Market Intelligence
           </h2>
           <p className="text-sm text-[#4A4A4A] leading-relaxed mb-12 max-w-xl">
-            Proprietary market data underpins every Murivest advisory mandate. The metrics below reflect prime-corridor performance across Dubai and Abu Dhabi.
+            Proprietary market data underpins every Murivest Commercial Services mandate. The metrics below reflect prime-corridor performance across Dubai and Abu Dhabi.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 mb-6">

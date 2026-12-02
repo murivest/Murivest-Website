@@ -1788,7 +1788,7 @@ export const researchData: Record<string, researchPostData> = {
 
   <p>Everyday professional rigor that is nearly impossible to find in the daily churn of Kenyan retail brokerage.</p>
 
-  <p>"Ninety-five percent of Kenyan investors still transact through agents who have never read a tenancy schedule," our Murivest advisory director said upon our last review of the market.</p>
+  <p>"Ninety-five percent of Kenyan investors still transact through agents who have never read a tenancy schedule," our Murivest Commercial Services director said upon our last review of the market.</p>
 
   <p>"Obscene concentration in transactional brokerage," he said, "is a uniquely Kenyan retail investor problem."</p>
 
@@ -1956,7 +1956,7 @@ export const researchData: Record<string, researchPostData> = {
 
   <h2>The Insider Email That Drove Me to Rush This Guide to You Today</h2>
 
-  <p>Recently, our Murivest advisory director shot me an urgent email with this groundbreaking news...</p>
+  <p>Recently, our Murivest Commercial Services director shot me an urgent email with this groundbreaking news...</p>
 
   <p>Here's what he said...</p>
 
@@ -2024,7 +2024,7 @@ export const researchData: Record<string, researchPostData> = {
     <p>Then, we were introduced to the concept of mandate-based advisory through a "Private Advisory Consultation" with Murivest. What we found was beyond all expectations. It was far more rigorous than anything we had experienced through conventional agencies... at a fraction of the misalignment risk. It became a no-brainer.</p>
   </blockquote>
 
-  <p>J.T. received an invitation exactly like the one you're reading. He realized the opportunity before him and immediately took action by emailing our Murivest advisory team directly at <a href="mailto:capital@murivest.com">capital@murivest.com</a>.</p>
+  <p>J.T. received an invitation exactly like the one you're reading. He realized the opportunity before him and immediately took action by emailing our Murivest Commercial Services team directly at <a href="mailto:capital@murivest.com">capital@murivest.com</a>.</p>
 
   <p>J.T. is one of the few people who took advantage of the direct advisory access available at the time.</p>
 
@@ -2196,7 +2196,7 @@ export const researchData: Record<string, researchPostData> = {
 
   <p>Before you call in to reserve your consultation slot, here's how this will work.</p>
 
-  <p>My name, by the way, is the Murivest Advisory Director.</p>
+  <p>My name, by the way, is the Murivest Commercial Services Director.</p>
 
   <p>I'm director of <strong>Murivest Group Ltd</strong> and will be the host of this upcoming <strong>Private Advisory Consultation.</strong></p>
 
@@ -2282,7 +2282,7 @@ export const researchData: Record<string, researchPostData> = {
 
   <p>Regards,</p>
 
-  <p><strong>Murivest Advisory Director</strong><br>
+  <p><strong>Murivest Commercial Services Director</strong><br>
   Director, Murivest Group Ltd<br>
   October 2026</p>
 
@@ -3099,7 +3099,7 @@ export const researchData: Record<string, researchPostData> = {
   
   <p>Everyday passive income that is nearly impossible to find in the daily grind of Kenyan retail investment.</p>
   
-  <p>"Ninety-five percent of Kenyan investors are chasing residential plots," our Murivest advisory director said upon our last site visit.</p>
+  <p>"Ninety-five percent of Kenyan investors are chasing residential plots," our Murivest Commercial Services director said upon our last site visit.</p>
   
   <p>"Obscene concentration in speculative land," he said, "is a uniquely Kenyan retail investor problem."</p>
   
@@ -3272,7 +3272,7 @@ export const researchData: Record<string, researchPostData> = {
   
   <h2>The Insider Email That Drove Me to Rush This Letter to You Today</h2>
   
-  <p>Recently, our Murivest advisory director shot me an urgent email with this groundbreaking news...</p>
+  <p>Recently, our Murivest Commercial Services director shot me an urgent email with this groundbreaking news...</p>
   
   <p>Here's what he said...</p>
   
@@ -3344,7 +3344,7 @@ export const researchData: Record<string, researchPostData> = {
     <p>Then, we got an invitation for a "Private Site Inspection" at Absa Towers in Nairobi CBD. Since we weren't having much luck with the Parklands pricing, we decided it was worth a shot. What we found was beyond all expectations. It was far more institutionally sound than anything we saw in Parklands... at about a third of the price per square meter. It became a no-brainer.</p>
   </blockquote>
   
-  <p>J.T. received an invitation exactly like the one you're reading. He realized the opportunity before him and immediately took action by emailing our Murivest advisory team directly at <a href="mailto:capital@murivest.com">capital@murivest.com</a>.</p>
+  <p>J.T. received an invitation exactly like the one you're reading. He realized the opportunity before him and immediately took action by emailing our Murivest Commercial Services team directly at <a href="mailto:capital@murivest.com">capital@murivest.com</a>.</p>
   
   <p>J.T. is one of the few people who took advantage of the direct institutional access available at the time.</p>
   
@@ -3486,7 +3486,7 @@ export const researchData: Record<string, researchPostData> = {
   
   <p>Before you call in to reserve your inspection slot, here's how this will work.</p>
   
-  <p>My name, by the way, is the Murivest Advisory Director.</p>
+  <p>My name, by the way, is the Murivest Commercial Services Director.</p>
   
   <p>I'm director of <strong>Murivest Group Ltd</strong> and will be the host of this upcoming <strong>Private Site Inspection.</strong></p>
   
@@ -3584,7 +3584,7 @@ export const researchData: Record<string, researchPostData> = {
   
   <p>Regards,</p>
   
-  <p><strong>Murivest Advisory Director</strong><br>
+  <p><strong>Murivest Commercial Services Director</strong><br>
   Director, Murivest Group Ltd<br>
   May 2026</p>
   

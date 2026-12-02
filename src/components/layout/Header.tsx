@@ -162,7 +162,7 @@ const GLOBAL_NAV: NavItem[] = [
   {
     label: 'Careers',
     href: '/careers',
-    description: 'Join the Murivest advisory team',
+    description: 'Join the Murivest Commercial Services team',
     icon: FileText,
   },
   {

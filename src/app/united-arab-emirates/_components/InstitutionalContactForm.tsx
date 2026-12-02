@@ -189,7 +189,7 @@ export default function InstitutionalContactForm() {
             Thank You.
           </h2>
           <p className="font-body text-sm md:text-base text-[#595959] leading-relaxed">
-            A member of the Murivest advisory team will respond within one
+            A member of the Murivest Commercial Services team will respond within one
             business day. Every detail you have shared remains confidential.
           </p>
         </div>

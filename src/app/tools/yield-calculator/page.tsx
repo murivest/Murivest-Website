@@ -187,7 +187,7 @@ export default function YieldCalculator() {
                 mandates against institutional return thresholds.
               </p>
               <p className="text-[14px] leading-[1.8] text-[#5A5A5A] font-light">
-                Murivest advisory engagements include full NOI modelling, vacancy stress-testing, 
+                Murivest Commercial Services engagements include full NOI modelling, vacancy stress-testing, 
                 and exit yield sensitivity analysis for private capital and family offices.
               </p>
             </div>

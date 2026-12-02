@@ -101,7 +101,7 @@ export const metadata: Metadata = {
     'institutional advisory leadership',
     'commercial real estate leadership Nairobi',
     'Murivest Group Ltd',
-    'Murivest Advisory',
+    'Murivest Commercial Services',
   ],
   alternates: { canonical: URL },
   openGraph: {

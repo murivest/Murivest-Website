@@ -264,7 +264,7 @@ const SAFEGUARDS = [
 
 const FAQS = [
   {
-    question: 'What services does Murivest advisory cover?',
+    question: 'What services does Murivest Commercial Services cover?',
     answer:
       'Five service lines across the commercial real estate lifecycle: acquisition advisory, disposition advisory, portfolio advisory, strategy and valuation support. Each is delivered under a written mandate scoped to a single client.',
   },
@@ -581,7 +581,7 @@ export default function AdvisoryPage() {
           AT A GLANCE
       ═══════════════════════════════════════════════════════════ */}
       <section
-        aria-label="Murivest advisory services at a glance"
+        aria-label="Murivest Commercial Services services at a glance"
         className="bg-[#F8F7F4] text-[#2C2C2C] border-b border-[#E5E2DC]"
       >
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16 py-16 lg:py-20">

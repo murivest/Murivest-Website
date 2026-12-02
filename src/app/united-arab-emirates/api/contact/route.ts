@@ -123,7 +123,7 @@ Received: ${new Date().toLocaleString('en-KE', { timeZone: 'Africa/Nairobi' })}
           address: process.env.SMTP_FROM || 'capital@murivest.com',
         },
         to: email,
-        subject: 'Your inquiry has been received — Murivest Advisory',
+        subject: 'Your inquiry has been received — Murivest Commercial Services',
         text: `
 Dear ${name || 'Valued Contact'},
 

@@ -646,7 +646,7 @@ export default function AjmanPage() {
         </div>
       </section>
 
-      {/* ====== MURIVEST ADVISORY ====== */}
+      {/* ====== Murivest Commercial Services ====== */}
       <section className="py-20 md:py-32 lg:py-40 px-6 md:px-12 lg:px-20 bg-[#FAF9F6]">
         <div className="max-w-[1400km] mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">

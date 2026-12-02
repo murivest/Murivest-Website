@@ -202,7 +202,7 @@ export const researchData: Record<string, researchPostData> = {
   
   <p>Regards,</p>
   
-  <p><strong>Murivest Advisory Director</strong><br>
+  <p><strong>Murivest Commercial Services Director</strong><br>
   Director, Murivest Group Ltd<br>
   October 2026</p>
   
@@ -525,7 +525,7 @@ export const researchData: Record<string, researchPostData> = {
 
   <p>Murivest Group Ltd is a Global commercial real estate services firm established in 2025 and operating on a mandate basis. Our primary ground data is in Kenya. Our research on the other seven markets is desk-based, drawn from official sources, regulators, law-firm guides and published market research, and it is labelled as such. We do not rank the eight markets, and nothing here is a recommendation to invest in any of them.</p>
 
-  <p>If you are assessing a commercial property requirement in Kenya or comparing it with other markets, you can <a href="https://murivest.com/contact">arrange a briefing with the Murivest advisory team</a> or write to <a href="mailto:capital@murivest.com">capital@murivest.com</a>. Murivest provides advisory services only, and does not pool capital.</p>
+  <p>If you are assessing a commercial property requirement in Kenya or comparing it with other markets, you can <a href="https://murivest.com/contact">arrange a briefing with the Murivest Commercial Services team</a> or write to <a href="mailto:capital@murivest.com">capital@murivest.com</a>. Murivest provides advisory services only, and does not pool capital.</p>
 
   <h2>References</h2>
   <ul>

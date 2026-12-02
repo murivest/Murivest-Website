@@ -215,7 +215,7 @@ const BookingCalendar = () => {
                   frameBorder="0"
                   className="absolute inset-0"
                   style={{ backgroundColor: 'white' }}
-                  title="Murivest Advisory Schedule"
+                  title="Murivest Commercial Services Schedule"
                   loading="lazy"
                 />
               </div>
@@ -243,7 +243,7 @@ const BookingCalendar = () => {
         <div className="border-t border-[#E5E2DC] py-8 md:py-12">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <p className="text-[11px] tracking-wide text-[#5A5A5A]/60">
-              Murivest Advisory · Parklands, Nairobi
+              Murivest Commercial Services · Parklands, Nairobi
             </p>
             <p className="text-[11px] tracking-wide text-[#5A5A5A]/60">
               Private consultations by appointment only

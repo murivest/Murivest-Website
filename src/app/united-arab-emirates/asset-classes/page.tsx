@@ -1066,7 +1066,7 @@ export default function UaeAssetClassesPage() {
               Build a UAE Real Estate Allocation Strategy
             </h2>
             <p className="text-base md:text-lg text-white/65 leading-relaxed max-w-2xl mb-8">
-              Murivest advisory engagements begin with sector allocation, not asset selection.
+              Murivest Commercial Services engagements begin with sector allocation, not asset selection.
               Discussions are private, confidential and structured around your mandate, liquidity
               requirements and return objectives. There is no sales process — only institutional
               counsel.

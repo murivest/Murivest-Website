@@ -1,482 +1,825 @@
 'use client'
 
-// ──────────────────────────────────────────────────────────────
-// MURIVEST UK — COUNTRY SUB-HEADER
-// Sits beneath Global Header · 48px · Institutional Minimalism
-// Forest Green #1B4332 · Brass #B8956B · Cream #FAF9F6
-// ──────────────────────────────────────────────────────────────
+/* ─────────────────────────────────────────────────────────────────────────────
+   MURIVEST GROUP — UNITED KINGDOM HEADER
+   Country sub-header for the /united-kingdom site. Sits beneath the global
+   chrome (sticky top-[56px], 48px bar) and is styled 1:1 with the global
+   homepage's design system — the entrance-hall aesthetic, carried into
+   navigation. Hairlines and whitespace, never boxes.
 
-import React, { useState, useEffect, useRef, useCallback } from 'react'
-import {
-  ChevronDown,
-  X,
-  Menu,
-  ArrowUpRight,
-  TrendingUp,
-  Phone,
-  Mail,
-  Building2,
-  BarChart3,
-  FileText,
-  Users,
-  BookOpen,
-  Briefcase,
-  Landmark,
-  Warehouse,
-  Store,
-  Hotel,
-  Home,
-  LandPlot,
-} from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
+   Design system (aligned with the global homepage):
+     Fonts:   The Seasons (wordmark, taglines, column numerals) — self-hosted
+              via @font-face with a serif fallback stack, byte-identical to
+              the homepage's FONT_CSS. Drop the licensed .woff2 files into
+              /public/fonts/ and both homepage and header resolve together.
+              Jost 300/400/500 (labels, buttons, chrome) via next/font.
+              Times New Roman (descriptions, body copy) — system font.
+     Palette: deep green #17251D (bar, panels — the hero green) ·
+              ivory #F8F7F4 · hairlines white/10–15 on dark · bronze #8B7355 ·
+              gold #C9A87C · deep green #0B3D2E (ivory-button ink) ·
+              overlay #0A1F15.
+     Motifs:  gold-rule eyebrows · Seasons italic taglines · numbered hairline
+              link columns (01, 02, …) · extending hairline rules on hover ·
+              the rotating "+" of the homepage FAQ · region chip beside the
+              Seasons wordmark.
+     Motion:  CSS only — no animation library. One keyframe (mrPanelIn) with
+              the homepage's cubic-bezier easing, disabled under
+              prefers-reduced-motion. framer-motion and lucide-react are
+              deliberately not used here.
+
+   Structure:
+     · 48px bar — Seasons wordmark + "United Kingdom" chip, eight nav
+       sections, Private Office link, Acquire CTA (hairline burger below xl).
+     · Full-width dropdown panels — left rail (eyebrow, tagline, description,
+       overview rule-link) + numbered link columns separated by hairlines.
+     · Mobile — fixed panel at top-[104px] beneath the bar, quiet accordions
+       with the rotating "+", full-width CTAs, the city strip and the
+       compliance line.
+
+   Every href below resolves to a route built by the UK expansion package.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+import { useCallback, useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { Jost } from 'next/font/google'
+
+/* ─── FONTS (Google-hosted) ───────────────────────────────────── */
+const jost = Jost({
+  subsets: ['latin'],
+  weight: ['300', '400', '500'],
+  display: 'swap',
+})
+
+/* ─── NON-GOOGLE FONTS ──────────────────────────────────────────
+   Identical to the global homepage's FONT_CSS — same family name, same
+   /public/fonts/ filenames. Browsers de-duplicate the @font-face rules. */
+const FONT_CSS = `
+@font-face {
+  font-family: 'The Seasons';
+  src: url('/fonts/TheSeasons-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'The Seasons';
+  src: url('/fonts/TheSeasons-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'The Seasons';
+  src: url('/fonts/TheSeasons-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+.seasons { font-family: 'The Seasons', Georgia, 'Times New Roman', serif; }
+.tnr { font-family: 'Times New Roman', Times, Georgia, serif; }
+`;
+
+/* ─── MOTION (homepage easing, CSS only) ──────────────────────── */
+const MOTION_CSS = `
+@keyframes mrPanelIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+.mr-panel { animation: mrPanelIn .3s cubic-bezier(.25,.1,.25,1) both; }
+@media (prefers-reduced-motion: reduce) { .mr-panel { animation: none; } }
+`;
+
+/* ─── SHARED TOKENS ───────────────────────────────────────────── */
+const PAD = 'mx-auto max-w-[1400px] px-6 md:px-12 lg:px-16';
+const FOCUS =
+  'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A87C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#17251D]';
+
+/* ─── TYPES ───────────────────────────────────────────────────── */
+type DropdownItem = { label: string; href: string; sub?: string };
+type DropdownColumn = { heading: string; items: DropdownItem[] };
+type NavSection = {
+  label: string;
+  href: string;
+  tagline: string;
+  description: string;
+  columns: DropdownColumn[];
+};
 
 /* ═══════════════════════════════════════════════════════════════
    NAVIGATION CONFIGURATION — United Kingdom
+   Every href below is a route built by the UK expansion package.
    ═══════════════════════════════════════════════════════════════ */
-
-type DropdownItem = {
-  label: string
-  href: string
-  sub?: string
-  icon?: React.ComponentType<{ size?: number; strokeWidth?: number; className?: string }>
-}
-
-type NavSection = {
-  label: string
-  href?: string
-  description: string
-  columns: DropdownItem[][]
-}
-
 const UK_NAV: NavSection[] = [
   {
-    label: 'Investments',
-    description: 'Direct investment opportunities across the UK',
+    label: 'Buy',
+    href: '/united-kingdom/buy',
+    tagline: 'The register.',
+    description:
+      'The current register and the routes into it — residential, commercial, new-build and land, presented for private and institutional buyers.',
     columns: [
-      [
-        { label: 'Investment Opportunities', href: '/united-kingdom/listings', sub: 'UK property listings' },
-      ],
+      {
+        heading: 'The register',
+        items: [
+          { label: 'All listings', href: '/united-kingdom/listings', sub: 'The full managed dataset' },
+          { label: 'For sale', href: '/united-kingdom/listings/for-sale' },
+          { label: 'To let', href: '/united-kingdom/listings/to-let' },
+          { label: 'Recently added', href: '/united-kingdom/listings/recently-added', sub: 'Latest additions to the dataset' },
+          { label: 'Auctions', href: '/united-kingdom/listings/auctions' },
+          { label: 'Off-market', href: '/united-kingdom/listings/off-market', sub: 'Authorised access only' },
+        ],
+      },
+      {
+        heading: 'Residential',
+        items: [
+          { label: 'Residential property', href: '/united-kingdom/buy/residential-property' },
+          { label: 'Apartments', href: '/united-kingdom/buy/apartments' },
+          { label: 'New-build apartments', href: '/united-kingdom/buy/new-build-apartments' },
+          { label: 'Luxury property', href: '/united-kingdom/buy/luxury-property' },
+          { label: 'First-time buyers', href: '/united-kingdom/buy/first-time-buyers' },
+        ],
+      },
+      {
+        heading: 'Commercial & land',
+        items: [
+          { label: 'Commercial property', href: '/united-kingdom/buy/commercial-property' },
+          { label: 'Investment property', href: '/united-kingdom/buy/investment-property' },
+          { label: 'Buy-to-let', href: '/united-kingdom/buy/buy-to-let' },
+          { label: 'Development land', href: '/united-kingdom/buy/development-land' },
+          { label: 'All developments', href: '/united-kingdom/developments', sub: 'Schemes with full configurations' },
+          { label: 'Apartments for sale', href: '/united-kingdom/apartments-for-sale' },
+        ],
+      },
+    ],
+  },
+  {
+    label: 'Rent',
+    href: '/united-kingdom/rent',
+    tagline: 'Space, quietly found.',
+    description:
+      'Occupier-led search across office, retail, industrial and residential space — let on documented terms.',
+    columns: [
+      {
+        heading: 'Commercial',
+        items: [
+          { label: 'Offices', href: '/united-kingdom/rent/offices' },
+          { label: 'Retail', href: '/united-kingdom/rent/retail' },
+          { label: 'Industrial', href: '/united-kingdom/rent/industrial' },
+          { label: 'Warehouses', href: '/united-kingdom/rent/warehouses' },
+          { label: 'Commercial property', href: '/united-kingdom/rent/commercial-property' },
+          { label: 'Commercial property to let', href: '/united-kingdom/commercial-property-to-let' },
+        ],
+      },
+      {
+        heading: 'Residential',
+        items: [
+          { label: 'Residential property', href: '/united-kingdom/rent/residential-property' },
+          { label: 'Apartments', href: '/united-kingdom/rent/apartments' },
+          { label: 'To-let register', href: '/united-kingdom/listings/to-let', sub: 'The full availability list' },
+        ],
+      },
+    ],
+  },
+  {
+    label: 'Invest',
+    href: '/united-kingdom/invest',
+    tagline: 'Yield, underwritten.',
+    description:
+      'Acquisition strategy, allocation and cross-border counsel — mandate-based engagements for private and institutional capital.',
+    columns: [
+      {
+        heading: 'Routes to market',
+        items: [
+          { label: 'Investment opportunities', href: '/united-kingdom/listings', sub: 'Published UK availability' },
+          { label: 'Acquisition mandate', href: '/united-kingdom/acquisition-mandate', sub: 'Mandated acquisition search' },
+          { label: 'Off-market', href: '/united-kingdom/invest/off-market', sub: 'Discreet, authorised introductions' },
+          { label: 'Institutional investors', href: '/united-kingdom/invest/institutional-investors', sub: 'Core capital engagement' },
+          { label: 'Strategy', href: '/united-kingdom/invest/strategy' },
+          { label: 'Opportunities', href: '/united-kingdom/invest/opportunities' },
+        ],
+      },
+      {
+        heading: 'Asset classes',
+        items: [
+          { label: 'Office investment', href: '/united-kingdom/invest/office-investment' },
+          { label: 'Retail investment', href: '/united-kingdom/invest/retail-investment' },
+          { label: 'Industrial investment', href: '/united-kingdom/invest/industrial-investment' },
+          { label: 'Residential investment', href: '/united-kingdom/invest/residential-investment' },
+          { label: 'Buy-to-let', href: '/united-kingdom/invest/buy-to-let' },
+          { label: 'All sectors', href: '/united-kingdom/sectors', sub: 'Sector coverage across the UK' },
+        ],
+      },
+      {
+        heading: 'Analysis & cross-border',
+        items: [
+          { label: 'Investment analysis', href: '/united-kingdom/invest/investment-analysis' },
+          { label: 'Commercial property', href: '/united-kingdom/invest/commercial-property' },
+          { label: 'International buyers', href: '/united-kingdom/international-buyers', sub: 'Guidance for overseas purchasers' },
+          { label: 'Buying property in the UK', href: '/united-kingdom/international-buyers/buying-property-in-the-uk' },
+          { label: 'International capital', href: '/united-kingdom/services/international-capital', sub: 'Cross-border engagement' },
+        ],
+      },
+    ],
+  },
+  {
+    label: 'Sell',
+    href: '/united-kingdom/sell',
+    tagline: 'The discreet exit.',
+    description:
+      'Disposition counsel for single assets and portfolios — confidential consultation and a structured, documented process.',
+    columns: [
+      {
+        heading: 'By asset',
+        items: [
+          { label: 'Investment property', href: '/united-kingdom/sell/investment-property' },
+          { label: 'Commercial property', href: '/united-kingdom/sell/commercial-property' },
+          { label: 'Office building', href: '/united-kingdom/sell/office-building' },
+          { label: 'Industrial property', href: '/united-kingdom/sell/industrial-property' },
+          { label: 'Retail investment', href: '/united-kingdom/sell/retail-investment' },
+        ],
+      },
+      {
+        heading: 'The process',
+        items: [
+          { label: 'Submit property', href: '/united-kingdom/sell/submit-property' },
+          { label: 'Confidential consultation', href: '/united-kingdom/sell/confidential-consultation' },
+          { label: 'Disposal advisory', href: '/united-kingdom/services/disposal-advisory', sub: 'Structured disposals' },
+          { label: 'Auction advisory', href: '/united-kingdom/services/auction-advisory' },
+          { label: 'Portfolio advisory', href: '/united-kingdom/services/portfolio-advisory', sub: 'Multi-asset portfolios' },
+        ],
+      },
+    ],
+  },
+  {
+    label: 'Locations',
+    href: '/united-kingdom/locations',
+    tagline: 'Address by address.',
+    description:
+      'London’s prime districts and the UK’s principal regional cities, each with a market page of its own.',
+    columns: [
+      {
+        heading: 'Principal markets',
+        items: [
+          { label: 'London', href: '/united-kingdom/locations/london', sub: 'City hub and district pages' },
+          { label: 'Manchester', href: '/united-kingdom/locations/manchester' },
+          { label: 'Birmingham', href: '/united-kingdom/locations/birmingham' },
+          { label: 'Leeds', href: '/united-kingdom/locations/leeds' },
+        ],
+      },
+      {
+        heading: 'London districts',
+        items: [
+          { label: 'Mayfair', href: '/united-kingdom/locations/london/mayfair' },
+          { label: 'Chelsea', href: '/united-kingdom/locations/london/chelsea' },
+          { label: 'Knightsbridge', href: '/united-kingdom/locations/london/knightsbridge' },
+          { label: 'West End', href: '/united-kingdom/locations/london/west-end' },
+          { label: 'Docklands', href: '/united-kingdom/locations/london/docklands' },
+          { label: 'Canary Wharf', href: '/united-kingdom/locations/london/canary-wharf' },
+          { label: 'Stratford', href: '/united-kingdom/locations/london/stratford' },
+        ],
+      },
+      {
+        heading: 'Further coverage',
+        items: [
+          { label: 'Bristol', href: '/united-kingdom/locations/bristol' },
+          { label: 'Liverpool', href: '/united-kingdom/locations/liverpool' },
+          { label: 'Edinburgh', href: '/united-kingdom/locations/edinburgh' },
+          { label: 'Glasgow', href: '/united-kingdom/locations/glasgow' },
+        ],
+      },
+    ],
+  },
+  {
+    label: 'Services',
+    href: '/united-kingdom/services',
+    tagline: 'The practice.',
+    description:
+      'Advisory and specialist engagement under written mandate — advisory-only, KYC/AML verified.',
+    columns: [
+      {
+        heading: 'Advisory',
+        items: [
+          { label: 'Acquisition advisory', href: '/united-kingdom/services/acquisition-advisory', sub: 'Search, negotiation, execution' },
+          { label: 'Investment advisory', href: '/united-kingdom/services/investment-advisory' },
+          { label: 'Disposal advisory', href: '/united-kingdom/services/disposal-advisory', sub: 'Structured disposals' },
+          { label: 'Portfolio advisory', href: '/united-kingdom/services/portfolio-advisory', sub: 'Multi-asset portfolios' },
+          { label: 'Occupier advisory', href: '/united-kingdom/services/occupier-advisory', sub: 'Occupier representation' },
+        ],
+      },
+      {
+        heading: 'Specialist',
+        items: [
+          { label: 'Off-market sourcing', href: '/united-kingdom/services/off-market-sourcing' },
+          { label: 'Auction advisory', href: '/united-kingdom/services/auction-advisory' },
+          { label: 'International capital', href: '/united-kingdom/services/international-capital', sub: 'Cross-border engagement' },
+        ],
+      },
     ],
   },
   {
     label: 'Research',
-    description: 'Market intelligence and sector analysis',
+    href: '/united-kingdom/research',
+    tagline: 'Intelligence before capital.',
+    description:
+      'Primary market intelligence and practical guides — drawn from ground data, not third-party aggregates.',
     columns: [
-      [
-        { label: 'UK Research', href: '/united-kingdom/research', sub: 'Macro overview & outlook' },
-        { label: 'London Market Report Q2 2026', href: '/united-kingdom/research/london-commercial-real-estate-market-report-q2-2026', sub: 'Commercial real estate report' },
-        { label: 'UK Industrial Growth Corridors', href: '/united-kingdom/research/industrial-property-investment-uk-growth-corridors-2026', sub: 'Industrial investment analysis' },
-      ],
+      {
+        heading: 'Intelligence',
+        items: [
+          { label: 'Market reports', href: '/united-kingdom/research/market-reports' },
+          { label: 'Economics', href: '/united-kingdom/research/economics', sub: 'Context for property decisions' },
+          { label: 'Case studies', href: '/united-kingdom/research/case-studies' },
+          { label: 'Investment', href: '/united-kingdom/research/investment' },
+          { label: 'Market outlook', href: '/united-kingdom/market-outlook', sub: 'Directional view by market' },
+        ],
+      },
+      {
+        heading: 'By sector',
+        items: [
+          { label: 'Commercial property', href: '/united-kingdom/research/commercial-property' },
+          { label: 'Offices', href: '/united-kingdom/research/offices' },
+          { label: 'Industrial', href: '/united-kingdom/research/industrial' },
+          { label: 'Residential', href: '/united-kingdom/research/residential' },
+          { label: 'Retail', href: '/united-kingdom/research/retail' },
+        ],
+      },
+      {
+        heading: 'Guides — buying',
+        items: [
+          { label: 'The buying process', href: '/united-kingdom/property-guides/buying-process' },
+          { label: 'Stamp duty', href: '/united-kingdom/property-guides/stamp-duty' },
+          { label: 'Mortgage guide', href: '/united-kingdom/property-guides/mortgage-guide' },
+          { label: 'Buying off-plan', href: '/united-kingdom/property-guides/buying-off-plan' },
+          { label: 'Leasehold vs freehold', href: '/united-kingdom/property-guides/leasehold-vs-freehold' },
+        ],
+      },
+      {
+        heading: 'Guides — costs & risk',
+        items: [
+          { label: 'Rental yields', href: '/united-kingdom/property-guides/rental-yields' },
+          { label: 'Ownership costs', href: '/united-kingdom/property-guides/property-ownership-costs' },
+          { label: 'Hidden property costs', href: '/united-kingdom/property-guides/hidden-property-costs' },
+          { label: 'Off-plan risks', href: '/united-kingdom/property-guides/off-plan-property-risks' },
+          { label: 'Developer due diligence', href: '/united-kingdom/property-guides/property-developer-due-diligence' },
+        ],
+      },
     ],
   },
   {
     label: 'About',
-    description: 'Firm profile and private office access',
+    href: '/united-kingdom/about',
+    tagline: 'The firm behind the desk.',
+    description:
+      'The firm, its governance and the private office — engagements open with a written mandate.',
     columns: [
-      [
-        { label: 'Murivest Group UK', href: '/united-kingdom/about', sub: 'Heritage & philosophy' },
-        { label: 'Leadership', href: '/leadership', sub: 'Executive leadership' },
-        { label: 'Contact', href: '/united-kingdom/contact', sub: 'Private office inquiry' },
-        { label: 'Compliance', href: '/compliance', sub: 'Regulatory information' },
-      ],
+      {
+        heading: 'The firm',
+        items: [
+          { label: 'Murivest Group UK', href: '/united-kingdom/about', sub: 'Heritage and philosophy' },
+          { label: 'Why Murivest', href: '/united-kingdom/about/why-murivest' },
+          { label: 'Our approach', href: '/united-kingdom/about/our-approach' },
+          { label: 'How we work', href: '/united-kingdom/about/how-we-work', sub: 'The mandate process' },
+          { label: 'Investment philosophy', href: '/united-kingdom/about/investment-philosophy' },
+          { label: 'Leadership', href: '/united-kingdom/about/our-team' },
+        ],
+      },
+      {
+        heading: 'Engagement',
+        items: [
+          { label: 'Contact', href: '/united-kingdom/contact', sub: 'Private office enquiry' },
+          { label: 'Book consultation', href: '/united-kingdom/book-consultation' },
+          { label: 'Register interest', href: '/united-kingdom/register-interest', sub: 'Discreet requirement registration' },
+          { label: 'Request information', href: '/united-kingdom/request-information' },
+          { label: 'Investor suite', href: '/united-kingdom/investor', sub: 'Verified client access' },
+          { label: 'Frequently asked questions', href: '/united-kingdom/faq' },
+        ],
+      },
+      {
+        heading: 'Governance',
+        items: [
+          { label: 'Regulatory disclosures', href: '/united-kingdom/legal/regulatory-disclosures' },
+          { label: 'Privacy policy', href: '/united-kingdom/legal/privacy-policy' },
+          { label: 'Cookie policy', href: '/united-kingdom/legal/cookie-policy' },
+          { label: 'Terms of use', href: '/united-kingdom/legal/terms' },
+        ],
+      },
     ],
   },
-]
+];
 
-/* ═══════════════════════════════════════════════════════════════
-   COMPACT DROPDOWN
-   ═══════════════════════════════════════════════════════════════ */
+/* ─── HELPERS ─────────────────────────────────────────────────── */
 
-const CompactDropdown = ({
-  section,
-  onClose,
-}: {
-  section: NavSection
-  onClose: () => void
-}) => {
-  return (
-    <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 z-50 w-[300px]">
-      <motion.div
-        initial={{ opacity: 0, y: -4 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -4 }}
-        transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-        className="bg-[#FAF9F6] border border-[#2D5A45]/10 shadow-[0_8px_32px_rgba(0,0,0,0.08)] overflow-hidden"
-      >
-        <div className="px-5 pt-5 pb-3 border-b border-[#2D5A45]/8">
-          <p className="text-[8px] tracking-[0.3em] uppercase text-[#5A7A6A] font-medium mb-1">
-            {section.description}
-          </p>
-          <h4 className="text-[15px] font-serif text-[#1B4332] tracking-tight">
-            {section.label}
-          </h4>
-        </div>
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
 
-        <div className="p-2">
-          {section.columns.flat().map((item) => {
-            const Icon = item.icon
-            return (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={onClose}
-                className="group flex items-start gap-3 p-3 rounded-sm hover:bg-[#1B4332]/[0.03] transition-colors"
-              >
-                {Icon && (
-                  <Icon
-                    size={14}
-                    strokeWidth={1.5}
-                    className="text-[#B8956B] mt-0.5 shrink-0 opacity-60 group-hover:opacity-100 transition-opacity"
-                  />
-                )}
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[12px] text-[#1A1A1A] group-hover:text-[#1B4332] transition-colors font-medium">
-                      {item.label}
-                    </span>
-                    <ArrowUpRight
-                      size={10}
-                      strokeWidth={1.5}
-                      className="text-[#B8956B] opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
-                    />
-                  </div>
-                  {item.sub && (
-                    <p className="text-[10px] text-[#8A8A8A] mt-0.5 leading-relaxed">
-                      {item.sub}
-                    </p>
-                  )}
-                </div>
-              </a>
-            )
-          })}
-        </div>
+/* Current-section detection: a section lights up when the active
+   path equals its hub or one of its items, or sits beneath one. */
+const isCurrentSection = (pathname: string, section: NavSection): boolean => {
+  const hrefs = [section.href, ...section.columns.flatMap((c) => c.items.map((i) => i.href))];
+  return hrefs.some((href) => pathname === href || pathname.startsWith(`${href}/`));
+};
 
-        {section.href && (
-          <div className="px-4 pb-4 pt-1">
-            <a
-              href={section.href}
-              onClick={onClose}
-              className="flex items-center justify-center gap-2 w-full py-2.5 border border-[#2D5A45]/15 text-[9px] tracking-[0.18em] uppercase text-[#5A7A6A] hover:border-[#B8956B] hover:text-[#B8956B] transition-colors"
-            >
-              See All {section.label}
-              <ArrowUpRight size={10} strokeWidth={1.5} />
-            </a>
-          </div>
-        )}
-      </motion.div>
-    </div>
-  )
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   DESKTOP NAV ITEM
-   ═══════════════════════════════════════════════════════════════ */
-
-const DesktopNavItem = ({
-  section,
-  active,
-  onActivate,
-  onDeactivate,
-}: {
-  section: NavSection
-  active: boolean
-  onActivate: () => void
-  onDeactivate: () => void
-}) => {
-  const ref = useRef<HTMLDivElement>(null)
-  const timerRef = useRef<NodeJS.Timeout | null>(null)
-
-  useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) onDeactivate()
-    }
-    document.addEventListener('mousedown', handler)
-    return () => document.removeEventListener('mousedown', handler)
-  }, [onDeactivate])
-
-  const handleEnter = () => {
-    if (timerRef.current) clearTimeout(timerRef.current)
-    onActivate()
-  }
-
-  const handleLeave = () => {
-    timerRef.current = setTimeout(() => onDeactivate(), 160)
-  }
-
-  return (
-    <div
-      ref={ref}
-      className="relative h-full flex items-center"
-      onMouseEnter={handleEnter}
-      onMouseLeave={handleLeave}
-    >
-      <button
-        onClick={() => (active ? onDeactivate() : onActivate())}
-        className={`flex items-center gap-1 text-[10px] uppercase tracking-[0.14em] transition-colors duration-300 outline-none h-full ${
-          active ? 'text-[#B8956B]' : 'text-[#1A1A1A] hover:text-[#1B4332]'
-        }`}
-      >
-        {section.label}
-        <ChevronDown
-          size={9}
-          strokeWidth={1.5}
-          className={`transition-transform duration-300 ${active ? 'rotate-180' : ''}`}
-        />
-      </button>
-
-      <AnimatePresence>
-        {active && section.columns[0]?.length > 0 && (
-          <CompactDropdown section={section} onClose={onDeactivate} />
-        )}
-      </AnimatePresence>
-    </div>
-  )
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   MOBILE COMPONENTS
-   ═══════════════════════════════════════════════════════════════ */
-
-const MobileAccordion = ({
-  section,
-  isOpen,
-  onToggle,
-  onClose,
-}: {
-  section: NavSection
-  isOpen: boolean
-  onToggle: () => void
-  onClose: () => void
-}) => {
-  return (
-    <div className="border-b border-[#2D5A45]/10">
-      <button
-        onClick={onToggle}
-        className="flex items-center justify-between w-full py-4 px-5 hover:bg-[#1B4332]/[0.02] transition-colors"
-        style={{ minHeight: 48 }}
-      >
-        <span className="text-[11px] uppercase tracking-[0.14em] text-[#1A1A1A] font-medium">
-          {section.label}
-        </span>
-        <ChevronDown
-          size={12}
-          strokeWidth={1.5}
-          className={`text-[#5A7A6A] transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
-        />
-      </button>
-
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-            className="overflow-hidden bg-[#F8F7F4]/60"
-          >
-            <div className="px-5 py-3 space-y-0.5">
-              {section.columns.flat().map((item) => {
-                const Icon = item.icon
-                return (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    onClick={onClose}
-                    className="group flex items-start gap-3 py-3 border-b border-[#2D5A45]/5 last:border-b-0"
-                  >
-                    {Icon && (
-                      <Icon
-                        size={13}
-                        strokeWidth={1.5}
-                        className="text-[#B8956B] mt-0.5 shrink-0"
-                      />
-                    )}
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[13px] text-[#1A1A1A] group-hover:text-[#1B4332] transition-colors">
-                          {item.label}
-                        </span>
-                        <ArrowUpRight
-                          size={10}
-                          strokeWidth={1.5}
-                          className="text-[#B8956B] opacity-0 group-hover:opacity-100 transition-opacity"
-                        />
-                      </div>
-                      {item.sub && (
-                        <p className="text-[10px] text-[#8A8A8A] mt-0.5">{item.sub}</p>
-                      )}
-                    </div>
-                  </a>
-                )
-              })}
-              {section.href && (
-                <a
-                  href={section.href}
-                  onClick={onClose}
-                  className="flex items-center gap-2 mt-3 py-2.5 text-[10px] tracking-[0.14em] uppercase text-[#5A7A6A] hover:text-[#B8956B] transition-colors"
-                >
-                  View All {section.label}
-                  <ArrowUpRight size={10} strokeWidth={1.5} />
-                </a>
-              )}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  )
-}
+/* Panel grid columns follow the section's column count. */
+const panelGrid = (n: number) =>
+  n >= 4 ? 'sm:grid-cols-2 xl:grid-cols-4' : n === 3 ? 'sm:grid-cols-2 xl:grid-cols-3' : 'sm:grid-cols-2';
+const railSpan = (n: number) => (n >= 3 ? 'lg:col-span-3' : 'lg:col-span-4');
+const bodySpan = (n: number) => (n >= 3 ? 'lg:col-span-9' : 'lg:col-span-8');
 
 /* ═══════════════════════════════════════════════════════════════
    MAIN COMPONENT
    ═══════════════════════════════════════════════════════════════ */
-
 export default function UKHeader() {
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
-  const [mobileOpen, setMobileOpen] = useState(false)
-  const [expandedMobile, setExpandedMobile] = useState<string | null>(null)
+  const pathname = usePathname();
+  const [open, setOpen] = useState<string | null>(null); // desktop dropdown, by section label
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [expandedMobile, setExpandedMobile] = useState<string | null>(null);
+  const rootRef = useRef<HTMLElement | null>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const closeAll = useCallback(() => {
-    setActiveDropdown(null)
-    setMobileOpen(false)
-    setExpandedMobile(null)
-  }, [])
+    setOpen(null);
+    setMobileOpen(false);
+    setExpandedMobile(null);
+  }, []);
 
+  const clearPendingClose = useCallback(() => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  }, []);
+
+  /* 160ms grace on mouse-out so the pointer can travel bar → panel. */
+  const scheduleClose = useCallback(() => {
+    clearPendingClose();
+    closeTimer.current = setTimeout(() => setOpen(null), 160);
+  }, [clearPendingClose]);
+
+  const openSection = useCallback(
+    (label: string) => {
+      clearPendingClose();
+      setOpen(label);
+    },
+    [clearPendingClose],
+  );
+
+  /* Close everything whenever the route changes (covers in-app
+     navigation, browser back and forward). */
   useEffect(() => {
-    closeAll()
-  }, [closeAll])
+    closeAll();
+  }, [pathname, closeAll]);
+
+  /* Escape closes whichever layer is open. */
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeAll();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [closeAll]);
+
+  /* Press outside the header closes the desktop dropdown. */
+  useEffect(() => {
+    if (open === null) return;
+    const onDown = (e: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(null);
+    };
+    document.addEventListener('mousedown', onDown);
+    return () => document.removeEventListener('mousedown', onDown);
+  }, [open]);
+
+  /* Timer cleanup on unmount. */
+  useEffect(() => clearPendingClose, [clearPendingClose]);
 
   return (
     <>
-      <header className="sticky top-[56px] z-40 bg-[#F8F7F4] border-b border-[#2D5A45]/8 h-[48px]">
-        <div className="max-w-[1600px] mx-auto px-6 xl:px-10 h-full">
-          <div className="flex items-center justify-between h-full">
-            {/* Left: Country Identity */}
-            <a
-              href="/united-kingdom"
-              className="flex items-center gap-2.5 shrink-0 group"
-            >
-              <span className="text-[13px] font-serif tracking-[0.12em] text-[#1B4332] group-hover:text-[#B8956B] transition-colors duration-300">
-                MURIVEST UK
-              </span>
-              <span className="hidden md:block w-px h-3 bg-[#2D5A45]/15" />
-              <span className="hidden md:block text-[8px] tracking-[0.3em] uppercase text-[#5A7A6A] font-light">
-                London Office
-              </span>
-            </a>
+      <header ref={rootRef} className={`${jost.className} sticky top-[56px] z-40`}>
+        <style dangerouslySetInnerHTML={{ __html: FONT_CSS }} />
+        <style dangerouslySetInnerHTML={{ __html: MOTION_CSS }} />
 
-            {/* Center: Desktop Nav */}
-            <nav className="hidden lg:flex items-center h-full gap-7 xl:gap-9">
-              {UK_NAV.map((section) => (
-                <DesktopNavItem
-                  key={section.label}
-                  section={section}
-                  active={activeDropdown === section.label}
-                  onActivate={() => setActiveDropdown(section.label)}
-                  onDeactivate={() => setActiveDropdown(null)}
-                />
-              ))}
-            </nav>
+        {/* Scrim — beneath the bar and panels, above the page. */}
+        {open !== null && (
+          <div
+            aria-hidden="true"
+            onClick={closeAll}
+            className="fixed inset-0 -z-10 bg-[#0A1F15]/35"
+          />
+        )}
 
-            {/* Right: Actions */}
-            <div className="flex items-center gap-4">
-              <a
-                href="/united-kingdom/contact"
-                className="hidden md:flex items-center gap-1.5 text-[9px] uppercase tracking-[0.14em] text-[#5A7A6A] hover:text-[#1B4332] transition-colors"
+        <div className="relative">
+          {/* ═══ THE BAR — 48px, the hero green, hairline base ═══ */}
+          <div className="border-b border-white/15 bg-[#17251D]">
+            <div className={`${PAD} flex h-12 items-center justify-between gap-6`}>
+              {/* Identity — Seasons wordmark + region chip */}
+              <Link
+                href="/united-kingdom"
+                aria-label="Murivest United Kingdom — home"
+                className={`group flex shrink-0 items-center gap-3 ${FOCUS}`}
               >
-                <Phone size={11} strokeWidth={1.5} />
-                <span>Private Office</span>
-              </a>
+                <span className="seasons text-[19px] leading-none text-[#F8F7F4] transition-colors duration-300 group-hover:text-[#C9A87C]">
+                  Murivest
+                </span>
+                <span className="hidden h-4 w-px bg-white/20 md:block" aria-hidden="true" />
+                <span className="hidden border border-[#C9A87C]/40 px-2.5 py-[3px] text-[8px] font-medium uppercase tracking-[0.3em] text-[#C9A87C] md:inline-block">
+                  United Kingdom
+                </span>
+              </Link>
 
-              <a
-                href="/underwriting"
-                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#1B4332] text-[#FAF9F6] text-[9px] uppercase tracking-[0.16em] font-medium hover:bg-[#2D5A45] transition-colors"
+              {/* Desktop nav */}
+              <nav
+                aria-label="United Kingdom primary"
+                className="hidden h-full items-stretch xl:flex"
               >
-                <TrendingUp size={10} strokeWidth={1.5} />
-                Underwrite
-              </a>
+                {UK_NAV.map((section) => {
+                  const active = open === section.label;
+                  const current = isCurrentSection(pathname ?? '', section);
+                  return (
+                    <div
+                      key={section.label}
+                      className="group relative flex h-full items-stretch"
+                      onMouseEnter={() => openSection(section.label)}
+                      onMouseLeave={scheduleClose}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => (active ? setOpen(null) : openSection(section.label))}
+                        aria-expanded={active}
+                        aria-haspopup="true"
+                        aria-controls={`uk-panel-${slug(section.label)}`}
+                        className={`relative flex items-center gap-1.5 whitespace-nowrap px-2.5 text-[10px] uppercase tracking-[0.2em] transition-colors duration-300 ${
+                          active || current
+                            ? 'text-[#C9A87C]'
+                            : 'text-[#F8F7F4]/70 hover:text-[#F8F7F4]'
+                        } ${FOCUS}`}
+                      >
+                        {section.label}
+                        <svg
+                          viewBox="0 0 10 6"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1"
+                          aria-hidden="true"
+                          className={`mt-[1px] h-[5px] w-[9px] transition-transform duration-300 ${active ? 'rotate-180' : ''}`}
+                        >
+                          <path d="m1 1 4 4 4-4" />
+                        </svg>
+                        <span
+                          aria-hidden="true"
+                          className={`absolute inset-x-2.5 bottom-0 h-px origin-left bg-[#C9A87C] transition-transform duration-500 ${
+                            active || current ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                          }`}
+                        />
+                      </button>
+                    </div>
+                  );
+                })}
+              </nav>
 
-              {/* Mobile toggle */}
-              <button
-                onClick={() => setMobileOpen((o) => !o)}
-                className="lg:hidden p-2 -mr-2 text-[#1B4332]"
-                style={{ minWidth: 44, minHeight: 44 }}
-              >
-                {mobileOpen ? (
-                  <X size={18} strokeWidth={1.5} />
-                ) : (
-                  <Menu size={18} strokeWidth={1.5} />
-                )}
-              </button>
+              {/* Actions */}
+              <div className="flex shrink-0 items-center gap-5">
+                <Link
+                  href="/united-kingdom/contact"
+                  className={`hidden items-center whitespace-nowrap text-[10px] uppercase tracking-[0.2em] text-[#F8F7F4]/60 transition-colors duration-300 hover:text-[#C9A87C] md:inline-flex ${FOCUS}`}
+                >
+                  Private Office
+                </Link>
+                <Link
+                  href="/united-kingdom/acquisition-mandate"
+                  className={`hidden items-center whitespace-nowrap bg-[#F8F7F4] px-5 py-2 text-[9px] font-medium uppercase tracking-[0.22em] text-[#0B3D2E] transition-colors duration-500 hover:bg-[#C9A87C] hover:text-[#17251D] sm:inline-flex ${FOCUS}`}
+                >
+                  Acquire
+                </Link>
+
+                {/* Mobile toggle — two hairlines, morphing to an X */}
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen((o) => !o)}
+                  aria-expanded={mobileOpen}
+                  aria-controls="uk-mobile-panel"
+                  aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
+                  className={`p-2 -mr-2 text-[#F8F7F4] xl:hidden ${FOCUS}`}
+                  style={{ minWidth: 44, minHeight: 44 }}
+                >
+                  <span className="relative mx-auto block h-[10px] w-[22px]">
+                    <span
+                      aria-hidden="true"
+                      className={`absolute left-0 top-0 h-px w-full bg-current transition-transform duration-300 ${
+                        mobileOpen ? 'translate-y-[5px] rotate-45' : ''
+                      }`}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className={`absolute bottom-0 left-0 h-px w-full bg-current transition-transform duration-300 ${
+                        mobileOpen ? '-translate-y-[4px] rotate-45' : ''
+                      }`}
+                    />
+                  </span>
+                </button>
+              </div>
             </div>
           </div>
+
+          {/* ═══ DROPDOWN PANELS — full-width, seamless with the bar ═══ */}
+          {UK_NAV.map((section) =>
+            open === section.label ? (
+              <div
+                key={section.label}
+                id={`uk-panel-${slug(section.label)}`}
+                className="mr-panel absolute left-0 top-full hidden w-full border-b border-white/10 bg-[#17251D] xl:block"
+                onMouseEnter={clearPendingClose}
+                onMouseLeave={scheduleClose}
+              >
+                <div className={`${PAD} grid gap-x-16 gap-y-10 py-10 lg:grid-cols-12`}>
+                  {/* Left rail */}
+                  <div className={railSpan(section.columns.length)}>
+                    <div className="flex items-center gap-3">
+                      <span className="h-px w-8 bg-[#C9A87C]" aria-hidden="true" />
+                      <p className="text-[9px] font-medium uppercase tracking-[0.35em] text-[#C9A87C]">
+                        {section.label}
+                      </p>
+                    </div>
+                    <p className="seasons mt-5 text-[22px] italic leading-[1.25] text-[#F8F7F4]">
+                      {section.tagline}
+                    </p>
+                    <p className="tnr mt-4 text-[13px] leading-[1.85] text-white/55">
+                      {section.description}
+                    </p>
+                    <Link
+                      href={section.href}
+                      onClick={() => setOpen(null)}
+                      className={`group mt-6 inline-flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.22em] text-[#C9A87C] transition-colors duration-300 hover:text-[#F8F7F4] ${FOCUS}`}
+                    >
+                      Overview
+                      <span
+                        aria-hidden="true"
+                        className="h-px w-6 bg-current transition-all duration-300 group-hover:w-10"
+                      />
+                    </Link>
+                  </div>
+
+                  {/* Numbered hairline columns */}
+                  <div
+                    className={`grid gap-x-8 gap-y-8 sm:grid-cols-2 ${bodySpan(section.columns.length)} ${panelGrid(section.columns.length)}`}
+                  >
+                    {section.columns.map((column) => (
+                      <div key={column.heading}>
+                        <p className="mb-1 text-[9px] font-medium uppercase tracking-[0.3em] text-[#C9A87C]/80">
+                          {column.heading}
+                        </p>
+                        <div className="divide-y divide-white/10">
+                          {column.items.map((item, ii) => (
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              onClick={() => setOpen(null)}
+                              className={`group flex gap-3 py-3 ${FOCUS}`}
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="seasons w-6 shrink-0 text-[12px] leading-5 text-[#8B7355]"
+                              >
+                                {String(ii + 1).padStart(2, '0')}
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <span className="flex items-baseline justify-between gap-3">
+                                  <span className="text-[11px] font-medium uppercase leading-[1.5] tracking-[0.18em] text-[#F8F7F4]/85 transition-colors duration-300 group-hover:text-[#C9A87C]">
+                                    {item.label}
+                                  </span>
+                                  <span
+                                    aria-hidden="true"
+                                    className="h-px w-4 shrink-0 bg-[#C9A87C] opacity-0 transition-all duration-300 group-hover:w-8 group-hover:opacity-100"
+                                  />
+                                </span>
+                                {item.sub && (
+                                  <span className="tnr mt-1 block text-[12px] leading-[1.65] text-white/40">
+                                    {item.sub}
+                                  </span>
+                                )}
+                              </span>
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : null,
+          )}
         </div>
       </header>
 
-      {/* Mobile Panel */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="fixed inset-0 bg-[#0A1F15]/60 z-[55] lg:hidden"
-              style={{ WebkitBackdropFilter: 'blur(4px)', backdropFilter: 'blur(4px)' }}
-              onClick={closeAll}
-            />
-            <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="fixed left-0 right-0 top-[104px] bg-[#FAF9F6] border-b border-[#2D5A45]/10 shadow-[0_12px_40px_rgba(0,0,0,0.1)] z-[56] lg:hidden max-h-[calc(100vh-104px)] overflow-y-auto overscroll-contain"
-            >
-              <div className="py-2">
-                {UK_NAV.map((section) => (
-                  <MobileAccordion
-                    key={section.label}
-                    section={section}
-                    isOpen={expandedMobile === section.label}
-                    onToggle={() =>
-                      setExpandedMobile((prev) =>
-                        prev === section.label ? null : section.label
-                      )
-                    }
-                    onClose={closeAll}
-                  />
-                ))}
-              </div>
+      {/* ═══ MOBILE — overlay + fixed panel beneath the bar ═══ */}
+      {mobileOpen && (
+        <>
+          <div
+            aria-hidden="true"
+            onClick={closeAll}
+            className="fixed inset-0 z-[55] bg-[#0A1F15]/60 xl:hidden"
+            style={{ WebkitBackdropFilter: 'blur(4px)', backdropFilter: 'blur(4px)' }}
+          />
+          <div
+            id="uk-mobile-panel"
+            className="fixed inset-x-0 top-[104px] z-[56] max-h-[calc(100vh-104px)] overflow-y-auto overscroll-contain border-b border-white/10 bg-[#17251D] xl:hidden"
+          >
+            <div className={`${PAD} py-2`}>
+              {UK_NAV.map((section) => {
+                const isOpen = expandedMobile === section.label;
+                const id = `uk-mobile-${slug(section.label)}`;
+                return (
+                  <div key={section.label} className="border-b border-white/10 last:border-b-0">
+                    <button
+                      type="button"
+                      onClick={() => setExpandedMobile(isOpen ? null : section.label)}
+                      aria-expanded={isOpen}
+                      aria-controls={id}
+                      className={`flex w-full items-center justify-between gap-4 py-4 text-left ${FOCUS}`}
+                      style={{ minHeight: 48 }}
+                    >
+                      <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#F8F7F4]/90">
+                        {section.label}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={`text-lg font-light leading-none text-[#C9A87C] transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`}
+                      >
+                        +
+                      </span>
+                    </button>
 
-              <div className="p-5 border-t border-[#2D5A45]/10 space-y-2.5">
-                <a
-                  href="/underwriting"
+                    {/* CSS height animation — grid rows, no library */}
+                    <div
+                      id={id}
+                      className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.25,.1,.25,1)] ${
+                        isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                      }`}
+                    >
+                      <div className="min-h-0 overflow-hidden">
+                        <div className="pb-5">
+                          <Link
+                            href={section.href}
+                            onClick={closeAll}
+                            className={`flex items-center gap-3 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#C9A87C] ${FOCUS}`}
+                          >
+                            Overview
+                            <span aria-hidden="true" className="h-px w-6 bg-current" />
+                          </Link>
+                          {section.columns.map((column) => (
+                            <div key={column.heading}>
+                              <p className="pb-1 pt-4 text-[9px] font-medium uppercase tracking-[0.3em] text-[#C9A87C]/80">
+                                {column.heading}
+                              </p>
+                              {column.items.map((item) => (
+                                <Link
+                                  key={item.href}
+                                  href={item.href}
+                                  onClick={closeAll}
+                                  className={`group block border-b border-white/5 py-2.5 last:border-b-0 ${FOCUS}`}
+                                >
+                                  <span className="block text-[12px] font-medium uppercase tracking-[0.16em] text-[#F8F7F4]/85 transition-colors duration-300 group-hover:text-[#C9A87C]">
+                                    {item.label}
+                                  </span>
+                                  {item.sub && (
+                                    <span className="tnr mt-0.5 block text-[12px] leading-[1.6] text-white/40">
+                                      {item.sub}
+                                    </span>
+                                  )}
+                                </Link>
+                              ))}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Close — the desk, the cities, the compliance line */}
+            <div className={`${PAD} border-t border-white/10 py-6`}>
+              <div className="flex flex-col gap-3">
+                <Link
+                  href="/united-kingdom/acquisition-mandate"
                   onClick={closeAll}
-                  className="flex items-center justify-center gap-2 w-full py-3.5 bg-[#1B4332] text-[#FAF9F6] text-[10px] tracking-[0.18em] uppercase font-semibold hover:bg-[#2D5A45] transition-colors"
+                  className={`flex min-h-12 items-center justify-center bg-[#F8F7F4] px-6 py-3.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#0B3D2E] transition-colors duration-500 hover:bg-[#C9A87C] hover:text-[#17251D] ${FOCUS}`}
                 >
-                  <TrendingUp size={12} strokeWidth={1.5} />
-                  Underwrite a Deal
-                </a>
-                <a
+                  Start an Acquisition Mandate
+                </Link>
+                <Link
                   href="/united-kingdom/contact"
                   onClick={closeAll}
-                  className="flex items-center justify-center gap-2 w-full py-3.5 border border-[#1B4332] text-[#1B4332] text-[10px] tracking-[0.18em] uppercase font-medium hover:bg-[#1B4332] hover:text-[#FAF9F6] transition-colors"
+                  className={`flex min-h-12 items-center justify-center border border-white/40 px-6 py-3.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#F8F7F4] transition-colors duration-500 hover:border-[#C9A87C] hover:text-[#C9A87C] ${FOCUS}`}
                 >
-                  <Mail size={12} strokeWidth={1.5} />
                   Contact Private Office
-                </a>
+                </Link>
               </div>
-
-              <div className="px-5 py-4 text-center border-t border-[#2D5A45]/8">
-                <p className="text-[9px] tracking-[0.25em] uppercase text-[#8A8A8A]">
-                  London · Manchester · Birmingham · Edinburgh · Glasgow · Bristol
-                </p>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+              <p className="mt-6 text-center text-[9px] font-light uppercase tracking-[0.25em] text-white/40">
+                London · Manchester · Birmingham · Leeds · Edinburgh · Glasgow · Bristol
+              </p>
+              <p className="mt-3 text-center text-[8px] font-light uppercase tracking-[0.3em] text-white/25">
+                Advisory-only · Mandate-based · KYC/AML verified
+              </p>
+            </div>
+          </div>
+        </>
+      )}
     </>
-  )
+  );
 }

@@ -168,7 +168,7 @@ export default function KenyaCGTCalculator() {
                 allowances under KRA regulations.
               </p>
               <p className="text-[14px] leading-[1.8] text-[#5A5A5A] font-light">
-                Murivest advisory engagements include full CGT modelling, KRA compliance 
+                Murivest Commercial Services engagements include full CGT modelling, KRA compliance 
                 verification, and exit structuring for institutional and private clients.
               </p>
             </div>

@@ -1,0 +1,30 @@
+// ukSector.ts — sector model (new schema)
+export default {
+  name: 'ukSector',
+  title: 'UK Sector',
+  type: 'document',
+  fields: [
+    { name: 'title', title: 'Title', type: 'string', validation: (Rule: any) => Rule.required() },
+    { name: 'slug', title: 'Slug', type: 'slug', options: { source: 'title' }, validation: (Rule: any) => Rule.required() },
+    { name: 'sectorType', title: 'Sector Type', type: 'string', options: { list: [
+      'Offices','Retail','Industrial & Logistics','Warehousing','Hospitality',
+      'Residential','Build-to-Rent','Mixed-Use','Development Land','Other',
+    ] } },
+    { name: 'introduction', title: 'Introduction', type: 'text', rows: 3 },
+    { name: 'overview', title: 'Overview', type: 'array', of: [{ type: 'block' }] },
+    { name: 'assetCharacteristics', title: 'Asset Characteristics', type: 'array', of: [{ type: 'block' }] },
+    { name: 'marketDrivers', title: 'Market Drivers', type: 'array', of: [{ type: 'block' }] },
+    { name: 'investmentConsiderations', title: 'Investment Considerations', type: 'array', of: [{ type: 'block' }] },
+    { name: 'leasingConsiderations', title: 'Leasing Considerations', type: 'array', of: [{ type: 'block' }] },
+    { name: 'riskFactors', title: 'Risk Factors', type: 'array', of: [{ type: 'block' }] },
+    { name: 'featuredProperties', title: 'Featured Properties', type: 'array', of: [{ type: 'reference', to: [{ type: 'ukProperty' }] }] },
+    { name: 'relatedLocations', title: 'Related Locations', type: 'array', of: [{ type: 'reference', to: [{ type: 'ukLocation' }] }] },
+    { name: 'relatedResearch', title: 'Related Research', type: 'array', of: [{ type: 'reference', to: [{ type: 'ukResearch' }] }] },
+    { name: 'relatedServices', title: 'Related Services', type: 'array', of: [{ type: 'reference', to: [{ type: 'ukService' }] }] },
+    { name: 'heroImage', title: 'Hero Image', type: 'image', options: { hotspot: true } },
+    { name: 'gallery', title: 'Gallery', type: 'array', of: [{ type: 'image', options: { hotspot: true } }] },
+    { name: 'seoTitle', title: 'SEO Title', type: 'string' },
+    { name: 'metaDescription', title: 'Meta Description', type: 'text', rows: 2 },
+    { name: 'publicationStatus', title: 'Publication Status', type: 'string', options: { list: ['draft','published','archived'] }, initialValue: 'draft' },
+  ],
+};

@@ -161,7 +161,7 @@ export default function KenyaTransferCostCalculator() {
                 by transaction complexity, legal counsel, and ArdhiSasa processing fees.
               </p>
               <p className="text-[14px] leading-[1.8] text-[#5A5A5A] font-light">
-                Murivest advisory engagements include full transaction cost modelling and 
+                Murivest Commercial Services engagements include full transaction cost modelling and 
                 KRA compliance verification for institutional buyers.
               </p>
             </div>

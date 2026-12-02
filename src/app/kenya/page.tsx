@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     'commercial advisory',
     'commcercial Capital Markets',
     'murivest properties',
-    'murivest advisory',
+    'Murivest Commercial Services',
     'murivest off market',
     'off market properties',
     'investments',

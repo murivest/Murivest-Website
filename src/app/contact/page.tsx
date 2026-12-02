@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Contact from '@/components/Contact'
 
 export const metadata: Metadata = {
-  title: 'Contact | Murivest Advisory',
+  title: 'Contact | Murivest Group Ltd',
   description: 'Get in touch with Murivest Group Ltd for general enquiries and institutional advisory mandates.',
 }
 
