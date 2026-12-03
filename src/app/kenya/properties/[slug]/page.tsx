@@ -386,20 +386,25 @@ export default async function PropertyPage({
 
 // ─── Static Params ───────────────────────────────────────────────────────────
 export async function generateStaticParams() {
-  const slugs = await client.fetch(
-    `
-      *[
-        _type == "property"
-        && defined(slug.current)
-      ]{
-        "slug": slug.current
-      }
-    `
-  );
+  try {
+    const slugs = await client.fetch(
+      `
+        *[
+          _type == "property"
+          && defined(slug.current)
+        ]{
+          "slug": slug.current
+        }
+      `
+    );
 
-  return slugs.map(
-    (item: { slug: string }) => ({
-      slug: item.slug,
-    })
-  );
+    return slugs.map(
+      (item: { slug: string }) => ({
+        slug: item.slug,
+      })
+    );
+  } catch (error) {
+    console.warn('Failed to fetch property slugs for static generation:', error);
+    return [];
+  }
 }

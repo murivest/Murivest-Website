@@ -119,18 +119,23 @@ export async function generateMetadata(
 }
 
 export async function generateStaticParams() {
-  const slugs = await client.fetch(`
-    *[
-      _type == "land" &&
-      defined(slug.current)
-    ]{
-      "slug": slug.current
-    }
-  `);
+  try {
+    const slugs = await client.fetch(`
+      *[
+        _type == "land" &&
+        defined(slug.current)
+      ]{
+        "slug": slug.current
+      }
+    `);
 
-  return slugs.map((item: { slug: string }) => ({
-    slug: item.slug,
-  }));
+    return slugs.map((item: { slug: string }) => ({
+      slug: item.slug,
+    }));
+  } catch (error) {
+    console.warn('Failed to fetch land slugs for static generation:', error);
+    return [];
+  }
 }
 
 export default async function LandParcelPage(
