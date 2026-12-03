@@ -56,7 +56,7 @@ import {
   FaYoutube,
   FaWhatsapp,
 } from 'react-icons/fa6';
-import WhatsAppButton from '../ui/WhatsAppButton';
+import WhatsAppButton from '../ui/whatsappbutton';
 
 /* ─── FONTS ─────────────────────────────────────────────────────────────────── */
 const jost = Jost({

@@ -332,7 +332,7 @@ function UnitRecord({ unit }: { unit: UnitDoc }) {
                     className="aspect-[16/10] overflow-hidden border border-[#E5E2DC] bg-[#EAE7DF]"
                   >
                     <img
-                      src={urlFor(image).width(1200).height(750).url()}
+                      src={urlFor(image as Parameters<typeof urlFor>[0]).width(1200).height(750).url()}
                       alt={`${unit.unitTitle} — image ${index + 1}`}
                       loading="lazy"
                       className="h-full w-full object-cover"
@@ -540,7 +540,7 @@ function PropertyRecord({ property }: { property: PropertyDoc }) {
                   className="aspect-[16/10] overflow-hidden border border-[#E5E2DC] bg-[#EAE7DF]"
                 >
                   <img
-                    src={urlFor(image).width(1200).height(750).url()}
+                    src={urlFor(image as Parameters<typeof urlFor>[0]).width(1200).height(750).url()}
                     alt={`${property.title} — image ${index + 1}`}
                     loading="lazy"
                     className="h-full w-full object-cover"

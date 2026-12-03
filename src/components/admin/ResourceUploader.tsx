@@ -2,10 +2,10 @@
 
 import React, { useState, useRef } from 'react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/Input'
-import { Select } from '@/components/ui/Select'
-import { Alert } from '@/components/ui/Alert'
-import { Loader } from '@/components/ui/Loader'
+import { Input } from '@/components/ui/input'
+import { Select } from '@/components/ui/select'
+import { Alert } from '@/components/ui/alert'
+import { Loader } from '@/components/ui/loader'
 
 interface ResourceUploaderProps {
   onUpload: (file: File, data: UploadData) => Promise<string>

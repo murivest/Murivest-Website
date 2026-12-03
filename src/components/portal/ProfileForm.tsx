@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { Profile } from '@/lib/types/database'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/Input'
+import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils/cn'
 import { Save, Loader2, User, Building, Phone, Wallet } from 'lucide-react'
 

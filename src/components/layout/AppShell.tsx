@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation';
 import Header from './Header';
 import Footer from './Footer';
-import WhatsAppButton from '../ui/WhatsAppButton';
+import WhatsAppButton from '../ui/whatsappbutton';
 
 export default function AppShell({
   children,

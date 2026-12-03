@@ -1,9 +1,9 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Table, TableColumn } from '@/components/ui/Table'
+import { Table, TableColumn } from '@/components/ui/table'
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/Badge'
+import { Badge } from '@/components/ui/badge'
 
 interface DataTableColumn<T> extends TableColumn<T> {
   actions?: (row: T) => {

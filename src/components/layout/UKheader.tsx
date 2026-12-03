@@ -42,18 +42,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Jost } from 'next/font/google'
 
-/* ─── FONTS (Google-hosted) ───────────────────────────────────── */
-const jost = Jost({
-  subsets: ['latin'],
-  weight: ['300', '400', '500'],
-  display: 'swap',
-})
-
-/* ─── NON-GOOGLE FONTS ──────────────────────────────────────────
-   Identical to the global homepage's FONT_CSS — same family name, same
-   /public/fonts/ filenames. Browsers de-duplicate the @font-face rules. */
+/* ─── FONTS (local, system fallback) ───────────────────────────── */
 const FONT_CSS = `
 @font-face {
   font-family: 'The Seasons';
@@ -76,8 +66,30 @@ const FONT_CSS = `
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Jost';
+  src: local('Arial'), local('Helvetica'), local('sans-serif');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Jost';
+  src: local('Arial'), local('Helvetica'), local('sans-serif');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Jost';
+  src: local('Arial'), local('Helvetica'), local('sans-serif');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
 .seasons { font-family: 'The Seasons', Georgia, 'Times New Roman', serif; }
 .tnr { font-family: 'Times New Roman', Times, Georgia, serif; }
+.font-jost { font-family: 'Jost', Arial, Helvetica, sans-serif; }
 `;
 
 /* ─── MOTION (homepage easing, CSS only) ──────────────────────── */
@@ -489,7 +501,7 @@ export default function UKHeader() {
 
   return (
     <>
-      <header ref={rootRef} className={`${jost.className} sticky top-[56px] z-40`}>
+      <header ref={rootRef} className={`font-jost sticky top-[56px] z-40`}>
         <style dangerouslySetInnerHTML={{ __html: FONT_CSS }} />
         <style dangerouslySetInnerHTML={{ __html: MOTION_CSS }} />
 

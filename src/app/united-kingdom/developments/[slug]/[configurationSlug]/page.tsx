@@ -36,6 +36,8 @@ type ConfigParent = {
 
 type ConfigDetail = {
   title: string;
+  seoTitle?: string | null;
+  metaDescription?: string | null;
   slug: { current: string };
   configurationType?: string | null;
   bedroomCount?: number | null;

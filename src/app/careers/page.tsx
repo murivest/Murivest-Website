@@ -11,7 +11,7 @@ interface CareersPageProps {
   careers: Career[];
 }
 
-export default function CareersPage({ careers }: CareersPageProps) {
+export default function CareersPage({ careers = [] }: CareersPageProps) {
   const hasOpenPositions = careers.length > 0;
 
   return (

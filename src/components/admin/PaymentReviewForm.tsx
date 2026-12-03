@@ -2,9 +2,9 @@
 
 import React, { useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/Input'
-import { Textarea } from '@/components/ui/Textarea'
-import { Alert } from '@/components/ui/Alert'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import { Alert } from '@/components/ui/alert'
 import { formatCurrency } from '@/lib/utils/formatCurrency'
 
 interface PaymentReviewFormProps {
