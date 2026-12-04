@@ -729,8 +729,21 @@ function DevelopmentCard({ d }: { d: DevelopmentSummary }) {
 /* ─── MAIN PAGE ───────────────────────────────────────────────── */
 
 export default async function UnitedKingdomHubPage() {
-  const properties = (await client.fetch<ListingSummary[]>(PROPERTY_QUERY)) ?? [];
-  const developments = (await client.fetch<DevelopmentSummary[]>(DEVELOPMENT_QUERY)) ?? [];
+  let properties: ListingSummary[] = []
+  let developments: DevelopmentSummary[] = []
+
+  try {
+    const [props, devs] = await Promise.all([
+      client.fetch<ListingSummary[]>(PROPERTY_QUERY),
+      client.fetch<DevelopmentSummary[]>(DEVELOPMENT_QUERY),
+    ])
+    properties = props ?? []
+    developments = devs ?? []
+  } catch (error) {
+    console.warn('Failed to fetch UK page data from Sanity:', error)
+    properties = []
+    developments = []
+  }
 
   return (
       <>
