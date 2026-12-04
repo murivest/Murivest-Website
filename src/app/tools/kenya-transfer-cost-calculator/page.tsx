@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { Calculator, FileText, Info, Link2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 const PAGE_TITLE = 'Kenya Commercial Transfer Cost Calculator | Stamp Duty & ArdhiSasa | Murivest';
-const PAGE_DESC = 'Calculate stamp duty, legal fees, and ArdhiSasa registration costs for commercial property in Kenya. Free transfer cost calculator. Founded 2025 by Mark Muriithi.';
+const PAGE_DESC = 'Calculate stamp duty, legal fees, and ArdhiSasa registration costs for commercial property in Kenya. Free transfer cost calculator. Established 2025 by Mark Muriithi.';
 
 export default function KenyaTransferCostCalculator() {
   const [propertyValue, setPropertyValue] = useState('');

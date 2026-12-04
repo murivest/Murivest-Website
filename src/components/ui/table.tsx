@@ -4,6 +4,13 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
+export interface TableColumn<T> {
+  header: string
+  accessorKey?: keyof T
+  cell?: (row: T) => React.ReactNode
+  enableSorting?: boolean
+}
+
 function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div

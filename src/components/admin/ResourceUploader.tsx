@@ -3,9 +3,8 @@
 import React, { useState, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Select } from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Alert } from '@/components/ui/alert'
-import { Loader } from '@/components/ui/loader'
 
 interface ResourceUploaderProps {
   onUpload: (file: File, data: UploadData) => Promise<string>
@@ -181,27 +180,38 @@ export function ResourceUploader({ onUpload }: ResourceUploaderProps) {
 
       {/* Form Fields */}
       <div className="space-y-4">
-        <Input
-          label="Title"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder="Resource title"
-          required
-        />
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-slate-700">Title</label>
+          <Input
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="Resource title"
+            required
+          />
+        </div>
 
-        <Select
-          label="Resource Type"
-          value={type}
-          onChange={(e) => setType(e.target.value)}
-          options={typeOptions}
-        />
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-slate-700">Resource Type</label>
+          <Select
+            value={type}
+            onValueChange={(value) => setType(value)}
+          >
+            {typeOptions.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </Select>
+        </div>
 
-        <Input
-          label="Description (Optional)"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          placeholder="Brief description"
-        />
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-slate-700">Description (Optional)</label>
+          <Input
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            placeholder="Brief description"
+          />
+        </div>
       </div>
 
       {/* Upload Button */}

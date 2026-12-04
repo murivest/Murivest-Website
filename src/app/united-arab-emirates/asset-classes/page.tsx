@@ -955,7 +955,7 @@ export default function UaeAssetClassesPage() {
                 Why Sophisticated Capital Uses Murivest
               </h2>
               <p className="text-sm md:text-base text-[#4A4A4A] leading-relaxed mb-6">
-                Murivest operates as a strategic capital advisor rather than a property agent. The
+                Murivest operates as a strategic Capital Analyst rather than a property agent. The
                 distinction determines the quality of counsel, the breadth of market access and the
                 alignment of interests across the full investment lifecycle.
               </p>

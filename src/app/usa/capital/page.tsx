@@ -1,4 +1,4 @@
-import { Cinzel, Jost } from '@/lib/fonts';
+﻿import { Cinzel, Jost } from '@/lib/fonts';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -10,7 +10,7 @@ const ORG_ID = `${BASE}/#organization`;
 const WEBSITE_ID = `${BASE}/#website`;
 const LAST_REVIEWED = '2026-11-03';
 
-const TITLE = 'US Commercial Real Estate Capital Advisory: Equity, Debt, Recapitalization | Murivest';
+const TITLE = 'US Commercial Real Estate Capital Analyst: Equity, Debt, Recapitalization | Murivest';
 const DESCRIPTION =
   'Independent capital structure advisory for US commercial real estate and multifamily: equity, debt, capital introduction and recapitalization, coordinated with licensed lenders and placement professionals.';
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
-    'commercial real estate capital advisory',
+    'commercial real estate Capital Analyst',
     'multifamily financing advisory',
     'capital stack real estate',
     'joint venture equity real estate',
@@ -54,7 +54,7 @@ const CRUMBS = [
 
 const SERVICES: Item[] = [
   {
-    title: 'Capital Advisory',
+    title: 'Capital Analyst',
     desc: 'Independent advice on the right capital stack, weighing equity, debt and hybrid structures against the business plan and your objectives.',
     href: '/usa/capital/capital-advisory',
   },
@@ -353,7 +353,7 @@ const schema = {
     {
       '@type': 'Service',
       '@id': `${URL}#service`,
-      name: 'US Commercial Real Estate Capital Advisory',
+      name: 'US Commercial Real Estate Capital Analyst',
       serviceType: 'Capital markets advisory',
       description: DESCRIPTION,
       provider: { '@id': ORG_ID },
@@ -364,7 +364,7 @@ const schema = {
       },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'Capital advisory services',
+        name: 'Capital Analyst services',
         itemListElement: SERVICES.map((s) => ({
           '@type': 'Offer',
           itemOffered: { '@type': 'Service', name: s.title, description: s.desc },
@@ -591,7 +591,7 @@ export default function USACapitalPage() {
             <div className="lg:col-span-4">
               <Eyebrow>Institutional Enquiries</Eyebrow>
               <h2 className="font-serif text-3xl md:text-4xl text-[#2C2C2C] leading-[1.1] mb-6">
-                Capital Advisory: Frequently Asked Questions
+                Capital Analyst: Frequently Asked Questions
               </h2>
               <p className="text-[14px] leading-[1.8] text-[#5A5A5A] font-light">
                 Direct answers on structure, financing and what we do not do.

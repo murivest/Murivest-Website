@@ -1,19 +1,19 @@
 'use client'
 
-import React, { useState } from 'react'
-import { Table, TableColumn } from '@/components/ui/table'
+import React, { useState, useMemo } from 'react'
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/components/ui/table'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import { ChevronUp, ChevronDown } from 'lucide-react'
 
-interface DataTableColumn<T> extends TableColumn<T> {
-  actions?: (row: T) => {
-    label: string
-    onClick: () => void
-    variant?: 'primary' | 'secondary' | 'danger'
-  }[]
+export interface DataTableColumn<T> {
+  header: string
+  accessorKey?: keyof T
+  cell?: (row: T) => React.ReactNode
+  enableSorting?: boolean
 }
 
-interface DataTableProps<T> {
+export interface DataTableProps<T> {
   columns: DataTableColumn<T>[]
   data: T[]
   keyExtractor: (row: T) => string
@@ -36,22 +36,86 @@ export function DataTable<T>({
   sortOrder,
   onSort
 }: DataTableProps<T>) {
+  const sortedData = useMemo(() => {
+    if (!sortBy || !onSort) return data
+    return [...data].sort((a, b) => {
+      const aVal = a[sortBy as keyof T]
+      const bVal = b[sortBy as keyof T]
+      if (aVal < bVal) return sortOrder === 'asc' ? -1 : 1
+      if (aVal > bVal) return sortOrder === 'asc' ? 1 : -1
+      return 0
+    })
+  }, [data, sortBy, sortOrder])
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center py-12">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-600" />
+      </div>
+    )
+  }
+
+  if (sortedData.length === 0) {
+    return (
+      <div className="text-center py-12 text-slate-500">
+        {emptyMessage}
+      </div>
+    )
+  }
+
   return (
-    <Table
-      columns={columns}
-      data={data}
-      keyExtractor={keyExtractor}
-      onRowClick={onRowClick}
-      emptyMessage={emptyMessage}
-      isLoading={isLoading}
-      sortBy={sortBy}
-      sortOrder={sortOrder}
-      onSort={onSort}
-    />
+    <div className="overflow-x-auto">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            {columns.map((column, index) => (
+              <TableHead key={index} className="cursor-pointer select-none">
+                <div className="flex items-center gap-1">
+                  <span>{column.header}</span>
+                  {column.enableSorting && onSort && (
+                    <button
+                      onClick={() => onSort(column.accessorKey as string)}
+                      className="p-0.5 hover:text-emerald-600 transition-colors"
+                      aria-label={`Sort by ${column.header}`}
+                    >
+                      {sortBy === column.accessorKey ? (
+                        sortOrder === 'asc' ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />
+                      ) : (
+                        <ChevronUp className="h-4 w-4 text-slate-300" />
+                      )}
+                    </button>
+                  )}
+                </div>
+              </TableHead>
+            ))}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {sortedData.map((row) => (
+            <TableRow
+              key={keyExtractor(row)}
+              onClick={() => onRowClick?.(row)}
+              className={onRowClick ? 'cursor-pointer hover:bg-slate-50' : ''}
+            >
+              {columns.map((column, colIndex) => (
+                <TableCell key={colIndex}>
+                  {column.cell
+                    ? column.cell(row)
+                    : column.accessorKey
+                    ? String(row[column.accessorKey] ?? '')
+                    : ''
+                  }
+                </TableCell>
+              ))}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
   )
 }
 
-interface PaginationProps {
+export interface PaginationProps {
   page: number
   totalPages: number
   onPageChange: (page: number) => void
@@ -85,7 +149,7 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
   )
 }
 
-interface SearchInputProps {
+export interface SearchInputProps {
   value: string
   onChange: (value: string) => void
   placeholder?: string
@@ -119,18 +183,18 @@ export function SearchInput({ value, onChange, placeholder = 'Search...' }: Sear
 }
 
 export function StatusBadge({ status }: { status: string }) {
-  const statusConfig: Record<string, { variant: 'success' | 'warning' | 'danger' | 'info' | 'default'; label: string }> = {
-    active: { variant: 'success', label: 'Active' },
-    pending: { variant: 'warning', label: 'Pending' },
-    completed: { variant: 'info', label: 'Completed' },
-    cancelled: { variant: 'danger', label: 'Cancelled' },
-    verified: { variant: 'success', label: 'Verified' },
-    unverified: { variant: 'warning', label: 'Unverified' },
-    premium: { variant: 'success', label: 'Premium' },
-    standard: { variant: 'default', label: 'Standard' }
+  const statusConfig: Record<string, { variant: 'default' | 'destructive' | 'outline' | 'secondary'; label: string }> = {
+    active: { variant: 'default', label: 'Active' },
+    pending: { variant: 'secondary', label: 'Pending' },
+    completed: { variant: 'outline', label: 'Completed' },
+    cancelled: { variant: 'destructive', label: 'Cancelled' },
+    verified: { variant: 'default', label: 'Verified' },
+    unverified: { variant: 'secondary', label: 'Unverified' },
+    premium: { variant: 'default', label: 'Premium' },
+    standard: { variant: 'outline', label: 'Standard' }
   }
 
-  const config = statusConfig[status.toLowerCase()] || { variant: 'default', label: status }
+  const config = statusConfig[status.toLowerCase()] || { variant: 'outline', label: status }
 
   return <Badge variant={config.variant}>{config.label}</Badge>
 }

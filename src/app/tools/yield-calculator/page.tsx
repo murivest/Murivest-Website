@@ -5,7 +5,7 @@ import { Calculator, TrendingUp, Info, Link2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const PAGE_TITLE = 'Commercial Property Yield Calculator Kenya | Net Yield & Cap Rate | Murivest';
-const PAGE_DESC = 'Calculate net yield, cap rate, and NOI for commercial property in Kenya. Free calculator for investors. Founded 2025 by Mark Muriithi.';
+const PAGE_DESC = 'Calculate net yield, cap rate, and NOI for commercial property in Kenya. Free calculator for investors. Established 2025 by Mark Muriithi.';
 
 export default function YieldCalculator() {
   const [price, setPrice] = useState('');

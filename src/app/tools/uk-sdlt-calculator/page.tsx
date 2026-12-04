@@ -5,7 +5,7 @@ import { Calculator, PoundSterling, Info, Link2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const PAGE_TITLE = 'UK SDLT Commercial Calculator | Stamp Duty Land Tax | Murivest';
-const PAGE_DESC = 'Calculate SDLT for commercial property in the United Kingdom. Free calculator for investors, solicitors, and occupiers. Founded 2025 by Mark Muriithi.';
+const PAGE_DESC = 'Calculate SDLT for commercial property in the United Kingdom. Free calculator for investors, solicitors, and occupiers. Established 2025 by Mark Muriithi.';
 
 export default function UKSDLTCalculator() {
   const [price, setPrice] = useState('');

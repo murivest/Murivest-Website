@@ -154,7 +154,7 @@ const SERVICES = [
     icon: TrendingUp,
     title: "Capital Markets Advisory",
     description:
-      "Debt and equity capital advisory for acquisitions, refinancings and development projects — sourced and negotiated within mandate scope and agreed counterparty parameters.",
+      "Debt and equity Capital Analyst for acquisitions, refinancings and development projects — sourced and negotiated within mandate scope and agreed counterparty parameters.",
   },
   {
     icon: Building2,

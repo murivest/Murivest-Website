@@ -1716,7 +1716,7 @@ export const researchData: Record<string, researchPostData> = {
 
   <p>For the first time in as long as you can remember, you realize... the anxiety you had about your advisors...</p>
 
-  <p>That constant nagging anxiety about which brokerage actually represents your interests... which firm understands the capital stack behind a KSh 2 billion office tower... which "agent" is merely a Senior Capital Advisor with a business card...</p>
+  <p>That constant nagging anxiety about which brokerage actually represents your interests... which firm understands the capital stack behind a KSh 2 billion office tower... which "agent" is merely a Senior Capital Analyst with a business card...</p>
 
   <p>... <em>Whatever</em> it is...</p>
 
@@ -8875,7 +8875,7 @@ content: `
       </p>
 
       <p class="text-gray-700 leading-relaxed mb-6">
-        The fee structure in listed PBSA REITs typically involves: (1) Asset management fees of 0.4-0.6% of gross asset value (GAV) annually; (2) Performance fees of 10-15% of NAV growth exceeding hurdle rates (typically 8% IRR); and (3) Development management fees of 3-4% of construction costs for new-build projects. While seemingly modest, these fees compound to extract 25-30% of gross returns over a 7-year hold period. <a href="https://murivest.com/contact">Murivest's capital advisory</a> recommends negotiating "fee holidays" for cornerstone investors committing £50M+ to private PBSA funds, or pursuing direct development with third-party operators (Yugo, Hello Student, or university-managed services) on fixed-fee contracts rather than variable promote structures.
+        The fee structure in listed PBSA REITs typically involves: (1) Asset management fees of 0.4-0.6% of gross asset value (GAV) annually; (2) Performance fees of 10-15% of NAV growth exceeding hurdle rates (typically 8% IRR); and (3) Development management fees of 3-4% of construction costs for new-build projects. While seemingly modest, these fees compound to extract 25-30% of gross returns over a 7-year hold period. <a href="https://murivest.com/contact">Murivest's Capital Analyst</a> recommends negotiating "fee holidays" for cornerstone investors committing £50M+ to private PBSA funds, or pursuing direct development with third-party operators (Yugo, Hello Student, or university-managed services) on fixed-fee contracts rather than variable promote structures.
       </p>
 
       <h3 class="text-xl font-semibold text-gray-800 mt-8 mb-4">3.2 The University Joint Venture: Alignment Through Ownership</h3>

@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { Select } from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Alert } from '@/components/ui/alert'
 
 interface PublicationFormProps {
@@ -90,52 +90,69 @@ export function PublicationForm({ initialData, onSubmit }: PublicationFormProps)
       {error && <Alert variant="error">{error}</Alert>}
       {success && <Alert variant="success">{success}</Alert>}
 
-      <Input
-        label="Title"
-        value={formData.title}
-        onChange={(e) => handleChange('title', e.target.value)}
-        placeholder="Enter publication title"
-        required
-      />
+      <div className="space-y-2">
+        <label className="text-sm font-medium text-slate-700">Title</label>
+        <Input
+          value={formData.title}
+          onChange={(e) => handleChange('title', e.target.value)}
+          placeholder="Enter publication title"
+          required
+        />
+      </div>
 
-      <Input
-        label="Slug"
-        value={formData.slug}
-        onChange={(e) => handleChange('slug', e.target.value)}
-        placeholder="auto-generated-from-title"
-      />
+      <div className="space-y-2">
+        <label className="text-sm font-medium text-slate-700">Slug</label>
+        <Input
+          value={formData.slug}
+          onChange={(e) => handleChange('slug', e.target.value)}
+          placeholder="auto-generated-from-title"
+        />
+      </div>
 
-      <Textarea
-        label="Summary"
-        value={formData.summary}
-        onChange={(e) => handleChange('summary', e.target.value)}
-        placeholder="Brief summary of the publication"
-        rows={3}
-        required
-      />
+      <div className="space-y-2">
+        <label className="text-sm font-medium text-slate-700">Summary</label>
+        <Textarea
+          value={formData.summary}
+          onChange={(e) => handleChange('summary', e.target.value)}
+          placeholder="Brief summary of the publication"
+          rows={3}
+          required
+        />
+      </div>
 
-      <Textarea
-        label="Content"
-        value={formData.content}
-        onChange={(e) => handleChange('content', e.target.value)}
-        placeholder="Full publication content (supports markdown)"
-        rows={10}
-        required
-      />
+      <div className="space-y-2">
+        <label className="text-sm font-medium text-slate-700">Content</label>
+        <Textarea
+          value={formData.content}
+          onChange={(e) => handleChange('content', e.target.value)}
+          placeholder="Full publication content (supports markdown)"
+          rows={10}
+          required
+        />
+      </div>
 
-      <Select
-        label="Category"
-        value={formData.category}
-        onChange={(e) => handleChange('category', e.target.value)}
-        options={categoryOptions}
-      />
+      <div className="space-y-2">
+        <label className="text-sm font-medium text-slate-700">Category</label>
+        <Select
+          value={formData.category}
+          onValueChange={(value) => handleChange('category', value)}
+        >
+          {categoryOptions.map((option) => (
+            <SelectItem key={option.value} value={option.value}>
+              {option.label}
+            </SelectItem>
+          ))}
+        </Select>
+      </div>
 
-      <Input
-        label="Image URL"
-        value={formData.image_url || ''}
-        onChange={(e) => handleChange('image_url', e.target.value)}
-        placeholder="https://example.com/image.webp"
-      />
+      <div className="space-y-2">
+        <label className="text-sm font-medium text-slate-700">Image URL</label>
+        <Input
+          value={formData.image_url || ''}
+          onChange={(e) => handleChange('image_url', e.target.value)}
+          placeholder="https://example.com/image.webp"
+        />
+      </div>
 
       <div className="flex items-center gap-3">
         <input

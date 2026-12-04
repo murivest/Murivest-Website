@@ -25,7 +25,7 @@ export default defineType({
       title: 'Job Title',
       type: 'string',
       description:
-        'e.g. "Secretary" or "Associate Capital Advisor". Shown in the application form dropdown.',
+        'e.g. "Secretary" or "Associate Capital Analyst". Shown in the application form dropdown.',
       group: 'overview',
       validation: (Rule) =>
         Rule.required().max(80).error('The job title is required (max 80 characters).'),

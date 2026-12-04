@@ -60,7 +60,7 @@ const defaultMembers: TeamMember[] = [
   {
     id: '2',
     name: 'Moonyoi Ntagusa',
-    title: 'Associate Capital Advisor',
+    title: 'Associate Capital Analyst',
     bio: 'Advises private investors and institutional clients on commercial real estate acquisitions, capital structuring, and investment opportunities across key African markets.',
     image: '/images/team/Moonyoi_Ntagusa.png',
     linkedin: 'https://www.linkedin.com/in/moonyoi-ntagusa-6bb3a2171',

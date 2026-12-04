@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { Select } from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Alert } from '@/components/ui/alert'
 
 interface BriefFormProps {
@@ -89,72 +89,98 @@ export function BriefForm({ initialData, onSubmit }: BriefFormProps) {
       {error && <Alert variant="error">{error}</Alert>}
       {success && <Alert variant="success">{success}</Alert>}
 
-      <Input
-        label="Title"
-        value={formData.title}
-        onChange={(e) => handleChange('title', e.target.value)}
-        placeholder="Brief title"
-        required
-      />
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Select
-          label="Property Type"
-          value={formData.property_type}
-          onChange={(e) => handleChange('property_type', e.target.value)}
-          options={propertyTypeOptions}
-        />
-
+      <div className="space-y-2">
+        <label className="text-sm font-medium text-slate-700">Title</label>
         <Input
-          label="Location"
-          value={formData.location}
-          onChange={(e) => handleChange('location', e.target.value)}
-          placeholder="City or Region"
+          value={formData.title}
+          onChange={(e) => handleChange('title', e.target.value)}
+          placeholder="Brief title"
           required
         />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Input
-          label="Minimum Budget (KES)"
-          type="number"
-          value={formData.budget_min}
-          onChange={(e) => handleChange('budget_min', parseInt(e.target.value) || 0)}
-          placeholder="50000000"
-        />
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-slate-700">Property Type</label>
+          <Select
+            value={formData.property_type}
+            onValueChange={(value) => handleChange('property_type', value)}
+          >
+            {propertyTypeOptions.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </Select>
+        </div>
 
-        <Input
-          label="Maximum Budget (KES)"
-          type="number"
-          value={formData.budget_max}
-          onChange={(e) => handleChange('budget_max', parseInt(e.target.value) || 0)}
-          placeholder="200000000"
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-slate-700">Location</label>
+          <Input
+            value={formData.location}
+            onChange={(e) => handleChange('location', e.target.value)}
+            placeholder="City or Region"
+            required
+          />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-slate-700">Minimum Budget (KES)</label>
+          <Input
+            type="number"
+            value={formData.budget_min}
+            onChange={(e) => handleChange('budget_min', parseInt(e.target.value) || 0)}
+            placeholder="50000000"
+          />
+        </div>
+
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-slate-700">Maximum Budget (KES)</label>
+          <Input
+            type="number"
+            value={formData.budget_max}
+            onChange={(e) => handleChange('budget_max', parseInt(e.target.value) || 0)}
+            placeholder="200000000"
+          />
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        <label className="text-sm font-medium text-slate-700">Description</label>
+        <Textarea
+          value={formData.description}
+          onChange={(e) => handleChange('description', e.target.value)}
+          placeholder="Detailed description of requirements"
+          rows={4}
+          required
         />
       </div>
 
-      <Textarea
-        label="Description"
-        value={formData.description}
-        onChange={(e) => handleChange('description', e.target.value)}
-        placeholder="Detailed description of requirements"
-        rows={4}
-        required
-      />
+      <div className="space-y-2">
+        <label className="text-sm font-medium text-slate-700">Key Features Required</label>
+        <Textarea
+          value={formData.features}
+          onChange={(e) => handleChange('features', e.target.value)}
+          placeholder="List key features (one per line)"
+          rows={3}
+        />
+      </div>
 
-      <Textarea
-        label="Key Features Required"
-        value={formData.features}
-        onChange={(e) => handleChange('features', e.target.value)}
-        placeholder="List key features (one per line)"
-        rows={3}
-      />
-
-      <Select
-        label="Status"
-        value={formData.status}
-        onChange={(e) => handleChange('status', e.target.value)}
-        options={statusOptions}
-      />
+      <div className="space-y-2">
+        <label className="text-sm font-medium text-slate-700">Status</label>
+        <Select
+          value={formData.status}
+          onValueChange={(value) => handleChange('status', value)}
+        >
+          {statusOptions.map((option) => (
+            <SelectItem key={option.value} value={option.value}>
+              {option.label}
+            </SelectItem>
+          ))}
+        </Select>
+      </div>
 
       <div className="flex justify-end gap-3">
         <Button type="submit" isLoading={isLoading}>

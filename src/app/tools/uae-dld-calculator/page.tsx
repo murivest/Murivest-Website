@@ -5,7 +5,7 @@ import { Calculator, Building2, Info, Link2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const PAGE_TITLE = 'Dubai DLD Transfer Fee Calculator | UAE Property Registration | Murivest';
-const PAGE_DESC = 'Calculate DLD transfer fee, trustee fee, and registration costs for Dubai property. Free calculator for investors and agents. Founded 2025 by Mark Muriithi.';
+const PAGE_DESC = 'Calculate DLD transfer fee, trustee fee, and registration costs for Dubai property. Free calculator for investors and agents. Established 2025 by Mark Muriithi.';
 
 export default function UAEDLDCalculator() {
   const [price, setPrice] = useState('');

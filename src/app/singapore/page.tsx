@@ -90,7 +90,7 @@ function StructuredData() {
           address: { '@type': 'PostalAddress', addressLocality: 'Nairobi', addressCountry: 'KE' },
         },
         founder: { '@id': `${SITE_URL}/leadership#markmuriithi` },
-        slogan: 'Institutional commercial real estate services. Founded 2025 Nairobi.',
+        slogan: 'Institutional commercial real estate services. Established 2025 Nairobi.',
         areaServed: [
           { '@type': 'Country', name: 'Kenya' },
           { '@type': 'Country', name: 'United Arab Emirates' },

@@ -223,7 +223,7 @@ const AUDIENCE: Item[] = [
 ];
 
 const LIFECYCLE = [
-  { title: 'Capital Advisory', desc: 'Equity and debt to fund the acquisition you are underwriting.', href: '/usa/capital' },
+  { title: 'Capital Analyst', desc: 'Equity and debt to fund the acquisition you are underwriting.', href: '/usa/capital' },
   { title: 'Sell & Disposition', desc: 'The exit discipline that frames how we underwrite the entry.', href: '/usa/sell' },
   { title: '1031 Exchange', desc: 'Replacement-property sourcing for investors exchanging into multifamily.', href: '/usa/1031-exchange' },
 ];
@@ -262,7 +262,7 @@ const FAQS = [
 ];
 
 const RELATED = [
-  { label: 'Capital Advisory', href: '/usa/capital' },
+  { label: 'Capital Analyst', href: '/usa/capital' },
   { label: '1031 Exchange into Multifamily', href: '/usa/1031-exchange' },
   { label: 'Commercial Real Estate Sectors', href: '/usa/commercial-real-estate' },
   { label: 'About Murivest USA', href: '/usa/about' },
@@ -556,7 +556,7 @@ export default function USAAcquirePage() {
 
           <div className="mt-12 flex flex-col sm:flex-row gap-4">
             <Link href="/usa/contact" className={BTN_DARK}>Outline an Acquisition Mandate</Link>
-            <Link href="/usa/capital" className={BTN_GHOST}>Pair with Capital Advisory</Link>
+            <Link href="/usa/capital" className={BTN_GHOST}>Pair with Capital Analyst</Link>
           </div>
         </div>
       </section>

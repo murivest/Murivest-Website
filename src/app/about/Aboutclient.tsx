@@ -891,7 +891,7 @@ export default function AboutClient() {
                 Murivest Group Ltd
               </p>
               <p className="text-[13px] text-[#5A5A5A] font-light">
-                Westlands · Nairobi · Kenya · Founded 2025
+                Westlands · Nairobi · Kenya · Established 2025
               </p>
             </div>
             <p className="text-[12px] text-[#8B7355] font-light max-w-md md:text-right">

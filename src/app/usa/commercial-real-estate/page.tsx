@@ -136,7 +136,7 @@ const FAQS = [
 const RELATED = [
   { label: 'Acquisition Advisory', href: '/usa/acquire' },
   { label: '1031 Exchange into Multifamily', href: '/usa/1031-exchange' },
-  { label: 'Capital Advisory', href: '/usa/capital' },
+  { label: 'Capital Analyst', href: '/usa/capital' },
   { label: 'About Murivest USA', href: '/usa/about' },
 ];
 
@@ -398,7 +398,7 @@ export default function CommercialRealEstateHubPage() {
                       {lease && <li>Leasing strategy</li>}
                       <li>
                         Capital structure, through our{' '}
-                        <Link href="/usa/capital" className={INLINE_LINK}>capital advisory</Link>
+                        <Link href="/usa/capital" className={INLINE_LINK}>Capital Analyst</Link>
                       </li>
                       {type.slug === 'multifamily' && (
                         <li>

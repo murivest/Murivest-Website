@@ -111,7 +111,7 @@ const SERVICES_ITEM: NavItem = {
       heading: "Capital & Finance",
       href: "/usa/capital",
       links: [
-        { label: "Capital Advisory", href: "/usa/capital/capital-advisory", description: "Structured for the asset" },
+        { label: "Capital Analyst", href: "/usa/capital/capital-advisory", description: "Structured for the asset" },
         { label: "Capital Introductions", href: "/usa/capital/capital-introduction", description: "Mandate-scoped introductions" },
         { label: "Equity", href: "/usa/capital/equity", description: "Common & preferred" },
         { label: "Debt", href: "/usa/capital/debt", description: "Senior, mezzanine, bridge" },

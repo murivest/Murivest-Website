@@ -178,7 +178,7 @@ const THESIS = [
 
 const EXECUTION = [
   'Value-add is where sourcing and underwriting converge most intensely. The entry only works if the improvement plan is realistic, costed and executable by a known team. We pressure-test the operator, the budget and the lease-up assumptions before recommending a basis — and we model the return holding the upside at a discount.',
-  'Capital structure matters more here than in any other strategy: the right leverage and timeline can make or break a value-add return. We coordinate closely with our capital advisory practice so the financing is aligned with the execution plan, not negotiated against it.',
+  'Capital structure matters more here than in any other strategy: the right leverage and timeline can make or break a value-add return. We coordinate closely with our Capital Analyst practice so the financing is aligned with the execution plan, not negotiated against it.',
 ];
 
 const EVALUATION = [
@@ -273,7 +273,7 @@ const FAQS = [
   {
     question: 'How does capital structure affect a value-add return?',
     answer:
-      'Decisively. Leverage and timeline can make or break the return, so we coordinate with our capital advisory practice to align the financing with the execution plan before the acquisition is structured.',
+      'Decisively. Leverage and timeline can make or break the return, so we coordinate with our Capital Analyst practice to align the financing with the execution plan before the acquisition is structured.',
   },
   {
     question: 'Does Murivest pool capital or co-invest alongside clients?',

@@ -116,24 +116,28 @@ export function PaymentReviewForm({
         )}
       </div>
 
-      <Textarea
-        label="Notes (Optional)"
-        value={notes}
-        onChange={(e) => setNotes(e.target.value)}
-        placeholder="Add any notes about this payment"
-        rows={3}
-      />
+      <div className="space-y-2">
+        <label className="text-sm font-medium text-slate-700">Notes (Optional)</label>
+        <Textarea
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          placeholder="Add any notes about this payment"
+          rows={3}
+        />
+      </div>
 
       {showReject ? (
         <div className="space-y-4">
-          <Textarea
-            label="Rejection Reason"
-            value={rejectReason}
-            onChange={(e) => setRejectReason(e.target.value)}
-            placeholder="Why is this payment being rejected?"
-            rows={2}
-            required
-          />
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-slate-700">Rejection Reason</label>
+            <Textarea
+              value={rejectReason}
+              onChange={(e) => setRejectReason(e.target.value)}
+              placeholder="Why is this payment being rejected?"
+              rows={2}
+              required
+            />
+          </div>
           <div className="flex gap-3">
             <Button
               variant="danger"

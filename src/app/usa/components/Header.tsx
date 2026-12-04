@@ -75,7 +75,7 @@ const NAV_ITEMS: NavItem[] = [
     label: "Capital",
     href: "/usa/capital",
     children: [
-      { label: "Capital Advisory", href: "/usa/capital/capital-advisory" },
+      { label: "Capital Analyst", href: "/usa/capital/capital-advisory" },
       { label: "Capital Introductions", href: "/usa/capital/capital-introduction" },
       { label: "Equity", href: "/usa/capital/equity" },
       { label: "Debt", href: "/usa/capital/debt" },

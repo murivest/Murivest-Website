@@ -712,7 +712,7 @@ export default function StabilizedPage() {
                   ))}
                 </div>
                 <div className="mt-8 pt-8 border-t border-[#E5E2DC]">
-                  <TextLink href="/usa/capital">Pair with capital advisory</TextLink>
+                  <TextLink href="/usa/capital">Pair with Capital Analyst</TextLink>
                 </div>
               </div>
             </div>

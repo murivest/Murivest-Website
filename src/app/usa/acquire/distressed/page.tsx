@@ -190,7 +190,7 @@ const FAQS = [
 const RELATED = [
   { label: 'All Acquisition Strategies', href: '/usa/acquire' },
   { label: 'Recapitalization Advisory', href: '/usa/capital/recapitalization' },
-  { label: 'Capital Advisory', href: '/usa/capital' },
+  { label: 'Capital Analyst', href: '/usa/capital' },
   { label: 'About Murivest USA', href: '/usa/about' },
 ];
 

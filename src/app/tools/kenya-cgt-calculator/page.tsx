@@ -5,7 +5,7 @@ import { Calculator, TrendingUp, Info, Link2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const PAGE_TITLE = 'Kenya Capital Gains Tax Calculator | CGT Property | Murivest';
-const PAGE_DESC = 'Calculate capital gains tax on property sales in Kenya. Free CGT calculator for investors, accountants, and law firms. Founded 2025 by Mark Muriithi.';
+const PAGE_DESC = 'Calculate capital gains tax on property sales in Kenya. Free CGT calculator for investors, accountants, and law firms. Established 2025 by Mark Muriithi.';
 
 export default function KenyaCGTCalculator() {
   const [purchasePrice, setPurchasePrice] = useState('');

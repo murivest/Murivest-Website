@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { Select } from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Alert } from '@/components/ui/alert'
 
 interface DealFormProps {
@@ -104,82 +104,110 @@ export function DealForm({ initialData, onSubmit, loading }: DealFormProps) {
       {error && <Alert variant="error">{error}</Alert>}
       {success && <Alert variant="success">{success}</Alert>}
 
-      <Input
-        label="Deal Title"
-        value={formData.title}
-        onChange={(e) => handleChange('title', e.target.value)}
-        placeholder="Property or deal name"
-        required
-      />
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Select
-          label="Property Type"
-          value={formData.property_type}
-          onChange={(e) => handleChange('property_type', e.target.value)}
-          options={propertyTypeOptions}
-        />
-
+      <div className="space-y-2">
+        <label className="text-sm font-medium text-slate-700">Deal Title</label>
         <Input
-          label="Location"
-          value={formData.location}
-          onChange={(e) => handleChange('location', e.target.value)}
-          placeholder="City or Region"
+          value={formData.title}
+          onChange={(e) => handleChange('title', e.target.value)}
+          placeholder="Property or deal name"
           required
         />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Input
-          label="Asking Price (KES)"
-          type="number"
-          value={formData.asking_price}
-          onChange={(e) => handleChange('asking_price', parseInt(e.target.value) || 0)}
-          placeholder="500000000"
-        />
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-slate-700">Property Type</label>
+          <Select
+            value={formData.property_type}
+            onValueChange={(value) => handleChange('property_type', value)}
+          >
+            {propertyTypeOptions.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </Select>
+        </div>
 
-        <Input
-          label="Expected Yield (%)"
-          type="number"
-          step="0.1"
-          value={formData.expected_yield}
-          onChange={(e) => handleChange('expected_yield', parseFloat(e.target.value) || 0)}
-          placeholder="8.5"
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-slate-700">Location</label>
+          <Input
+            value={formData.location}
+            onChange={(e) => handleChange('location', e.target.value)}
+            placeholder="City or Region"
+            required
+          />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-slate-700">Asking Price (KES)</label>
+          <Input
+            type="number"
+            value={formData.asking_price}
+            onChange={(e) => handleChange('asking_price', parseInt(e.target.value) || 0)}
+            placeholder="500000000"
+          />
+        </div>
+
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-slate-700">Expected Yield (%)</label>
+          <Input
+            type="number"
+            step="0.1"
+            value={formData.expected_yield}
+            onChange={(e) => handleChange('expected_yield', parseFloat(e.target.value) || 0)}
+            placeholder="8.5"
+          />
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        <label className="text-sm font-medium text-slate-700">Description</label>
+        <Textarea
+          value={formData.description}
+          onChange={(e) => handleChange('description', e.target.value)}
+          placeholder="Detailed property description"
+          rows={4}
+          required
         />
       </div>
 
-      <Textarea
-        label="Description"
-        value={formData.description}
-        onChange={(e) => handleChange('description', e.target.value)}
-        placeholder="Detailed property description"
-        rows={4}
-        required
-      />
+      <div className="space-y-2">
+        <label className="text-sm font-medium text-slate-700">Investment Highlights</label>
+        <Textarea
+          value={formData.highlights}
+          onChange={(e) => handleChange('highlights', e.target.value)}
+          placeholder="Key investment highlights (one per line)"
+          rows={3}
+        />
+      </div>
 
-      <Textarea
-        label="Investment Highlights"
-        value={formData.highlights}
-        onChange={(e) => handleChange('highlights', e.target.value)}
-        placeholder="Key investment highlights (one per line)"
-        rows={3}
-      />
-
-      <Textarea
-        label="Document URLs"
-        value={formData.documents}
-        onChange={(e) => handleChange('documents', e.target.value)}
-        placeholder="Document URLs (one per line)"
-        rows={2}
-      />
+      <div className="space-y-2">
+        <label className="text-sm font-medium text-slate-700">Document URLs</label>
+        <Textarea
+          value={formData.documents}
+          onChange={(e) => handleChange('documents', e.target.value)}
+          placeholder="Document URLs (one per line)"
+          rows={2}
+        />
+      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Select
-          label="Status"
-          value={formData.status}
-          onChange={(e) => handleChange('status', e.target.value)}
-          options={statusOptions}
-        />
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-slate-700">Status</label>
+          <Select
+            value={formData.status}
+            onValueChange={(value) => handleChange('status', value)}
+          >
+            {statusOptions.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </Select>
+        </div>
 
         <div className="flex items-center gap-3 pt-6">
           <input

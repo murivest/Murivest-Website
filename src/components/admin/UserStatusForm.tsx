@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { Select } from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Input } from '@/components/ui/input'
 import { Alert } from '@/components/ui/alert'
 
@@ -47,20 +47,29 @@ export function UserStatusForm({ userId, currentStatus, onSubmit }: UserStatusFo
       {error && <Alert variant="error">{error}</Alert>}
       {success && <Alert variant="success">{success}</Alert>}
 
-      <Select
-        label="Investor Status"
-        value={status}
-        onChange={(e) => setStatus(e.target.value)}
-        options={statusOptions}
-      />
+      <div className="space-y-2">
+        <label className="text-sm font-medium text-slate-700">Investor Status</label>
+        <Select
+          value={status}
+          onValueChange={(value) => setStatus(value)}
+        >
+          {statusOptions.map((option) => (
+            <SelectItem key={option.value} value={option.value}>
+              {option.label}
+            </SelectItem>
+          ))}
+        </Select>
+      </div>
 
       {status === 'suspended' && (
-        <Input
-          label="Suspension Reason"
-          value={reason}
-          onChange={(e) => setReason(e.target.value)}
-          placeholder="Enter reason for suspension"
-        />
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-slate-700">Suspension Reason</label>
+          <Input
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+            placeholder="Enter reason for suspension"
+          />
+        </div>
       )}
 
       <div className="flex justify-end gap-3">

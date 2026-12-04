@@ -2706,18 +2706,18 @@ export const researchData: Record<string, researchPostData> = {
         <section>
           <h2>PART VII — MURIVEST</h2>
 
-          <h3>21 — From Property Brokerage to Capital Advisory</h3>
+          <h3>21 — From Property Brokerage to Capital Analyst</h3>
           <figure>
             <img
               src="https://picsum.photos/seed/murivest-logo/800/400"
               alt="Murivest Group"
               loading="lazy"
             />
-            <figcaption>Murivest Group — Capital Advisory</figcaption>
+            <figcaption>Murivest Group — Capital Analyst</figcaption>
           </figure>
           <p>
             <a href="https://murivest.com">Murivest Group</a> has evolved from a
-            traditional property brokerage into a full-service capital advisory
+            traditional property brokerage into a full-service Capital Analyst
             firm specialising in East African commercial real estate. Our
             services include:
           </p>
@@ -2965,7 +2965,7 @@ export const researchData: Record<string, researchPostData> = {
 
           <h3>Murivest Group</h3>
           <p>
-            Murivest Group is a capital advisory firm specialising in East
+            Murivest Group is a Capital Analyst firm specialising in East
             African commercial real estate. We serve family offices,
             institutional investors, and UHNW individuals, providing sourcing,
             underwriting, transaction advisory, and asset management services.
@@ -3120,7 +3120,7 @@ export const researchData: Record<string, researchPostData> = {
     "https://linkedin.com/company/murivest",
     "https://www.youtube.com/c/murivest_group"
   ],
-  "description": "Capital advisory firm specialising in East African commercial real estate for family offices, institutional investors, and UHNW individuals."
+  "description": "Capital Analyst firm specialising in East African commercial real estate for family offices, institutional investors, and UHNW individuals."
 }
 </script>
     `,
