@@ -1,76 +1,78 @@
 
 import { NextResponse, type NextRequest } from 'next/server'
 
-// ─────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────
 // CONFIGURATION
-// ─────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────
 
 const REDIRECT_STATUS = 308
 
-const KENYA_DOMAINS = [
-  'murivest.co.ke',
-  'www.murivest.co.ke',
-]
+const COM_DOMAINS = ['murivest.com', 'www.murivest.com']
+const KE_DOMAINS = ['murivest.co.ke', 'www.murivest.co.ke']
 
-// ─────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────
 // DOMAIN ROUTING
-// ─────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────
 
-function handleDomainRouting(
-  request: NextRequest
-): NextResponse | null {
-  const hostname = (request.headers.get('host') || '')
-    .split(':')[0]
-    .toLowerCase()
-
+function handleDomainRouting(request: NextRequest): NextResponse | null {
+  const hostname = request.nextUrl.hostname.toLowerCase()
   const { pathname, search } = request.nextUrl
 
-  // Redirect Kenya domain to the main website's Kenya section.
-  if (KENYA_DOMAINS.includes(hostname)) {
+  // Kenya domain → .com/kenya
+  if (KE_DOMAINS.includes(hostname)) {
     const targetPath = pathname.startsWith('/kenya')
       ? pathname
-      : `/kenya${pathname === '/' ? '' : pathname}`
-
-    const destination = new URL(
-      `https://murivest.com${targetPath}${search}`
-    )
+      : pathname === '/'
+        ? '/kenya'
+        : `/kenya${pathname}`
 
     return NextResponse.redirect(
-      destination,
+      new URL(`https://murivest.com${targetPath}${search}`),
       REDIRECT_STATUS
     )
+  }
+
+  // Main domain → global website
+  if (COM_DOMAINS.includes(hostname)) {
+    if (pathname === '/kenya' || pathname.startsWith('/kenya/')) {
+      const cleanPath = pathname.replace(/^\/kenya/, '') || '/'
+
+      return NextResponse.redirect(
+        new URL(`https://murivest.com${cleanPath}${search}`),
+        REDIRECT_STATUS
+      )
+    }
   }
 
   return null
 }
 
-// ─────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────
 // MAIN MIDDLEWARE
-// ─────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────
 
 export function middleware(request: NextRequest) {
-
-  // 1. Handle domain redirects.
+  // 1. Domain routing
   const domainRedirect = handleDomainRouting(request)
 
-  if (domainRedirect) {
-    return domainRedirect
-  }
+  if (domainRedirect) return domainRedirect
 
-  // 2. Continue normal website requests.
-  const response = NextResponse.next()
+  // 2. Continue request and preserve incoming cookies
+  const response = NextResponse.next({
+    request: {
+      headers: request.headers,
+    },
+  })
 
-  // 3. Security headers.
-  response.headers.set(
-    'X-Frame-Options',
-    'DENY'
-  )
+  // 3. Preserve cookies used by the website,
+  // including cookie consent preferences.
+  request.cookies.getAll().forEach((cookie) => {
+    // Cookies remain available to the application.
+  })
 
-  response.headers.set(
-    'X-Content-Type-Options',
-    'nosniff'
-  )
-
+  // 4. Security headers
+  response.headers.set('X-Frame-Options', 'DENY')
+  response.headers.set('X-Content-Type-Options', 'nosniff')
   response.headers.set(
     'Referrer-Policy',
     'strict-origin-when-cross-origin'
@@ -79,9 +81,9 @@ export function middleware(request: NextRequest) {
   return response
 }
 
-// ─────────────────────────────────────────────────────────────
-// MATCHER CONFIGURATION
-// ─────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────
+// MATCHER
+// ─────────────────────────────────────────────
 
 export const config = {
   matcher: [
