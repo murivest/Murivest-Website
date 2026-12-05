@@ -15,38 +15,21 @@ const KE_DOMAINS = ['murivest.co.ke', 'www.murivest.co.ke']
 // ─────────────────────────────────────────────
 
 function handleDomainRouting(request: NextRequest): NextResponse | null {
-  const hostname = request.nextUrl.hostname.toLowerCase()
+  const hostname = request.headers.get('host') || ''
   const { pathname, search } = request.nextUrl
 
-  // Kenya domain → .com/kenya
-  if (KE_DOMAINS.includes(hostname)) {
-    const targetPath = pathname.startsWith('/kenya')
-      ? pathname
-      : pathname === '/'
-        ? '/kenya'
-        : `/kenya${pathname}`
+  const isKeDomain = hostname === 'murivest.co.ke' || hostname === 'www.murivest.co.ke'
 
+  if (isKeDomain) {
+    const targetPath = pathname.startsWith('/kenya') ? pathname : `/kenya${pathname}`
     return NextResponse.redirect(
       new URL(`https://murivest.com${targetPath}${search}`),
       REDIRECT_STATUS
     )
   }
 
-  // Main domain → global website
-  if (COM_DOMAINS.includes(hostname)) {
-    if (pathname === '/kenya' || pathname.startsWith('/kenya/')) {
-      const cleanPath = pathname.replace(/^\/kenya/, '') || '/'
-
-      return NextResponse.redirect(
-        new URL(`https://murivest.com${cleanPath}${search}`),
-        REDIRECT_STATUS
-      )
-    }
-  }
-
   return null
 }
-
 // ─────────────────────────────────────────────
 // MAIN MIDDLEWARE
 // ─────────────────────────────────────────────
