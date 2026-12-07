@@ -15,6 +15,13 @@ const SITE_URL = 'https://murivest.com';
 
 export const revalidate = 300;
 
+const SLUGS_QUERY = `*[_type == "ukDevelopment" && slug.current != null && (!(defined(publicationStatus)) || publicationStatus != "archived")]{ "slug": slug.current }`;
+
+export async function generateStaticParams() {
+  const slugs = await client.fetch<{ slug: string }[]>(SLUGS_QUERY);
+  return (slugs ?? []).map(({ slug }) => ({ slug }));
+}
+
 type Params = { params: Promise<{ slug: string }> };
 
 const METADATA_QUERY = `*[_type == "ukDevelopment" && slug.current == $slug && (!(defined(publicationStatus)) || publicationStatus != "archived")][0]{ developmentName, city, headline, shortDescription, seoTitle, metaDescription }`;

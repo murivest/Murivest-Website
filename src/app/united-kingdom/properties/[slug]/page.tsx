@@ -11,6 +11,13 @@ const SITE_URL = 'https://murivest.com';
 
 export const revalidate = 300;
 
+const SLUGS_QUERY = `*[_type in ["ukProperty", "ukApartmentUnit"] && slug.current != null && (!(defined(publicationStatus)) || publicationStatus != "archived")]{ "slug": slug.current }`;
+
+export async function generateStaticParams() {
+  const slugs = await client.fetch<{ slug: string }[]>(SLUGS_QUERY);
+  return (slugs ?? []).map(({ slug }) => ({ slug }));
+}
+
 type Params = { params: Promise<{ slug: string }> };
 
 const UNIT_QUERY = `*[_type == "ukApartmentUnit" && slug.current == $slug && publicationStatus != "archived"][0]{ unitTitle, unitReference, slug, unitNumber, floor, bedrooms, bathrooms, internalArea, areaUnit, price, currency, availabilityStatus, tenure, serviceCharge, groundRent, floorPlan, images, description, rentalEstimate, parentDevelopment->{ developmentName, slug, city }, apartmentConfiguration->{ title, slug } }`;

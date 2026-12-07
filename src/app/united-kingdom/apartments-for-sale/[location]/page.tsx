@@ -13,6 +13,14 @@ const SITE_URL = 'https://murivest.com';
 
 const CONFIG_QUERY = `*[_type == "ukApartmentConfiguration" && (!(defined(publicationStatus)) || publicationStatus != "archived")] | order(_createdAt desc) { title, slug, configurationType, bedroomCount, bathroomCount, startingPrice, maximumPrice, currency, availabilitySummary, parentDevelopment->{ developmentName, slug, city, region } }`;
 
+const LOCATION_SLUGS_QUERY = `*[_type == "ukDevelopment" && city != null && (!(defined(publicationStatus)) || publicationStatus != "archived")]{ "city": city }`;
+
+export async function generateStaticParams() {
+  const locations = await client.fetch<{ city: string }[]>(LOCATION_SLUGS_QUERY);
+  const uniqueCities = [...new Set((locations ?? []).map((l) => l.city))];
+  return uniqueCities.map((city) => ({ location: city.toLowerCase().replace(/\s+/g, '-') }));
+}
+
 type ApartmentConfiguration = {
   title: string;
   slug: { current: string };

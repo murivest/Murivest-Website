@@ -273,6 +273,8 @@ const nextConfig = {
   experimental: {
     optimizeCss: false,
     scrollRestoration: true,
+    workerThreads: false,
+    cpus: 2,
   },
 };
 

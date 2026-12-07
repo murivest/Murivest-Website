@@ -8,6 +8,19 @@ const SITE_URL = 'https://murivest.com';
 
 export const revalidate = 300;
 
+const CONFIG_SLUGS_QUERY = `*[_type == "ukApartmentConfiguration" && slug.current != null && (!(defined(publicationStatus)) || publicationStatus != "archived")]{
+  "devSlug": parentDevelopment->slug.current,
+  "configSlug": slug.current
+}`;
+
+export async function generateStaticParams() {
+  const configs = await client.fetch<{ devSlug: string; configSlug: string }[]>(CONFIG_SLUGS_QUERY);
+  return (configs ?? []).map(({ devSlug, configSlug }) => ({
+    slug: devSlug,
+    configurationSlug: configSlug,
+  }));
+}
+
 type Params = { params: Promise<{ slug: string; configurationSlug: string }> };
 
 const METADATA_QUERY = `*[_type == "ukApartmentConfiguration" && slug.current == $configSlug && parentDevelopment->slug.current == $devSlug && (!(defined(publicationStatus)) || publicationStatus != "archived")][0]{ title, configurationType, priceDescription, availabilitySummary, seoTitle, metaDescription, parentDevelopment->{ developmentName } }`;

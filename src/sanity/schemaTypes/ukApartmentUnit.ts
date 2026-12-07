@@ -8,7 +8,6 @@ export default {
     { name: 'unitReference', title: 'Unit Reference', type: 'string' },
     { name: 'slug', title: 'Slug', type: 'slug', options: { source: 'unitTitle' }, validation: (Rule: any) => Rule.required() },
     { name: 'parentDevelopment', title: 'Parent Development', type: 'reference', to: [{ type: 'ukDevelopment' }], validation: (Rule: any) => Rule.required() },
-    { name: 'apartmentConfiguration', title: 'Apartment Configuration', type: 'reference', to: [{ type: 'ukApartmentConfiguration' }], },
     { name: 'unitNumber', title: 'Unit Number', type: 'string' },
     { name: 'floor', title: 'Floor', type: 'string' },
     { name: 'bedrooms', title: 'Bedrooms', type: 'number' },

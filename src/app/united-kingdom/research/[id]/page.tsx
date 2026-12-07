@@ -45,6 +45,10 @@ function articleSchema(post: researchPostData, id: string) {
   };
 }
 
+export async function generateStaticParams() {
+  return Object.keys(researchData).map((id) => ({ id }));
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
   const post = getPost(id);

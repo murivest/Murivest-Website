@@ -13,6 +13,13 @@ type Params = { params: Promise<{ slug: string }> };
 
 export const revalidate = 300;
 
+const SLUGS_QUERY = `*[_type == "ukProperty" && slug.current != null && (!(defined(publicationStatus)) || publicationStatus != "archived")]{ "slug": slug.current }`;
+
+export async function generateStaticParams() {
+  const slugs = await client.fetch<{ slug: string }[]>(SLUGS_QUERY);
+  return (slugs ?? []).map(({ slug }) => ({ slug }));
+}
+
 // ── GROQ: full projection (agent now includes phone + email) ──
 const LISTING_QUERY = `*[_type == "ukProperty" && slug.current == $slug && (!(defined(publicationStatus)) || publicationStatus != "archived")][0]{
   title, slug, subtitle, subtitleLong, location, city, region, postcode, locality, fullAddress,
