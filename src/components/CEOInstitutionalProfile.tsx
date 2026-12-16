@@ -114,7 +114,7 @@ export default function CEOInstitutionalProfile({
             <div className="relative w-full max-w-[320px] aspect-[4/5] border border-[#E5E2DC] bg-[#F8F7F4] overflow-hidden">
               <Image
                 src="/ceo.webp"
-                alt="Mark Muriithi — Founder and Chief Executive Officer, Murivest Group Ltd"
+                alt="Mark Muriithi — Managing Director, Murivest Group Ltd"
                 fill
                 sizes="(min-width: 1024px) 320px, 70vw"
                 className="object-cover object-top"
@@ -135,7 +135,7 @@ export default function CEOInstitutionalProfile({
               Mark Muriithi
             </h2>
             <p className="text-[11px] tracking-[0.3em] uppercase text-[#8B7355] font-medium mb-10">
-              Chief Executive Officer · Founder
+              Managing Director · Founder
             </p>
 
             {/* ── KEY FACTS ─────────────────────────────────────── */}

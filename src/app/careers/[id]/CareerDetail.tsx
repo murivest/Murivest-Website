@@ -6,9 +6,11 @@ import { motion } from 'framer-motion';
 import {
   AlertCircle,
   ArrowLeft,
+  ArrowRight,
   CheckCircle,
   Clock,
   MapPin,
+  Mic,
   Send,
   TrendingUp,
   Upload,
@@ -31,6 +33,11 @@ const EMPTY_FORM = {
   linkedin: '',
   message: '',
 };
+
+/* The Murivest Interview Accelerator is the only screening step. Every
+   applicant must complete it immediately after submitting an application. */
+const INTERVIEW_ACCELERATOR_URL =
+  'https://operations.murivest.com/interview-accelerator';
 
 export default function CareerDetail({ career }: CareerDetailProps) {
   const [loading, setLoading] = useState(false);
@@ -241,10 +248,36 @@ export default function CareerDetail({ career }: CareerDetailProps) {
                       {submittedPosition}
                     </span>{' '}
                     opportunity has been received.
-                    <br />
-                    Our recruitment team will review your application and
-                    contact qualified candidates.
                   </p>
+
+                  {/* ── REQUIRED STEP: Interview Accelerator ── */}
+                  <div className="mt-8 p-6 bg-[#FAF8F4] border border-[#8B7355]/50 text-left">
+                    <p className="text-[11px] tracking-[0.25em] uppercase text-[#8B7355] mb-2">
+                      Required Final Step
+                    </p>
+                    <h4 className="text-xl font-serif text-[#2C2C2C] mb-3">
+                      Complete Your Interview
+                    </h4>
+                    <p className="text-[14px] leading-[1.8] text-[#5A5A5A] font-light mb-6">
+                      Your application is not complete until you finish the{' '}
+                      <span className="text-[#2C2C2C] font-normal">
+                        Murivest Interview Accelerator
+                      </span>
+                      . The interview is our only screening method — it is how
+                      we assess every candidate for this role. Please start it
+                      now.
+                    </p>
+                    <a
+                      href={INTERVIEW_ACCELERATOR_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-3 px-10 py-4 bg-[#0B3D2E] text-[#F8F7F4] text-[12px] tracking-[0.2em] uppercase font-medium hover:bg-[#8B7355] transition-colors duration-500"
+                    >
+                      <Mic className="w-4 h-4" />
+                      <span>Start Your Interview</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </a>
+                  </div>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
@@ -437,6 +470,19 @@ export default function CareerDetail({ career }: CareerDetailProps) {
                       <span>{error}</span>
                     </div>
                   )}
+
+                  {/* Interview notice — the only screening step */}
+                  <div className="p-4 bg-[#FAF8F4] border border-[#8B7355]/40 flex items-start gap-3">
+                    <Mic className="w-4 h-4 text-[#8B7355] shrink-0 mt-[2px]" strokeWidth={1.5} />
+                    <p className="text-[13px] leading-relaxed text-[#5A5A5A] font-light">
+                      <span className="text-[#2C2C2C] font-normal">
+                        After you submit
+                      </span>
+                      , you will complete the Murivest Interview Accelerator.
+                      The interview is our only screening method — applications
+                      without a completed interview are not considered.
+                    </p>
+                  </div>
 
                   {/* Submit */}
                   <div className="pt-2">

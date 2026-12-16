@@ -330,7 +330,7 @@ const SERVICES = [
     href: '/united-kingdom/services/disposal-advisory',
   },
   {
-    title: 'Investment advisory',
+    title: 'Capital Analyst',
     desc: 'Income analysis, asset strategy and hold–sell decisions for holders of UK property.',
     href: '/united-kingdom/services/investment-advisory',
   },

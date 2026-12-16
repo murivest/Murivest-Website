@@ -51,7 +51,7 @@ const defaultMembers: TeamMember[] = [
   {
     id: '1',
     name: 'Mark Muriithi',
-    title: 'Chief Executive Officer & Founder',
+    title: 'Managing Director',
     bio: 'Over two decades of experience in East African commercial real estate. Former Managing Director at a leading property consultancy, with $500M+ in executed transactions.',
     image: '/ceo.webp',
     linkedin: 'https://www.linkedin.com/in/mark-muriithi-343365215/',
@@ -233,7 +233,7 @@ export default function Team({ members = [] }: TeamProps) {
           </h2>
           <p className="tnr mt-6 max-w-2xl text-[14px] leading-[1.9] text-[#5A5A5A]">
             A team of seasoned professionals with deep expertise in East African
-            real estate and international investment advisory.
+            real estate and international Capital Analyst.
           </p>
         </Reveal>
 

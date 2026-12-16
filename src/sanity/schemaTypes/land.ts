@@ -177,6 +177,12 @@ export default {
           validation: (Rule: Rule) => Rule.required(),
         },
         {
+          name: 'designation',
+          title: 'Designation',
+          type: 'string',
+          description: 'Advisor role, e.g. "Land Specialist" or "Capital Analyst".',
+        },
+        {
           name: 'email',
           title: 'Email',
           type: 'string',
@@ -187,12 +193,6 @@ export default {
           title: 'Phone',
           type: 'string',
           validation: (Rule: Rule) => Rule.required(),
-        },
-        {
-          name: 'photo',
-          title: 'Portrait',
-          type: 'image',
-          options: { hotspot: true },
         },
       ],
     },

@@ -73,7 +73,7 @@ function generateLocalBusinessSchema() {
       'Grade A Office Investment',
       'Mixed-Use Developments',
       'Office Leasing',
-      'Investment Advisory',
+      'Capital Analyst',
       'Commercial Real Estate',
     ],
   };
@@ -840,7 +840,7 @@ export default function BusinessBayPage() {
                   Services
                 </p>
                 <p className="text-sm text-[#1A1A1A] font-medium">
-                  Investment Advisory • Capital Markets • Occupier Solutions • Market Research
+                  Capital Analyst • Capital Markets • Occupier Solutions • Market Research
                 </p>
               </div>
 

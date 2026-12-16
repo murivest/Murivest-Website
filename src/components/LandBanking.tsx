@@ -21,6 +21,7 @@ import {
 import type { MapRef } from 'react-map-gl/mapbox';
 import { createClient } from '@sanity/client';
 import imageUrlBuilder from '@sanity/image-url';
+import AgentAvatar from './AgentAvatar';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import {
   MapPin,
@@ -402,17 +403,11 @@ const LandDetailDrawer: React.FC<{
                   Land Advisory Specialist
                 </span>
                 <div className="flex items-start gap-4">
-                  {parcel.advisor?.photo ? (
-                    <img
-                      src={parcel.advisor.photo}
-                      alt={parcel.advisor.name}
-                      className="w-12 h-12 rounded-full object-cover border border-[#E8E6E1]"
-                    />
+                  {parcel.advisor ? (
+                    <AgentAvatar name={parcel.advisor.name} size={48} />
                   ) : (
                     <div className="w-12 h-12 rounded-full bg-[#F5F4F0] border border-[#E8E6E1] flex items-center justify-center">
-                      <span className="text-lg font-serif text-[#8B8680]">
-                        {parcel.advisor?.name?.charAt(0)}
-                      </span>
+                      <span className="text-lg font-serif text-[#8B8680]">M</span>
                     </div>
                   )}
                   <div className="space-y-1 min-w-0 flex-1">

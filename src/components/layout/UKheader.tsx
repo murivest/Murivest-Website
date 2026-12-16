@@ -309,7 +309,7 @@ const UK_NAV: NavSection[] = [
         heading: 'Advisory',
         items: [
           { label: 'Acquisition advisory', href: '/united-kingdom/services/acquisition-advisory', sub: 'Search, negotiation, execution' },
-          { label: 'Investment advisory', href: '/united-kingdom/services/investment-advisory' },
+          { label: 'Capital Analyst', href: '/united-kingdom/services/investment-advisory' },
           { label: 'Disposal advisory', href: '/united-kingdom/services/disposal-advisory', sub: 'Structured disposals' },
           { label: 'Portfolio advisory', href: '/united-kingdom/services/portfolio-advisory', sub: 'Multi-asset portfolios' },
           { label: 'Occupier advisory', href: '/united-kingdom/services/occupier-advisory', sub: 'Occupier representation' },

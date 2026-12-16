@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     'Nairobi commercial property',
     'office space Nairobi',
     'industrial property Kenya',
-    'investment advisory Kenya',
+    'Capital Analyst Kenya',
     'East Africa real estate',
     'Murivest Group Ltd',
     'Mark Muriithi',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Murivest Group Ltd | Global Commercial Real Estate Services',
     description:
-      'Murivest Group is the global leader in commercial real estate services and investment advisory specializing in institutional-grade opportunities.',
+      'Murivest Group is the global leader in commercial real estate services and Capital Analyst specializing in institutional-grade opportunities.',
     images: ['https://murivest.com/image.webp'],
   },
 

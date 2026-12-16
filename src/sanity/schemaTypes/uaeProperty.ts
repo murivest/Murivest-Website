@@ -401,9 +401,9 @@ export default defineType({
       group: 'advisory',
       fields: [
         { name: 'name',  title: 'Name',           type: 'string' },
+        { name: 'designation', title: 'Designation', type: 'string', description: 'Advisor role, e.g. "Senior Investment Associate".' },
         { name: 'email', title: 'Email',           type: 'string' },
         { name: 'phone', title: 'Phone (WhatsApp)',type: 'string' },
-        { name: 'photo', title: 'Headshot',        type: 'image', options: { hotspot: true } },
         { name: 'title', title: 'Title',           type: 'string', description: 'e.g. Senior Investment Associate' },
       ],
     }),

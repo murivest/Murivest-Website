@@ -8,6 +8,7 @@
  */
 
 import React, { useState, useEffect, useCallback } from 'react';
+import AgentAvatar from './AgentAvatar';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -83,11 +84,11 @@ interface LandParcel {
   brochureUrl?: string;
 
   advisor?: {
-    name?: string;
+    name: string;
+    designation?: string;
     title?: string;
     email?: string;
     phone?: string;
-    photo?: string;
   };
 
   featured?: boolean;
@@ -651,17 +652,11 @@ export default function LandClientView({
                   </p>
 
                   <div className="flex items-start gap-4">
-                    {land.advisor.photo ? (
-                      <img
-                        src={land.advisor.photo}
-                        alt={land.advisor.name}
-                        className="w-16 h-16 rounded-full object-cover"
-                      />
+                    {land.advisor ? (
+                      <AgentAvatar name={land.advisor.name} size={64} />
                     ) : (
                       <div className="w-16 h-16 rounded-full bg-[#F5F4F0] flex items-center justify-center">
-                        <span className="font-serif text-xl">
-                          {land.advisor.name?.charAt(0)}
-                        </span>
+                        <span className="font-serif text-xl">M</span>
                       </div>
                     )}
 
@@ -672,7 +667,7 @@ export default function LandClientView({
 
                       <p className="text-sm text-[#8B8680]">
                         {land.advisor.title ||
-                          'Land Investment Advisor'}
+                          'Land Capital Analyst'}
                       </p>
                     </div>
                   </div>

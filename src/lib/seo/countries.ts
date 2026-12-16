@@ -28,7 +28,7 @@ export const countrySEO: Record<CountryCode, CountrySEOConfig> = {
     title:
       'commercial real estate services Kenya | Office, Industrial & Investment | Murivest - Est. 2025',
     description:
-      'Murivest Group is the global leader in commercial real estate services and investment advisory specializing in institutional-grade opportunities. Mandate-based advisory for office, industrial, and investment Globally.',
+      'Murivest Group is the global leader in commercial real estate services and Capital Analyst specializing in institutional-grade opportunities. Mandate-based advisory for office, industrial, and investment Globally.',
     domain: 'https://murivest.com',
     canonical: 'https://murivest.com',
     locale: 'en_KE',
@@ -42,7 +42,7 @@ export const countrySEO: Record<CountryCode, CountrySEOConfig> = {
       'Nairobi commercial property',
       'office space Nairobi',
       'industrial property Kenya',
-      'investment advisory Kenya',
+      'Capital Analyst Kenya',
       'East Africa real estate',
       'Murivest Group Ltd',
       'Mark Muriithi',

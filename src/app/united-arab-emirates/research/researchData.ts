@@ -216,7 +216,7 @@ export const researchData: Record<string, researchPostData> = {
   </ul>
   
   <div class="disclaimer">
-    <p><em>Disclaimer: This article is for informational purposes only and does not constitute investment advice. All commercial real estate acquisition decisions should be made with independent professional guidance. Murivest Group Ltd is an independent real estate advisory firm. We do not act as a licensed investment advisor and do not offer regulated financial products or collective investment schemes. We do not pool capital from multiple investors. All advisory engagements are mandate-based, subject to formal documentation, comprehensive KYC/AML verification, and explicit scope definition. No investment decisions should be made based on information contained in our materials without independent verification, professional legal counsel, and comprehensive due diligence. Past advisory outcomes do not guarantee future results. All investments carry inherent risks, including potential capital loss.</em></p>
+    <p><em>Disclaimer: This article is for informational purposes only and does not constitute investment advice. All commercial real estate acquisition decisions should be made with independent professional guidance. Murivest Group Ltd is an independent real estate advisory firm. We are a Capital Analyst and do not offer regulated financial products or collective investment schemes. We do not pool capital from multiple investors. All advisory engagements are mandate-based, subject to formal documentation, comprehensive KYC/AML verification, and explicit scope definition. No investment decisions should be made based on information contained in our materials without independent verification, professional legal counsel, and comprehensive due diligence. Past advisory outcomes do not guarantee future results. All investments carry inherent risks, including potential capital loss.</em></p>
   </div>
 </article>
 
@@ -556,7 +556,7 @@ export const researchData: Record<string, researchPostData> = {
   </ul>
 
   <div class="disclaimer">
-    <p><em>Disclaimer: This article is for informational purposes only and does not constitute investment, legal or tax advice. Legal and tax information summarised here is drawn from secondary sources, may have changed, and must be confirmed with qualified local counsel before any decision. Illustrative calculations are not forecasts. Murivest Group Ltd is an independent real estate advisory firm. We do not act as a licensed investment advisor and do not offer regulated financial products or collective investment schemes. We do not pool capital from multiple investors. All advisory engagements are mandate-based, subject to formal documentation, comprehensive KYC/AML verification, and explicit scope definition. No investment decisions should be made based on information contained in our materials without independent verification, professional legal counsel, and comprehensive due diligence. Past advisory outcomes do not guarantee future results. All investments carry inherent risks, including potential capital loss.</em></p>
+    <p><em>Disclaimer: This article is for informational purposes only and does not constitute investment, legal or tax advice. Legal and tax information summarised here is drawn from secondary sources, may have changed, and must be confirmed with qualified local counsel before any decision. Illustrative calculations are not forecasts. Murivest Group Ltd is an independent real estate advisory firm. We are a Capital Analyst and do not offer regulated financial products or collective investment schemes. We do not pool capital from multiple investors. All advisory engagements are mandate-based, subject to formal documentation, comprehensive KYC/AML verification, and explicit scope definition. No investment decisions should be made based on information contained in our materials without independent verification, professional legal counsel, and comprehensive due diligence. Past advisory outcomes do not guarantee future results. All investments carry inherent risks, including potential capital loss.</em></p>
   </div>
 </article>
 
@@ -816,7 +816,7 @@ export const researchData: Record<string, researchPostData> = {
   </ul>
 
   <div class="disclaimer">
-    <p><em>Disclaimer: This article is for informational purposes only and does not constitute investment, legal or tax advice. Market data is drawn from secondary reports and may have been revised. Legal and tax information may have changed and must be confirmed with qualified Kenyan counsel. Illustrative calculations are not forecasts. Murivest Group Ltd is an independent real estate advisory firm. We do not act as a licensed investment advisor and do not offer regulated financial products or collective investment schemes. We do not pool capital from multiple investors. All advisory engagements are mandate-based, subject to formal documentation, comprehensive KYC/AML verification, and explicit scope definition. No investment decisions should be made based on information contained in our materials without independent verification, professional legal counsel, and comprehensive due diligence. Past advisory outcomes do not guarantee future results. All investments carry inherent risks, including potential capital loss.</em></p>
+    <p><em>Disclaimer: This article is for informational purposes only and does not constitute investment, legal or tax advice. Market data is drawn from secondary reports and may have been revised. Legal and tax information may have changed and must be confirmed with qualified Kenyan counsel. Illustrative calculations are not forecasts. Murivest Group Ltd is an independent real estate advisory firm. We are a Capital Analyst and do not offer regulated financial products or collective investment schemes. We do not pool capital from multiple investors. All advisory engagements are mandate-based, subject to formal documentation, comprehensive KYC/AML verification, and explicit scope definition. No investment decisions should be made based on information contained in our materials without independent verification, professional legal counsel, and comprehensive due diligence. Past advisory outcomes do not guarantee future results. All investments carry inherent risks, including potential capital loss.</em></p>
   </div>
 </article>
 
@@ -1020,7 +1020,7 @@ export const researchData: Record<string, researchPostData> = {
   </ul>
 
   <div class="disclaimer">
-    <p><em>Disclaimer: This article provides general research and educational information only and does not constitute investment, legal, tax, or financial advice. Murivest Group Ltd is an independent real estate advisory firm. We do not act as a licensed investment advisor and do not offer regulated financial products or collective investment schemes. We do not pool capital from multiple investors. All advisory engagements are mandate-based, subject to formal documentation, comprehensive KYC/AML verification, and explicit scope definition. Past outcomes do not guarantee future results. All investments carry risk, including potential capital loss.</em></p>
+    <p><em>Disclaimer: This article provides general research and educational information only and does not constitute investment, legal, tax, or financial advice. Murivest Group Ltd is an independent real estate advisory firm. We are a Capital Analyst and do not offer regulated financial products or collective investment schemes. We do not pool capital from multiple investors. All advisory engagements are mandate-based, subject to formal documentation, comprehensive KYC/AML verification, and explicit scope definition. Past outcomes do not guarantee future results. All investments carry risk, including potential capital loss.</em></p>
   </div>
 </article>
 
@@ -1187,7 +1187,7 @@ export const researchData: Record<string, researchPostData> = {
   </ul>
 
   <div class="disclaimer">
-    <p><em>Disclaimer: This article provides general research and educational information only and does not constitute investment, legal, tax, or financial advice. Murivest Group Ltd is an independent real estate advisory firm. We do not act as a licensed investment advisor and do not offer regulated financial products or collective investment schemes. We do not pool capital from multiple investors. All advisory engagements are mandate-based, subject to formal documentation, comprehensive KYC/AML verification, and explicit scope definition. Past outcomes do not guarantee future results. All investments carry risk, including potential capital loss.</em></p>
+    <p><em>Disclaimer: This article provides general research and educational information only and does not constitute investment, legal, tax, or financial advice. Murivest Group Ltd is an independent real estate advisory firm. We are a Capital Analyst and do not offer regulated financial products or collective investment schemes. We do not pool capital from multiple investors. All advisory engagements are mandate-based, subject to formal documentation, comprehensive KYC/AML verification, and explicit scope definition. Past outcomes do not guarantee future results. All investments carry risk, including potential capital loss.</em></p>
   </div>
 </article>
 
@@ -1382,7 +1382,7 @@ export const researchData: Record<string, researchPostData> = {
   </ul>
 
   <div class="disclaimer">
-    <p><em>Disclaimer: This article provides general research and educational information only and does not constitute investment, legal, tax, or financial advice. Murivest Group Ltd is an independent real estate advisory firm. We do not act as a licensed investment advisor and do not offer regulated financial products or collective investment schemes. We do not pool capital from multiple investors. All advisory engagements are mandate-based, subject to formal documentation, comprehensive KYC/AML verification, and explicit scope definition. Past outcomes do not guarantee future results. All investments carry risk, including potential capital loss.</em></p>
+    <p><em>Disclaimer: This article provides general research and educational information only and does not constitute investment, legal, tax, or financial advice. Murivest Group Ltd is an independent real estate advisory firm. We are a Capital Analyst and do not offer regulated financial products or collective investment schemes. We do not pool capital from multiple investors. All advisory engagements are mandate-based, subject to formal documentation, comprehensive KYC/AML verification, and explicit scope definition. Past outcomes do not guarantee future results. All investments carry risk, including potential capital loss.</em></p>
   </div>
 </article>
 

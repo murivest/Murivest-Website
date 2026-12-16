@@ -719,7 +719,7 @@ export default function AboutClient() {
                   Mark Muriithi
                 </h3>
                 <p className="text-[12px] tracking-[0.15em] uppercase text-[#5A5A5A] mb-4">
-                  Founder & Principal
+                  Managing Director
                 </p>
                 <p className="text-[14px] leading-[1.8] text-[#5A5A5A] font-light">
                   Murivest was founded by Mark Muriithi in Nairobi in 2025. The

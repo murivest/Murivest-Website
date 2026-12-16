@@ -146,7 +146,7 @@ function generateFaqSchema() {
     {
       question: 'How does Murivest support luxury residential investors in Downtown Dubai?',
       answer:
-        'Murivest provides investment advisory (market selection, property underwriting), transaction facilitation (off-market sourcing, negotiation), and portfolio management (rental optimization, exit strategy). We work with 40+ institutional investors and family offices in Downtown Dubai.',
+        'Murivest provides Capital Analyst (market selection, property underwriting), transaction facilitation (off-market sourcing, negotiation), and portfolio management (rental optimization, exit strategy). We work with 40+ institutional investors and family offices in Downtown Dubai.',
     },
   ];
 
@@ -495,7 +495,7 @@ export default function DowntownDubaiPage() {
     {
       question: 'How does Murivest support luxury residential investors in Downtown Dubai?',
       answer:
-        'Murivest provides investment advisory, transaction facilitation, off-market sourcing, and portfolio management. We work with 40+ institutional investors and family offices in Downtown Dubai.',
+        'Murivest provides Capital Analyst, transaction facilitation, off-market sourcing, and portfolio management. We work with 40+ institutional investors and family offices in Downtown Dubai.',
     },
   ];
 
@@ -915,7 +915,7 @@ export default function DowntownDubaiPage() {
               <div className="mb-6 p-4 bg-[#B8956B]/10 rounded-lg border-l-4 border-[#B8956B]">
                 <p className="text-xs uppercase tracking-wider text-[#B8956B] font-semibold mb-1">Services</p>
                 <p className="text-sm text-[#1A1A1A] font-medium">
-                  Investment Advisory • Luxury Asset Sourcing • Hospitality Investment • Portfolio Strategy
+                  Capital Analyst • Luxury Asset Sourcing • Hospitality Investment • Portfolio Strategy
                 </p>
               </div>
 

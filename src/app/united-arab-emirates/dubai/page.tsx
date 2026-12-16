@@ -9,11 +9,11 @@
 // NOTE: Export metadata from a parallel server layout.tsx:
 //
 // export const metadata: Metadata = {
-//   title: 'Dubai Commercial Real Estate | Institutional Investment Advisory | Murivest',
+//   title: 'Dubai Commercial Real Estate | Institutional Capital Analyst | Murivest',
 //   description: 'Private-mandate commercial real estate services for institutional and family-office capital in Dubai. DIFC, Business Bay, Downtown, Jebel Ali, Dubai South and Palm Jebel Ali.',
 //   alternates: { canonical: 'https://murivest.com/united-arab-emirates/dubai' },
 //   openGraph: {
-//     title: 'Dubai Commercial Real Estate | Institutional Investment Advisory',
+//     title: 'Dubai Commercial Real Estate | Institutional Capital Analyst',
 //     description: 'Private-mandate CRE advisory for institutional and dynastic capital in Dubai',
 //     url: 'https://murivest.com/united-arab-emirates/dubai',
 //     siteName: 'Murivest',
@@ -1101,7 +1101,7 @@ function Footer() {
               Advisory
             </h4>
             <ul className="space-y-3">
-              {['Investment Advisory', 'Capital Markets', 'Portfolio Strategy', 'Research', 'Family Office Services'].map((item) => (
+              {['Capital Analyst', 'Capital Markets', 'Portfolio Strategy', 'Research', 'Family Office Services'].map((item) => (
                 <li key={item}>
                   <a
                     href={`/united-arab-emirates/dubai/${item.toLowerCase().replace(/\s+/g, '-')}`}

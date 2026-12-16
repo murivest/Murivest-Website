@@ -107,6 +107,28 @@ const research: ResearchEntry[] = [
       featured: true
     },
     {
+      id: 'ally-awadh-waterfront-karen-mall-ksh7-5-billion',
+      title: 'Tanzanian tycoon buys Waterfront Karen mall for KSh7.5bn. From selling mitumba to buying Waterfront Mall for Sh7.5bn',
+      excerpt: 'Ally Awadh has acquired The Waterfront Karen for KSh 7.5 billion from the Muguku family, with a KSh 20 billion mixed-use master plan behind it. What the deal signals for East African cross-border capital.',
+      author: getAuthor('market'),
+      image: '/research-images/waterfront.jpg',
+      category: 'Cross-Border Capital',
+      date: '2026-12-05',
+      readTime: '11 min read',
+      featured: false
+    },
+    {
+      id: 'delta-africa-buffalo-mall-45pc-stake-2015',
+      title: 'South Africa firm buys 45pc stake in Buffalo Mall',
+      excerpt: 'Delta Africa Property Holdings acquired a 45.5 per cent stake in Naivasha\'s Buffalo Mall for KSh 418 million in a share-settled deal with Pivotal Fund, marking one of the earliest JSE-listed entries into Kenyan retail property.',
+      author: getAuthor('investment'),
+      image: '/research-images/delta-africa-buffalo-mall-naivasha-2015.webp',
+      category: 'Cross-Border Capital',
+      date: '2026-06-04',
+      readTime: '9 min read',
+      featured: false
+    },
+    {
       id: 'stamp-duty-commercial-property-rates-reliefs-2026',
       title: 'How the Stamp Duty on UK Commercial Property Rate Structures, Available Reliefs, and Strategic Calculation for 2026 Acquisitions can be avhieved',
       excerpt: 'Technical analysis of SDLT on UK commercial property, examining rate structures, calculation methodologies, TOGC reliefs, anti-avoidance provisions, and strategic structuring for legitimate tax efficiency.',

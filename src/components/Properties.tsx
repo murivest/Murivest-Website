@@ -15,6 +15,7 @@ import NextLink from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { createClient } from '@sanity/client';
 import imageUrlBuilder from '@sanity/image-url';
+import AgentAvatar from './AgentAvatar';
 import {
   MapPin,
   Search,
@@ -585,12 +586,8 @@ const PropertyDrawer: React.FC<{
                   Mandated Advisor
                 </span>
                 <div className="flex items-start gap-4">
-                  {property.broker?.photo ? (
-                    <img
-                      src={property.broker.photo}
-                      alt={property.broker.name}
-                      className="w-12 h-12 rounded-full object-cover border border-[#E8E6E1]"
-                    />
+                  {property.broker ? (
+                    <AgentAvatar name={property.broker.name} size={48} />
                   ) : (
                     <div className="w-12 h-12 rounded-full bg-[#F5F4F0] border border-[#E8E6E1]" />
                   )}

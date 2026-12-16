@@ -470,6 +470,12 @@ export const propertySchema = defineType({
           validation: (Rule) => Rule.required(),
         }),
         defineField({
+          name: 'designation',
+          title: 'Designation',
+          type: 'string',
+          description: 'Agent role, e.g. "Mandated Advisor" or "Letting Agent".',
+        }),
+        defineField({
           name: 'email',
           title: 'Email Address',
           type: 'string',
@@ -480,12 +486,6 @@ export const propertySchema = defineType({
           title: 'Phone Number',
           type: 'string',
           validation: (Rule) => Rule.required(),
-        }),
-        defineField({
-          name: 'photo',
-          title: 'Portrait Photo',
-          type: 'image',
-          options: { hotspot: true },
         }),
       ],
     }),

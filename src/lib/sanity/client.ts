@@ -11,6 +11,7 @@ export const sanityClient = createClient({
   dataset:   process.env.NEXT_PUBLIC_SANITY_DATASET || 'production',
   apiVersion: '2024-01-01',
   useCdn:    true,
+  timeout:   120000,
   // token: process.env.SANITY_API_TOKEN,  // only needed for mutations
 });
 
@@ -191,9 +192,9 @@ export interface UaePropertyCard {
   paymentPlan?:   string;
   broker?: {
     name:  string;
+    designation?: string;
     email: string;
     phone: string;
-    photo?: string;
     title?: string;
   };
 }

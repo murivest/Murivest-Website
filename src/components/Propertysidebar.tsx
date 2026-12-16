@@ -389,7 +389,7 @@ export default function PropertySidebar({
         </h3>
 
         <p className="mt-3 text-[12px] text-[#8B8680] leading-relaxed" style={{ fontFamily: 'Georgia, serif' }}>
-          Our investment advisory team will provide a full briefing and arrange a site visit at your convenience.
+          Our Capital Analyst team will provide a full briefing and arrange a site visit at your convenience.
         </p>
 
         {/* Thin gold gradient rule */}

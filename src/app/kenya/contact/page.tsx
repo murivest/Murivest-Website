@@ -24,7 +24,7 @@ const contactSchema = professionalServiceSchema({
   '@id': 'https://murivest.com/#contact',
   name: 'Murivest Group Ltd - Contact',
   description:
-    'Schedule a private consultation with Murivest\'s investment advisory team. Mandate-based engagements for institutional investors, family offices, and UHNWI.',
+    'Schedule a private consultation with Murivest\'s Capital Analyst team. Mandate-based engagements for institutional investors, family offices, and UHNWI.',
   telephone: '+254-115-277-610',
   email: 'capital@murivest.com',
 })

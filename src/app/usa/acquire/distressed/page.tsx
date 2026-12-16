@@ -288,7 +288,7 @@ const schema = {
       logo: `${BASE}/logo.png`,
       foundingDate: '2025',
       address: { '@type': 'PostalAddress', addressLocality: 'Nairobi', addressCountry: 'KE' },
-      founder: { '@type': 'Person', name: 'Mark Muriithi', jobTitle: 'Founder and Chief Executive Officer' },
+      founder: { '@type': 'Person', name: 'Mark Muriithi', jobTitle: 'Managing Director' },
       areaServed: { '@type': 'Country', name: 'United States' },
     },
     {

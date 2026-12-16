@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   'Murivest Group Ltd provides commercial real estate brokerage, property and asset management, and investment property services across East Africa, the UK and beyond.',
 
   keywords:
-    'commercial real estate services Kenya, Nairobi commercial property, office space Nairobi, industrial property Kenya, investment advisory Kenya, East Africa real estate, Murivest Group Ltd, Mark Muriithi, commercial property underwriting, exit strategy advisory',
+    'commercial real estate services Kenya, Nairobi commercial property, office space Nairobi, industrial property Kenya, Capital Analyst Kenya, East Africa real estate, Murivest Group Ltd, Mark Muriithi, commercial property underwriting, exit strategy advisory',
 
   authors: [{ name: 'Murivest' }],
   creator: 'Murivest',
@@ -98,7 +98,7 @@ const globalOrganizationSchema = {
   founder: {
     '@type': 'Person',
     name: 'Mark Muriithi',
-    jobTitle: 'Chief Executive Officer',
+    jobTitle: 'Managing Director',
     sameAs: 'https://www.linkedin.com/in/mark-muriithi',
   },
   address: {

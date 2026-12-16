@@ -95,6 +95,22 @@ export async function POST(request: NextRequest) {
       ],
     });
 
+    // Confirmation to the applicant — the Interview Accelerator is the only
+    // screening step, so prompt them to complete it right away.
+    await transporter.sendMail({
+      from: `"${process.env.SMTP_FROM_NAME || 'Murivest'}" <${process.env.SMTP_FROM}>`,
+      to: email,
+      subject: 'Your Murivest Application — Complete Your Interview',
+      html: `
+        <p>Dear ${name},</p>
+        <p>Thank you for applying to join Murivest. Your application has been received.</p>
+        <p><strong>Final step:</strong> your application is only complete once you finish the Murivest Interview Accelerator. The interview is our only screening method — it is how we assess every candidate.</p>
+        <p><a href="https://operations.murivest.com/interview-accelerator" target="_blank" rel="noopener noreferrer">Start Your Interview</a></p>
+        <p>Please complete it as soon as possible.</p>
+        <p>Regards,<br/>Murivest Recruitment</p>
+      `,
+    });
+
     // Optional: send alert copy to internal inbox
     if (process.env.ALERT_EMAIL) {
       await transporter.sendMail({

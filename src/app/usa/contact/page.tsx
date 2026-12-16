@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: [
     'contact commercial real estate advisory USA',
-    'multifamily investment advisory contact',
+    'multifamily Capital Analyst contact',
     '1031 exchange advisory enquiry',
     'request real estate mandate',
     'Murivest Group Ltd',

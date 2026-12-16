@@ -815,7 +815,7 @@ const SellProperty: React.FC = () => {
             <div className="mt-6 space-y-5">
               {[
                 { step: '1', label: 'Preliminary Review (24-48hrs)', desc: 'AI-powered deal scoring and internal qualification by our Capital Markets team.' },
-                { step: '2', label: 'Qualification Call (48-72hrs)', desc: 'A Senior Investment Advisor will conduct a detailed discovery call.' },
+                { step: '2', label: 'Qualification Call (48-72hrs)', desc: 'A Senior Capital Analyst will conduct a detailed discovery call.' },
                 { step: '3', label: 'NDA & Advisory Engagement', desc: 'Mutual NDA and exclusive advisory mandate agreement execution.' },
                 { step: '4', label: 'Underwriting & Marketing', desc: 'Full institutional underwriting, teaser/CIM production, and investor targeting.' },
               ].map(item => (

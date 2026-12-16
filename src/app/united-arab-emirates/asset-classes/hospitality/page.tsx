@@ -20,7 +20,7 @@ import {
 export const metadata: Metadata = {
   title: 'UAE Hospitality Real Estate Investment — Hotels & Serviced Apartments | Murivest',
   description:
-    'Institutional hospitality investment advisory across the UAE. Hotel acquisitions, resort development, and branded serviced apartment strategies backed by Murivest market intelligence. 22M+ tourist arrivals. RevPAR above pre-pandemic peaks.',
+    'Institutional hospitality Capital Analyst across the UAE. Hotel acquisitions, resort development, and branded serviced apartment strategies backed by Murivest market intelligence. 22M+ tourist arrivals. RevPAR above pre-pandemic peaks.',
   keywords: [
     'UAE hotel investment',
     'Dubai hotel acquisition',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     'institutional hotel investment UAE',
   ],
   openGraph: {
-    title: 'UAE Hospitality Real Estate — Institutional Investment Advisory | Murivest',
+    title: 'UAE Hospitality Real Estate — Institutional Capital Analyst | Murivest',
     description:
       'Institutional-grade analysis of UAE hotel and hospitality investment: RevPAR performance, tourism pipeline, brand expansion, and capital allocation strategy across Dubai and Abu Dhabi.',
     url: 'https://murivest.com/united-arab-emirates/asset-classes/hospitality',
@@ -60,7 +60,7 @@ const schemaOrg = {
       '@type': 'WebPage',
       name: 'UAE Hospitality Real Estate Investment | Murivest',
       description:
-        'Institutional framework for capital allocation to UAE hotel and hospitality assets. Market intelligence, demand drivers, risk analysis, and investment advisory.',
+        'Institutional framework for capital allocation to UAE hotel and hospitality assets. Market intelligence, demand drivers, risk analysis, and Capital Analyst.',
       url: 'https://murivest.com/united-arab-emirates/asset-classes/hospitality',
       publisher: {
         '@type': 'Organization',
@@ -341,7 +341,7 @@ const faqs = [
   },
   {
     q: 'Can a hotel investment in the UAE qualify for a Golden Visa?',
-    a: 'Yes. UAE Golden Visa residency can be obtained through real estate investment of AED 2M or more, which hotel units — including hotel apartments and hotel residences in branded projects — qualify for. The Golden Visa grants 10-year renewable residency. Investors should confirm that the specific property type meets GDRFA qualification criteria, as certain strata hotel structures may be assessed differently. Murivest coordinates legal and residency advisory alongside investment advisory.',
+    a: 'Yes. UAE Golden Visa residency can be obtained through real estate investment of AED 2M or more, which hotel units — including hotel apartments and hotel residences in branded projects — qualify for. The Golden Visa grants 10-year renewable residency. Investors should confirm that the specific property type meets GDRFA qualification criteria, as certain strata hotel structures may be assessed differently. Murivest coordinates legal and residency advisory alongside Capital Analyst.',
   },
   {
     q: 'Which hospitality asset types are most liquid in the UAE market?',

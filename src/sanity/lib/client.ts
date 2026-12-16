@@ -10,7 +10,7 @@ export const client = createClient({
   apiVersion,
   useCdn: true, // Set to false for SSR with fresh data
   perspective: 'published',
-  timeout: 60000,
+  timeout: 120000,
 })
 
 // For server mutations (if needed)
@@ -20,5 +20,6 @@ export const writeClient = createClient({
   apiVersion,
   useCdn: false,
   token: process.env.SANITY_API_TOKEN,
+  timeout: 120000,
 })
 

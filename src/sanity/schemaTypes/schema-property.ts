@@ -426,6 +426,12 @@ export default defineType({
           validation: (R) => R.required(),
         }),
         defineField({
+          name: "designation",
+          title: "Designation",
+          type: "string",
+          description: "Agent role, e.g. 'Associate Capital Analyst' or 'Capital Analyst'.",
+        }),
+        defineField({
           name: "email",
           title: "Email",
           type: "string",
@@ -436,12 +442,6 @@ export default defineType({
           title: "Phone",
           type: "string",
           validation: (R) => R.required(),
-        }),
-        defineField({
-          name: "photo",
-          title: "Photo",
-          type: "image",
-          options: { hotspot: true },
         }),
       ],
     }),

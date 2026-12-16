@@ -8,6 +8,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import AgentAvatar from './AgentAvatar';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PortableText } from '@portabletext/react';
@@ -588,12 +589,11 @@ export default function UaePropertyClientView({
                 <div className="bg-[#FAF9F6] border border-[#E8E6E1] p-5">
                   <p className="text-[9px] tracking-[0.25em] uppercase text-[#8B8680] mb-4">Your Advisor</p>
                   <div className="flex items-center gap-3 mb-4">
-                    {property.broker.photo ? (
-                      <img src={property.broker.photo} alt={property.broker.name}
-                        className="w-12 h-12 object-cover rounded-full border border-[#E8E6E1]" />
+                    {property.broker ? (
+                      <AgentAvatar name={property.broker.name} size={48} />
                     ) : (
                       <div className="w-12 h-12 bg-[#1B4332] rounded-full flex items-center justify-center">
-                        <span className="text-[#B8956B] font-serif text-lg">{property.broker.name.charAt(0)}</span>
+                        <span className="text-[#B8956B] font-serif text-lg">M</span>
                       </div>
                     )}
                     <div>

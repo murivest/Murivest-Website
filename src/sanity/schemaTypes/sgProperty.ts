@@ -23,9 +23,9 @@ const advisorObject = {
   type: 'object',
   fields: [
     { name: 'name', title: 'Name', type: 'string' },
+    { name: 'designation', title: 'Designation', type: 'string', description: 'Advisor role, e.g. "Capital Analyst".' },
     { name: 'email', title: 'Email', type: 'string' },
     { name: 'phone', title: 'Phone', type: 'string' },
-    { name: 'photo', title: 'Photo', type: 'image', options: { hotspot: true } },
     { name: 'title', title: 'Job Title', type: 'string' },
   ],
 };

@@ -767,7 +767,7 @@ export default function DIFCPage() {
                   Services
                 </p>
                 <p className="text-sm text-[#1A1A1A] font-medium">
-                  Investment Advisory • Capital Markets • Occupier Solutions • Market Research
+                  Capital Analyst • Capital Markets • Occupier Solutions • Market Research
                 </p>
               </div>
 

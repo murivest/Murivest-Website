@@ -7,7 +7,7 @@ import Team from '@/components/Team';
 export const metadata: Metadata = {
   title: 'Our Team | Murivest — Institutional Real Estate Advisory',
   description:
-    'Meet the Murivest leadership team. Seasoned investment advisors, asset managers, and capital specialists curating institutional-grade real estate opportunities for UHNWI and sovereign investors across East Africa and global markets.',
+    'Meet the Murivest leadership team. Seasoned Capital Analysts, asset managers, and capital specialists curating institutional-grade real estate opportunities for UHNWI and sovereign investors across East Africa and global markets.',
   keywords: [
     'Murivest team',
     'real estate advisors',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Our Team | Murivest — Institutional Real Estate Advisory',
     description:
-      'Seasoned investment advisors curating institutional-grade real estate opportunities for UHNWI and sovereign investors.',
+      'Seasoned Capital Analysts curating institutional-grade real estate opportunities for UHNWI and sovereign investors.',
     url: 'https://murivest.com/team',
     siteName: 'Murivest',
     locale: 'en_KE',
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Our Team | Murivest — Institutional Real Estate Advisory',
     description:
-      'Seasoned investment advisors curating institutional-grade real estate opportunities for UHNWI and sovereign investors.',
+      'Seasoned Capital Analysts curating institutional-grade real estate opportunities for UHNWI and sovereign investors.',
     images: ['https://murivest.com/og-team.jpg'],
   },
   robots: {
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   },
   authors: [{ name: 'Murivest', url: 'https://murivest.com' }],
   publisher: 'Murivest',
-  category: 'Real Estate Investment Advisory',
+  category: 'Real Estate Capital Analyst',
 };
 
 // ─── Structured Data Helpers ──────────────────────────────────────────────────
@@ -147,7 +147,7 @@ function buildSchemaJson(origin: string) {
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: '+254-115-277610',
-      contactType: 'Investment Advisory',
+      contactType: 'Capital Analyst',
       areaServed: ['KE', 'UG', 'TZ', 'RW', 'SS', 'ET', 'GB', 'AE', 'ZA', 'TH'],
       availableLanguage: ['English'],
     },
@@ -179,7 +179,7 @@ function buildSchemaJson(origin: string) {
     url: `${origin}/team`,
     name: 'Our Team | Murivest — Institutional Real Estate Advisory',
     description:
-      'Meet the Murivest leadership team. Seasoned investment advisors, asset managers, and capital specialists curating institutional-grade real estate opportunities for UHNWI and sovereign investors.',
+      'Meet the Murivest leadership team. Seasoned Capital Analysts, asset managers, and capital specialists curating institutional-grade real estate opportunities for UHNWI and sovereign investors.',
     isPartOf: { '@id': `${origin}/#organization` },
     breadcrumb: { '@id': `${origin}/team#breadcrumb` },
     inLanguage: 'en-KE',
@@ -341,7 +341,7 @@ export default async function TeamPage() {
             <div className="grid md:grid-cols-3 gap-8 md:gap-12">
               {[
                 {
-                  title: 'Investment Advisory',
+                  title: 'Capital Analyst',
                   desc: 'Bespoke acquisition and divestiture strategies tailored to institutional mandates, risk parameters, and long-term wealth preservation objectives.',
                 },
                 {

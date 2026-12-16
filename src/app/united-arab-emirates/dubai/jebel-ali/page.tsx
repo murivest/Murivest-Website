@@ -765,7 +765,7 @@ export default function JebelAliPage() {
                   Services
                 </p>
                 <p className="text-sm text-[#1A1A1A] font-medium">
-                  Investment Advisory • Logistics Capital Deployment • Occupier Solutions • Market Research
+                  Capital Analyst • Logistics Capital Deployment • Occupier Solutions • Market Research
                 </p>
               </div>
 

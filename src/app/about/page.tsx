@@ -41,7 +41,7 @@ export default function AboutPage() {
         {
           "@type": "Person",
           name: "Mark Muriithi",
-          jobTitle: "Founder & Principal",
+          jobTitle: "Managing Director",
         },
       ],
       areaServed: ["Kenya", "United Arab Emirates", "United Kingdom", "Singapore"],

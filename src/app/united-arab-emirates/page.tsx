@@ -142,7 +142,7 @@ function Hero() {
 
 function QuickLinksBar() {
   const links = [
-    { label: 'Investment Advisory', href: '#advisory' },
+    { label: 'Capital Analyst', href: '#advisory' },
     { label: 'Capital Markets', href: '#capital' },
     { label: 'Research & Intelligence', href: '#research' },
     { label: 'Cross-Border Structuring', href: '#crossborder' },
@@ -797,7 +797,7 @@ function HowWeAdvise() {
 
   const services = [
     {
-      title: 'Investment Advisory',
+      title: 'Capital Analyst',
       desc: 'We support acquisition, disposition and market entry decisions with analysis grounded in primary research. Our recommendations reflect your mandate, not our inventory.',
     },
     {
@@ -1136,7 +1136,7 @@ function Footer() {
             </h4>
             <ul className="space-y-3">
               {[
-                'Investment Advisory',
+                'Capital Analyst',
                 'Capital Markets',
                 'Portfolio Strategy',
                 'Research',

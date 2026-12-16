@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: [
     'US commercial real estate advisory',
-    'multifamily investment advisory',
+    'multifamily Capital Analyst',
     'industrial real estate investment USA',
     'institutional real estate advisory',
     'US property types',
@@ -200,7 +200,7 @@ const schema = {
       logo: `${BASE}/logo.png`,
       foundingDate: '2025',
       address: { '@type': 'PostalAddress', addressLocality: 'Nairobi', addressCountry: 'KE' },
-      founder: { '@type': 'Person', name: 'Mark Muriithi', jobTitle: 'Founder and Chief Executive Officer' },
+      founder: { '@type': 'Person', name: 'Mark Muriithi', jobTitle: 'Managing Director' },
       areaServed: { '@type': 'Country', name: 'United States' },
     },
     {

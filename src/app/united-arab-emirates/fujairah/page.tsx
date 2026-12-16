@@ -689,7 +689,7 @@ export default function FujairahPage() {
                   Services
                 </p>
                 <p className="text-sm text-[#1A1A1A] font-medium">
-                  Investment Advisory • Maritime Expertise • Emerging Market Strategy • Capital Deployment
+                  Capital Analyst • Maritime Expertise • Emerging Market Strategy • Capital Deployment
                 </p>
               </div>
 

@@ -6,6 +6,7 @@
 // fields, NDA / access framing, and the discovery sidebar pattern.
 
 import React, { useState, useEffect } from "react";
+import AgentAvatar from "./AgentAvatar";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -86,12 +87,8 @@ const DiscoverySidebar: React.FC<{
           Mandated Advisor
         </p>
         <div className="flex items-start gap-4 mb-5">
-          {advisor.photo ? (
-            <img
-              src={advisor.photo}
-              alt={advisor.name}
-              className="w-12 h-12 rounded-full object-cover border border-[#E8E6E1] flex-shrink-0"
-            />
+          {advisor ? (
+            <AgentAvatar name={advisor.name} size={48} className="flex-shrink-0" />
           ) : (
             <div className="w-12 h-12 rounded-full bg-[#F5F4F0] border border-[#E8E6E1] flex-shrink-0" />
           )}

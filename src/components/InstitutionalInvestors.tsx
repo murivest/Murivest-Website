@@ -542,7 +542,7 @@ const schema = {
       founder: {
         '@type': 'Person',
         name: 'Mark Muriithi',
-        jobTitle: 'Founder and Chief Executive Officer',
+        jobTitle: 'Managing Director',
       },
       areaServed: { '@type': 'Country', name: 'United States' },
       knowsAbout: [

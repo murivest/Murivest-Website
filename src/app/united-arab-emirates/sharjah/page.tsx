@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     'Sharjah manufacturing real estate',
   ],
   openGraph: {
-    title: 'Sharjah Commercial Real Estate | Institutional Investment Advisory | Murivest',
+    title: 'Sharjah Commercial Real Estate | Institutional Capital Analyst | Murivest',
     description:
       "Institutional advisory across Sharjah's free zones, industrial corridors, and cultural-economic districts.",
     url: 'https://murivest.com/united-arab-emirates/sharjah',

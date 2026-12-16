@@ -7,9 +7,9 @@ interface WalkScores {
 
 interface Broker {
   name: string; 
+  designation?: string;
   email: string; 
   phone: string; 
-  photo?: any;
 }
 
 interface PropertyLocation {

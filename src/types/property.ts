@@ -90,9 +90,9 @@ export interface Property {
 
   broker?: {
     name: string;
+    designation?: string;
     email: string;
     phone: string;
-    photo?: string;
     company?: string;
   };
 

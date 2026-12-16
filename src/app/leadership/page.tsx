@@ -145,7 +145,7 @@ const EXECUTIVE_LEADERSHIP: TeamMember[] = [
   {
     id: '1',
     name: 'Mark Muriithi',
-    title: 'Chief Executive Officer & Founder',
+    title: 'Managing Director',
     bio: 'Over two decades of experience in East African commercial real estate. Former Managing Director at a leading property consultancy, with $500M+ in executed transactions.',
     image: '/ceo.webp',
     linkedin: 'https://www.linkedin.com/in/mark-muriithi-343365215/',
@@ -209,7 +209,7 @@ const schema = {
       founder: {
         '@type': 'Person',
         name: 'Mark Muriithi',
-        jobTitle: 'Chief Executive Officer & Founder',
+        jobTitle: 'Managing Director',
       },
     },
     {

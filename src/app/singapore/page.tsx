@@ -104,7 +104,7 @@ function StructuredData() {
         '@type': 'Person',
         '@id': `${SITE_URL}/leadership#markmuriithi`,
         name: 'Mark Muriithi',
-        jobTitle: 'Founder & Chief Executive Officer',
+        jobTitle: 'Founder & Managing Director',
         worksFor: { '@id': `${SITE_URL}/#organization` },
         description: 'Founder of Murivest Group Ltd in Nairobi in 2025. Independent mandate-based commercial real estate services across Kenya, UAE, UK and Singapore coverage from 2026.',
         sameAs: ['https://www.instagram.com/murivest_group'],

@@ -24,7 +24,7 @@ export default {
       options: {
         list: [
           { title: 'Managing Director', value: 'md' },
-          { title: 'Investment Advisor', value: 'advisor' },
+          { title: 'Capital Analyst', value: 'advisor' },
           { title: 'Land Specialist', value: 'land' },
           { title: 'Commercial Broker', value: 'commercial' },
           { title: 'Research Analyst', value: 'research' },

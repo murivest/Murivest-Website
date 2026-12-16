@@ -689,7 +689,7 @@ export default function AjmanPage() {
                   Services
                 </p>
                 <p className="text-sm text-[#1A1A1A] font-medium">
-                  Investment Advisory • Value-Add Strategy • Development Management • Market Intelligence
+                  Capital Analyst • Value-Add Strategy • Development Management • Market Intelligence
                 </p>
               </div>
 

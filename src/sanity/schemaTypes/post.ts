@@ -52,5 +52,36 @@ export default {
       type: 'array',
       of: [{ type: 'block' }],
     },
+    {
+      name: 'attribution',
+      title: 'Agent Attribution',
+      type: 'object',
+      fields: [
+        {
+          name: 'name',
+          title: 'Name',
+          type: 'string',
+          validation: (Rule: any) => Rule.required(),
+        },
+        {
+          name: 'designation',
+          title: 'Designation',
+          type: 'string',
+          description: 'Agent role, e.g. "Research Analyst" or "Capital Analyst".',
+        },
+        {
+          name: 'email',
+          title: 'Email',
+          type: 'string',
+          validation: (Rule: any) => Rule.required().email(),
+        },
+        {
+          name: 'phone',
+          title: 'Phone',
+          type: 'string',
+          validation: (Rule: any) => Rule.required(),
+        },
+      ],
+    },
   ],
 }

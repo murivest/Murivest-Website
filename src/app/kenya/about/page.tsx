@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     'Murivest Group Ltd provides commercial real estate brokerage, property and asset management, and investment property services across East Africa, the UK and beyond.',
   keywords:
-    'Murivest Group Ltd, independent real estate advisory Kenya, commercial property advisory Nairobi, institutional real estate standards, mandate-based advisory East Africa, real estate consulting Africa, property investment advisory Kenya',
+    'Murivest Group Ltd, independent real estate advisory Kenya, commercial property advisory Nairobi, institutional real estate standards, mandate-based advisory East Africa, real estate consulting Africa, property Capital Analyst Kenya',
   openGraph: {
     title: 'Murivest Group Ltd - Commercial Real Estate Services Kenya',
     description:
