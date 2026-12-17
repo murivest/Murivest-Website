@@ -1,6 +1,6 @@
 # Automated Brokerage Operations System
 
-A unified Next.js application that automates property brokerage operations, replacing manual roles of secretary, accountant, and operations manager.
+
 
 ## Project Structure
 
