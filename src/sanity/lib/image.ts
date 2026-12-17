@@ -3,9 +3,9 @@ import { SanityImageSource } from "@sanity/image-url/lib/types/types";
 
 import { dataset, projectId } from '../env'
 
-// https://www.sanity.io/docs/image-url
-const builder = createImageUrlBuilder({ projectId, dataset })
+let builderInstance: ReturnType<typeof createImageUrlBuilder> | undefined
 
 export const urlFor = (source: SanityImageSource) => {
-  return builder.image(source)
+  builderInstance ??= createImageUrlBuilder({ projectId, dataset })
+  return builderInstance.image(source)
 }

@@ -9,10 +9,8 @@ let clientInstance: SanityClientInstance | undefined
 let writeClientInstance: SanityClientInstance | undefined
 
 function createSanityClient(write = false): SanityClientInstance {
-  const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID
-  if (!projectId) {
-    throw new Error('Missing environment variable: NEXT_PUBLIC_SANITY_PROJECT_ID')
-  }
+  const projectId =
+    process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'frb1hevx'
 
   return createClient({
     projectId,
