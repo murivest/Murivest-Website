@@ -1,19 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { after } from 'next/server';          // Next.js 15 — see note below if on 14
 import nodemailer from 'nodemailer';
-import { createClient } from '@supabase/supabase-js';
+import { createAdminClient } from '@/lib/supabase/admin';
 import { z } from 'zod';
 
 // ---------------------------------------------------------------------------
 // Supabase server client (Project A). Uses the SERVICE key on purpose:
 // this is server-side code only — never import this client into a component.
 // ---------------------------------------------------------------------------
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!,
-  { auth: { persistSession: false } }
-);
-
 // ---------------------------------------------------------------------------
 // 1. Validation schema — required fields, email format, hard length caps.
 //    `country` is validated against the countries table in the RPC (step 3),
@@ -207,6 +201,7 @@ async function sendEmails(payload: {
 //    Emails run in after() and NEVER block or fail the response.
 // ---------------------------------------------------------------------------
 export async function POST(request: NextRequest) {
+  const supabase = createAdminClient();
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
   if (rateLimited(ip)) {
     return NextResponse.json({ error: 'Too many submissions. Please try again later.' }, { status: 429 });

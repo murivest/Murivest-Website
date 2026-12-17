@@ -11,14 +11,9 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
+import { createAdminClient } from '@/lib/supabase/admin';
 import { sendEmail } from '@/lib/email';
 import { getEmail2IdentityTrigger, getEmail3ReviewGateway } from '@/components/emails/sequence';
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-);
 
 export async function GET(req: NextRequest) {
   // Secure with a secret so only your cron job can trigger it
@@ -28,6 +23,7 @@ export async function GET(req: NextRequest) {
   }
 
   try {
+    const supabase = createAdminClient();
     // Fetch emails scheduled for now or in the past that haven't been sent
     const { data: pendingEmails, error } = await supabase
       .from('email_sequence')

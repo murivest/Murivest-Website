@@ -25,16 +25,11 @@
  */
 
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { sendEmail } from "@/lib/email";
 import { getEmail1Delivery } from "@/components/emails/sequence";
 
 // ─── Supabase client (service role — server-only) ─────────────────────────────
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-);
 
 // ─── Email regex — RFC 5322 simplified ────────────────────────────────────────
 
@@ -44,6 +39,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export async function POST(req: NextRequest) {
   try {
+    const supabase = createAdminClient();
     const body = await req.json().catch(() => null);
 
     // Guard: malformed JSON

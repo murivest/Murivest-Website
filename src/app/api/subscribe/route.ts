@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
+import { createAdminClient } from '@/lib/supabase/admin';
 import { z } from 'zod';
 
 // ---------------------------------------------------------------------------
@@ -7,12 +7,6 @@ import { z } from 'zod';
 // Uses the SERVICE key to bypass RLS since this is a secure backend route.
 // Make sure to add SUPABASE_SERVICE_ROLE_KEY to your .env file!
 // ---------------------------------------------------------------------------
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!, // Adjust if your env var is different
-  process.env.SUPABASE_SERVICE_ROLE_KEY!,
-  { auth: { persistSession: false } }
-);
-
 // ---------------------------------------------------------------------------
 // Validation Schema
 // ---------------------------------------------------------------------------
@@ -26,6 +20,7 @@ const subscribeSchema = z.object({
 
 export async function POST(request: NextRequest) {
   try {
+    const supabase = createAdminClient();
     // 1. Parse and validate the request body
     const body = await request.json();
     const parsed = subscribeSchema.safeParse(body);
