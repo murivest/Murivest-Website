@@ -2,8 +2,6 @@
 // Generates a dynamic XML sitemap for all published Sanity properties.
 // Add to next.config.js: no change needed — Next.js handles this route automatically.
 
-import { client } from '@/sanity/lib/client';
-
 const BASE_URL = 'https://murivest.com';
 
 interface SanityPropertyEntry {
@@ -13,7 +11,10 @@ interface SanityPropertyEntry {
   status?:   string;
 }
 
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
+  const { client } = await import('@/sanity/lib/client');
   const properties: SanityPropertyEntry[] = await client.fetch(
     `*[_type == "property" && defined(slug.current)] | order(publishedAt desc) {
       "slug": slug.current,

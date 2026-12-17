@@ -6,13 +6,6 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@sanity/client';
 
-const sanityClient = createClient({
-  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
-  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET!,
-  apiVersion: '2024-01-01',
-  useCdn: false,
-});
-
 export const runtime = 'edge';
 
 export async function GET(request: Request) {
@@ -37,6 +30,13 @@ export async function GET(request: Request) {
   // If propertyId provided, fetch coordinates from Sanity
   if (propertyId && (!lat || !lon)) {
     try {
+      const sanityClient = createClient({
+        projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
+        dataset: process.env.NEXT_PUBLIC_SANITY_DATASET!,
+        apiVersion: '2024-01-01',
+        useCdn: false,
+      });
+
       // Query property - adjust field names based on your schema
       // Based on your memory: documents have 'location' (string) but schema defines 'coordinates' (geopoint)
       const property = await sanityClient.fetch(`
