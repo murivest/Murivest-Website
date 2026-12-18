@@ -11,7 +11,6 @@ const mobileLinks = [
   { href: '/research', label: 'Research' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
-  { href: '/portal', label: 'Investor Portal', highlight: true },
 ];
 
 export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
@@ -25,11 +24,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             key={link.href}
             href={link.href}
             onClick={onClose}
-            className={`block py-2 text-lg ${
-              link.highlight 
-                ? 'text-[#1B4332] font-medium' 
-                : 'text-[#2C2C2C]'
-            }`}
+            className="block py-2 text-lg text-[#2C2C2C]"
           >
             {link.label}
           </Link>

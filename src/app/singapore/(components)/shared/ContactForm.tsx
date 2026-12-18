@@ -180,7 +180,6 @@ export default function ContactForm({ variant = 'full' }: ContactFormProps) {
               <option value="disposition">Property Disposition</option>
               <option value="advisory">General Advisory</option>
               <option value="portfolio">Portfolio Advisory</option>
-              <option value="portal">Investor Portal Access</option>
               <option value="other">Other</option>
             </select>
           </div>

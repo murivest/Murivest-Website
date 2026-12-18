@@ -229,7 +229,6 @@ function internalAlertEmail(lead: Lead): EmailPayload {
           ].map(([k, v]) => `<tr><td style="padding:10px 0;border-bottom:1px solid #EEECE8;color:#6B6B6B;width:35%;">${k}</td><td style="padding:10px 0;border-bottom:1px solid #EEECE8;font-weight:600;color:#FFFFFF;">${v}</td></tr>`).join('')}
         </table>
         ${lead.message ? `<div class="box" style="margin-top:20px;"><p><strong>Message:</strong> ${lead.message}</p></div>` : ''}
-        <div style="margin-top:24px;"><a href="${APP_URL}/admin2/leads/${lead.id}" class="cta">View in Dashboard</a></div>
       </div>
     `),
   };

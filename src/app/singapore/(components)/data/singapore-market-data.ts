@@ -580,7 +580,7 @@ export const SEO_TEMPLATES = {
     keywords: 'singapore commercial property market, singapore cbd office rent 2026, singapore office vacancy rate',
   },
   portal: {
-    title: 'Investor Portal | Exclusive Singapore Real Estate Opportunities — Murivest',
+    title: 'Exclusive Singapore Real Estate Opportunities — Murivest',
     description: 'Gated investor portal providing access to exclusive off-market Singapore commercial real estate opportunities, deal documents, and portfolio analytics.',
     keywords: 'singapore real estate investor portal, off market property singapore, institutional property deals',
   },

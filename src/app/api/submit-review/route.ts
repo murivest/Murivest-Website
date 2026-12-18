@@ -46,8 +46,8 @@ export async function POST(req: NextRequest) {
             <tr><td style="padding:8px;border:1px solid #ddd;"><strong>Amazon Profile</strong></td><td style="padding:8px;border:1px solid #ddd;">${claim.amazon_profile}</td></tr>
             <tr><td style="padding:8px;border:1px solid #ddd;"><strong>Review URL</strong></td><td style="padding:8px;border:1px solid #ddd;"><a href="${reviewUrl}">${reviewUrl}</a></td></tr>
           </table>
-          <a href="https://your-site.com/admin/reviews" style="display:inline-block;background:#B8956B;color:#1B4332;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:2px;">
-            Verify in Dashboard →
+          <a href="${process.env.NEXT_PUBLIC_SITE_URL || 'https://murivest.com'}" style="display:inline-block;background:#B8956B;color:#1B4332;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:2px;">
+            Murivest Website →
           </a>
         </div>
       `

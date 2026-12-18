@@ -163,16 +163,6 @@ export const ROUTES = {
   HOME: '/',
   ABOUT: '/about',
   CONTACT: '/contact',
-  INVESTOR_PORTAL: '/portal',
-  ADMIN: '/admin',
-  ADMIN_DASHBOARD: '/admin/dashboard',
-  ADMIN_INVESTORS: '/admin/investors',
-  ADMIN_VERIFICATIONS: '/admin/verifications',
-  ADMIN_PUBLICATIONS: '/admin/publications',
-  ADMIN_BRIEFS: '/admin/briefs',
-  ADMIN_DEALS: '/admin/deals',
-  ADMIN_ORDERS: '/admin/orders',
-  ADMIN_PAYMENTS: '/admin/payments'
 }
 
 // Error messages

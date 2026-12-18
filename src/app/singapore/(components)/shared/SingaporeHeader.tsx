@@ -53,7 +53,6 @@ const SINGAPORE_NAV: NavSection[] = [
     columns: [
       [
         { label: 'Property Listings', href: '/singapore/properties', sub: 'Grade A office, retail, shophouse', icon: Building2 },
-        { label: 'Off-Market Opportunities', href: '/singapore/investor-portal', sub: 'Private treaty access', icon: Lock },
         { label: 'Strata Office', href: '/singapore/properties?assetType=strata-office', sub: 'Strata-titled investments' },
         { label: 'Shophouse', href: '/singapore/properties?assetType=shophouse', sub: 'Conservation assets' },
       ],
@@ -117,7 +116,6 @@ const SINGAPORE_NAV: NavSection[] = [
         { label: 'About Murivest Singapore', href: '/singapore/about', sub: 'Heritage & philosophy' },
         { label: 'Leadership', href: '/singapore/about', sub: 'Advisory team' },
         { label: 'Contact', href: '/singapore/contact', sub: 'Private office inquiry' },
-        { label: 'Investor Portal', href: '/singapore/investor-portal', sub: 'Client access', icon: Lock },
       ],
     ],
   },
