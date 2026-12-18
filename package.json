@@ -4,10 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "cross-env NODE_OPTIONS='--max-old-space-size=4096' next build",
+    "build": "cross-env NODE_OPTIONS='--max-old-space-size=4096' opennextjs-cloudflare build",
+    "postbuild": "next-sitemap",
     "start": "next start",
     "lint": "next lint",
-    "postbuild": "next-sitemap",
+    "deploy": "opennextjs-cloudflare deploy",
+    "preview": "opennextjs-cloudflare preview",
+    "cf:build": "opennextjs-cloudflare build",
     "freebuff": "freebuff"
   },
   "dependencies": {
