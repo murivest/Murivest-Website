@@ -1387,7 +1387,7 @@ const SellProperty: React.FC = () => {
 
                     requestAnimationFrame(() => {
                       document.getElementById('form-section')?.scrollIntoView({
-                        behavior: 'auto',
+                        behavior: 'smooth',
                         block: 'start',
                       });
                     });
@@ -1413,7 +1413,7 @@ const SellProperty: React.FC = () => {
 
                     requestAnimationFrame(() => {
                       document.getElementById('form-section')?.scrollIntoView({
-                        behavior: 'auto',
+                        behavior: 'smooth',
                         block: 'start',
                       });
                     });

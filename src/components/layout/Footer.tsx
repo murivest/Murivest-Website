@@ -208,7 +208,7 @@ const Footer: React.FC<FooterProps> = ({ copyrightYear }) => {
   const year = copyrightYear ?? new Date().getFullYear();
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   useEffect(() => {

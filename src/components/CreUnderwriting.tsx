@@ -554,7 +554,7 @@ export default function MurivestatUW(): React.ReactElement {
         (d.propName ? `${d.propName}${d.submarket ? ', ' + d.submarket : ''}` : ''),
     }));
     setTab('loi');
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [d]);
 
   /* Print LOI */

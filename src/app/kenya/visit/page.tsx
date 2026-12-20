@@ -443,7 +443,7 @@ export default function VisitPage() {
 
   // ── Scroll to top on every step / view change ─────────────────
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [step, showVerification])
 
   // ── Session Persistence: localStorage + mobile app switch ─────
