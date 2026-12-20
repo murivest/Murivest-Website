@@ -65,7 +65,13 @@
    BASE
 ================================= */
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 10rem;
+  }
 }
 @keyframes heroReveal {
   from {
@@ -138,27 +144,6 @@ body {
 ::selection {
   background-color: rgba(184, 149, 107, 0.3);
   color: var(--color-forest);
-}
-
-/* =================================
-   SCROLLBAR
-================================= */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--color-cream);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-stone);
 }
 
 /* =================================

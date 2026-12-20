@@ -1,19 +1,14 @@
 'use client'
 
-// ──────────────────────────────────────────────────────────────
-// MURIVEST — REVISED GLOBAL HEADER
-// Accordion Menu · Direct Careers Link · Path-Verified Navigation
-// Forest Green #1B4332 · Brass #B8956B · Cream #FAF9F6
-// ──────────────────────────────────────────────────────────────
-
-import React, { useState, useEffect, useRef, useCallback } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
   ChevronDown,
   X,
-  ArrowUpRight,
   LogIn,
   Globe,
+  Menu,
   Briefcase,
   BarChart3,
   Mail,
@@ -21,30 +16,7 @@ import {
   Building2,
   Compass,
   FileText,
-  Phone,
 } from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
-
-/* ═══════════════════════════════════════════════════════════════
-   DESIGN TOKENS
-   ═══════════════════════════════════════════════════════════════ */
-
-const COLORS = {
-  forest: '#1B4332',
-  forestLight: '#2D5A45',
-  forestDark: '#0F2E22',
-  brass: '#B8956B',
-  brassLight: '#C4B59D',
-  cream: '#FAF9F6',
-  creamWarm: '#F8F7F4',
-  sage: '#5A7A6A',
-  charcoal: '#1A1A1A',
-  stone: '#8A8A8A',
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   NAVIGATION DATA
-   ═══════════════════════════════════════════════════════════════ */
 
 type NavColumn = {
   title: string
@@ -72,7 +44,7 @@ const GLOBAL_NAV: NavItem[] = [
           { label: 'Underwriting', href: '/underwriting', sub: 'Institutional review' },
           { label: 'Due Diligence', href: '/due-diligence', sub: 'Technical validation' },
           { label: 'Valuation', href: '/services/valuation', sub: 'Appraisal & advisory' },
-          { label: 'Calculators', href: '/tools', sub: 'CRE Calculators'}
+          { label: 'Calculators', href: '/tools', sub: 'CRE Calculators' },
         ],
       },
       {
@@ -169,7 +141,7 @@ const GLOBAL_NAV: NavItem[] = [
     label: 'Contact',
     description: 'Private office and advisory inquiries',
     icon: Mail,
-    href: '/contact'
+    href: '/contact',
   },
 ]
 
@@ -181,486 +153,487 @@ const MARKETS = [
   { slug: 'singapore', label: 'Singapore', flag: '🇸🇬', sub: 'Singapore Office' },
   { slug: 'south-africa', label: 'South Africa', flag: '🇿🇦', sub: 'Johannesburg Office' },
   { slug: 'thailand', label: 'Thailand', flag: '🇹🇭', sub: 'Bangkok Office' },
-  
 ]
 
-/* ═══════════════════════════════════════════════════════════════
-   MODERN MENU BUTTON
-   ═══════════════════════════════════════════════════════════════ */
+const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E1B32]'
 
-const MenuButton = ({
-  open,
-  onClick,
+function isCurrentPage(pathname: string, href: string) {
+  const current = pathname !== '/' ? pathname.replace(/\/$/, '') : pathname
+  const target = href !== '/' ? href.replace(/\/$/, '') : href
+  return current === target
+}
+
+function isRouteActive(pathname: string, href: string) {
+  const target = href !== '/' ? href.replace(/\/$/, '') : href
+  return isCurrentPage(pathname, href) || (target !== '/' && pathname.startsWith(`${target}/`))
+}
+
+function itemIsActive(pathname: string, item: NavItem) {
+  if (item.href && isRouteActive(pathname, item.href)) return true
+  if (item.label === 'Markets') {
+    return MARKETS.some((market) => isRouteActive(pathname, `/${market.slug}`))
+  }
+  return item.columns?.some((column) =>
+    column.links.some((link) => isRouteActive(pathname, link.href))
+  ) ?? false
+}
+
+function MarketsDropdown({
+  id,
+  pathname,
+  onClose,
 }: {
-  open: boolean
-  onClick: () => void
-}) => {
+  id: string
+  pathname: string
+  onClose: () => void
+}) {
   return (
-    <button
-      onClick={onClick}
-      className="group relative flex items-center gap-3 outline-none"
-      aria-label={open ? 'Close menu' : 'Open menu'}
+    <div
+      id={id}
+      className="absolute right-0 top-full z-50 w-[290px] border border-[#D8D5CE] border-t-2 border-t-[#17251D] bg-[#FAF9F6] shadow-[0_8px_20px_rgba(0,0,0,0.08)]"
     >
-      {/* Text label — hidden on smallest screens */}
-      <span className="hidden sm:block text-[10px] uppercase tracking-[0.2em] text-[#1A1A1A] group-hover:text-[#1B4332] transition-colors duration-300 font-medium">
-        {open ? 'Close' : 'Menu'}
-      </span>
-
-      {/* Geometric icon */}
-      <div
-        className={`relative w-9 h-9 flex items-center justify-center border transition-all duration-500 ${
-          open
-            ? 'border-[#B8956B] bg-[#1B4332] rotate-90'
-            : 'border-[#1B4332]/20 bg-transparent group-hover:border-[#1B4332]/40'
-        }`}
-      >
-        <div className="relative w-4 h-2.5 flex flex-col justify-between items-end">
-          {/* Top line */}
-          <span
-            className={`block h-[1.5px] transition-all duration-500 ${
-              open
-                ? 'w-4 bg-[#FAF9F6] rotate-45 translate-y-[4.5px]'
-                : 'w-4 bg-[#1B4332] group-hover:w-3.5'
-            }`}
-          />
-          {/* Bottom line — brass accent */}
-          <span
-            className={`block h-[1.5px] transition-all duration-500 ${
-              open
-                ? 'w-4 bg-[#FAF9F6] -rotate-45 -translate-y-[4.5px]'
-                : 'w-2.5 bg-[#B8956B] group-hover:w-4'
-            }`}
-          />
-        </div>
-      </div>
-    </button>
+      <p className="border-b border-[#D8D5CE] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#66635E]">
+        Global markets
+      </p>
+      <ul>
+        {MARKETS.map((market) => {
+          const href = `/${market.slug}`
+          const active = isRouteActive(pathname, href)
+          return (
+            <li key={market.slug} className="border-b border-[#E5E2DC] last:border-b-0">
+              <Link
+                href={href}
+                onClick={onClose}
+                aria-current={isCurrentPage(pathname, href) ? 'page' : undefined}
+                className={`flex items-center gap-3 px-5 py-3 text-left transition-colors hover:bg-white hover:text-[#9E1B32] ${FOCUS} ${
+                  active ? 'text-[#9E1B32]' : 'text-[#252525]'
+                }`}
+              >
+                <span aria-hidden="true" className="text-base">{market.flag}</span>
+                <span>
+                  <span className="block text-[13px] font-medium">{market.label}</span>
+                  <span className="mt-0.5 block text-[11px] text-[#6B6862]">{market.sub}</span>
+                </span>
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
   )
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   MARKETS DROPDOWN
-   ═══════════════════════════════════════════════════════════════ */
-
-const MarketsDropdown = ({
-  open,
+function MobileNavigation({
+  pathname,
   onClose,
+  panelRef,
+  closeButtonRef,
 }: {
-  open: boolean
+  pathname: string
   onClose: () => void
-}) => {
-  return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          initial={{ opacity: 0, y: -6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-          className="absolute right-0 top-[calc(100%+8px)] w-[280px] bg-[#FAF9F6] border border-[#2D5A45]/10 shadow-[0_12px_40px_rgba(0,0,0,0.1)] z-50 overflow-hidden"
-        >
-          <div className="p-6">
-            <p className="text-[9px] tracking-[0.3em] uppercase text-[#5A7A6A] font-medium mb-4">
-              Select Market
-            </p>
-            <div className="space-y-0">
-              {MARKETS.map((market) => (
-                <a
-                  key={market.slug}
-                  href={`/${market.slug}`}
-                  onClick={onClose}
-                  className="group flex items-center justify-between py-3 border-b border-[#2D5A45]/5 last:border-b-0 hover:bg-[#1B4332]/[0.02] px-2 -mx-2 rounded-sm transition-colors"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="text-base">{market.flag}</span>
-                    <div>
-                      <span className="text-[13px] text-[#1A1A1A] group-hover:text-[#1B4332] transition-colors block">
-                        {market.label}
-                      </span>
-                      <span className="text-[10px] text-[#8A8A8A]">{market.sub}</span>
-                    </div>
-                  </div>
-                  <ArrowUpRight
-                    size={11}
-                    strokeWidth={1.5}
-                    className="text-[#B8956B] opacity-0 group-hover:opacity-100 transition-opacity"
-                  />
-                </a>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  )
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   FULL-SCREEN MENU OVERLAY — ACCORDION PATTERN
-   ═══════════════════════════════════════════════════════════════ */
-
-const FullScreenMenu = ({
-  open,
-  onClose,
-}: {
-  open: boolean
-  onClose: () => void
-}) => {
+  panelRef: React.RefObject<HTMLDivElement | null>
+  closeButtonRef: React.RefObject<HTMLButtonElement | null>
+}) {
   const [activeItem, setActiveItem] = useState<string | null>(null)
 
-  const toggleItem = useCallback((label: string) => {
-    setActiveItem((prev) => (prev === label ? null : label))
-  }, [])
-
-  // Reset accordion when menu closes
-  useEffect(() => {
-    if (!open) setActiveItem(null)
-  }, [open])
-
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
-          className="fixed inset-0 z-[60] bg-[#1B4332] overflow-hidden"
-        >
-          {/* Background texture */}
-          <div className="absolute inset-0 opacity-[0.03] bg-[url('https://www.transparenttextures.com/patterns/cream-paper.png')]" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(184,149,80,0.08),transparent_60%)]" />
+    <div
+      className="fixed inset-x-0 bottom-0 top-16 z-[60] bg-black/25 lg:hidden"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+    >
+      <div
+        ref={panelRef}
+        id="mobile-navigation"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site navigation"
+        className="ml-auto flex h-full w-full max-w-[400px] flex-col overflow-y-auto border-l border-[#D8D5CE] bg-[#FAF9F6] text-[#202020] shadow-[-8px_0_24px_rgba(0,0,0,0.08)]"
+      >
+        <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#D8D5CE] px-5">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5F5C57]">
+            Navigate
+          </span>
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Close menu"
+            className={`flex min-h-11 items-center gap-2 px-2 text-[13px] font-medium hover:text-[#9E1B32] ${FOCUS}`}
+          >
+            Close
+            <X size={18} strokeWidth={1.7} aria-hidden="true" />
+          </button>
+        </div>
 
-          <div className="relative z-10 h-full flex flex-col max-w-[1600px] mx-auto">
-            {/* Top bar */}
-            <div className="flex items-center justify-between px-6 xl:px-10 h-[56px] shrink-0 border-b border-[#2D5A45]/20">
-              <a href="/" onClick={onClose} className="flex items-center gap-3 group">
-                <span className="text-[17px] font-serif tracking-[0.14em] text-[#FAF9F6] group-hover:text-[#B8956B] transition-colors duration-300">
-                  MURIVEST
-                </span>
-                <span className="hidden sm:block w-px h-4 bg-[#FAF9F6]/15" />
-                <span className="hidden sm:block text-[8px] tracking-[0.35em] uppercase text-[#5A7A6A] font-light">
-                  Global CRE Advisory
-                </span>
-              </a>
+        <nav aria-label="Mobile navigation" className="px-5">
+          <ul>
+            {GLOBAL_NAV.map((item) => {
+              const active = itemIsActive(pathname, item)
+              const expanded = activeItem === item.label
+              const sectionId = `mobile-section-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
 
-              <button
-                onClick={onClose}
-                className="group flex items-center gap-3 outline-none"
-              >
-                <span className="hidden sm:block text-[10px] uppercase tracking-[0.2em] text-[#C4B59D] group-hover:text-[#FAF9F6] transition-colors duration-300 font-medium">
-                  Close
-                </span>
-                <div className="w-9 h-9 flex items-center justify-center border border-[#B8956B] bg-[#1B4332] rotate-90 transition-all duration-500">
-                  <div className="relative w-4 h-2.5 flex flex-col justify-between items-end">
-                    <span className="block w-4 h-[1.5px] bg-[#FAF9F6] rotate-45 translate-y-[4.5px]" />
-                    <span className="block w-4 h-[1.5px] bg-[#FAF9F6] -rotate-45 -translate-y-[4.5px]" />
-                  </div>
-                </div>
-              </button>
-            </div>
+              if (item.href && !item.columns) {
+                return (
+                  <li key={item.label} className="border-b border-[#D8D5CE]">
+                    <Link
+                      href={item.href}
+                      onClick={onClose}
+                      aria-current={isCurrentPage(pathname, item.href) ? 'page' : undefined}
+                      className={`block py-4 text-[15px] font-medium underline-offset-4 hover:text-[#9E1B32] hover:underline ${FOCUS} ${
+                        active ? 'text-[#9E1B32] underline' : ''
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                )
+              }
 
-            {/* Content — Accordion Layout */}
-            <div className="flex-1 overflow-y-auto overscroll-contain">
-              <div className="max-w-[1100px] mx-auto px-6 xl:px-10 py-6 lg:py-10">
-                <nav className="space-y-0">
-                  {GLOBAL_NAV.map((item, i) => {
-                    const Icon = item.icon
-                    const isActive = activeItem === item.label
-                    const hasColumns = item.columns && item.columns.length > 0
-                    const isDirectLink = !!item.href && !hasColumns
+              return (
+                <li key={item.label} className="border-b border-[#D8D5CE]">
+                  <button
+                    type="button"
+                    onClick={() => setActiveItem((current) => current === item.label ? null : item.label)}
+                    aria-expanded={expanded}
+                    aria-controls={sectionId}
+                    className={`flex min-h-[52px] w-full items-center justify-between py-3 text-left text-[15px] font-medium hover:text-[#9E1B32] ${FOCUS} ${
+                      active || expanded ? 'text-[#9E1B32]' : ''
+                    }`}
+                  >
+                    {item.label}
+                    <ChevronDown
+                      size={16}
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                      className={expanded ? 'rotate-180' : ''}
+                    />
+                  </button>
 
-                    // Direct link (e.g., Careers)
-                    if (isDirectLink) {
-                      return (
-                        <a
-                          key={item.label}
-                          href={item.href}
-                          onClick={onClose}
-                          className="group flex items-center gap-4 py-5 lg:py-6 border-b border-[#2D5A45]/15 hover:bg-[#2D5A45]/5 px-2 -mx-2 rounded-sm transition-colors duration-300"
-                        >
-                          <span className="text-[#5A7A6A] text-[10px] font-mono mt-0.5">
-                            {String(i + 1).padStart(2, '0')}
-                          </span>
-                          <Icon
-                            size={14}
-                            strokeWidth={1.5}
-                            className="text-[#5A7A6A] group-hover:text-[#B8956B] transition-colors duration-300"
-                          />
-                          <span className="font-display text-xl lg:text-2xl text-[#C4B59D] group-hover:text-[#FAF9F6] transition-colors duration-300">
-                            {item.label}
-                          </span>
-                          <ArrowUpRight
-                            size={14}
-                            strokeWidth={1.5}
-                            className="text-[#B8956B] opacity-0 group-hover:opacity-100 transition-opacity ml-auto"
-                          />
-                        </a>
-                      )
-                    }
-
-                    // Accordion item
-                    return (
-                      <div key={item.label} className="border-b border-[#2D5A45]/15">
-                        <button
-                          onClick={() => toggleItem(item.label)}
-                          className={`group w-full text-left py-5 lg:py-6 transition-colors duration-300 px-2 -mx-2 rounded-sm ${
-                            isActive ? 'bg-[#2D5A45]/10' : 'hover:bg-[#2D5A45]/5'
-                          }`}
-                        >
-                          <div className="flex items-center gap-4">
-                            <span className="text-[#5A7A6A] text-[10px] font-mono mt-0.5">
-                              {String(i + 1).padStart(2, '0')}
-                            </span>
-                            <Icon
-                              size={14}
-                              strokeWidth={1.5}
-                              className={`transition-colors duration-300 ${
-                                isActive ? 'text-[#B8956B]' : 'text-[#5A7A6A]'
-                              }`}
-                            />
-                            <div className="flex-1">
-                              <div className="flex items-center justify-between">
-                                <span
-                                  className={`font-display text-xl lg:text-2xl transition-colors duration-300 ${
-                                    isActive ? 'text-[#FAF9F6]' : 'text-[#C4B59D]'
+                  {expanded && (
+                    <div id={sectionId} className="border-t border-[#E5E2DC] pb-4 pt-2">
+                      {item.label === 'Markets' ? (
+                        <ul>
+                          {MARKETS.map((market) => {
+                            const href = `/${market.slug}`
+                            const marketActive = isRouteActive(pathname, href)
+                            return (
+                              <li key={market.slug}>
+                                <Link
+                                  href={href}
+                                  onClick={onClose}
+                                  aria-current={isCurrentPage(pathname, href) ? 'page' : undefined}
+                                  className={`flex items-center gap-3 py-2.5 text-[14px] underline-offset-4 hover:text-[#9E1B32] hover:underline ${FOCUS} ${
+                                    marketActive ? 'text-[#9E1B32] underline' : ''
                                   }`}
                                 >
-                                  {item.label}
-                                </span>
-                                <ChevronDown
-                                  size={14}
-                                  strokeWidth={1.5}
-                                  className={`transition-all duration-300 ${
-                                    isActive
-                                      ? 'text-[#B8956B] rotate-180'
-                                      : 'text-[#5A7A6A] opacity-0 group-hover:opacity-50'
-                                  }`}
-                                />
-                              </div>
-                              <p
-                                className={`text-[11px] mt-1 leading-relaxed max-w-sm transition-colors duration-300 ${
-                                  isActive ? 'text-[#8A8A8A]' : 'text-[#5A7A6A]'
-                                }`}
-                              >
-                                {item.description}
-                              </p>
-                            </div>
+                                  <span aria-hidden="true">{market.flag}</span>
+                                  {market.label}
+                                </Link>
+                              </li>
+                            )
+                          })}
+                        </ul>
+                      ) : (
+                        item.columns?.map((column) => (
+                          <div key={column.title} className="mt-3 first:mt-1">
+                            <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6B6862]">
+                              {column.title}
+                            </p>
+                            <ul>
+                              {column.links.map((link) => {
+                                const linkActive = isRouteActive(pathname, link.href)
+                                return (
+                                  <li key={link.href}>
+                                    <Link
+                                      href={link.href}
+                                      onClick={onClose}
+                                      aria-current={isCurrentPage(pathname, link.href) ? 'page' : undefined}
+                                      className={`block py-2.5 text-[14px] underline-offset-4 hover:text-[#9E1B32] hover:underline ${FOCUS} ${
+                                        linkActive ? 'text-[#9E1B32] underline' : ''
+                                      }`}
+                                    >
+                                      {link.label}
+                                    </Link>
+                                  </li>
+                                )
+                              })}
+                            </ul>
                           </div>
-                        </button>
+                        ))
+                      )}
+                    </div>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
 
-                        <AnimatePresence initial={false}>
-                          {isActive && (
-                            <motion.div
-                              initial={{ height: 0, opacity: 0 }}
-                              animate={{ height: 'auto', opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
-                              transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
-                              className="overflow-hidden"
-                            >
-                              <div className="pb-8 pt-2 lg:pl-12">
-                                <div className="flex items-center gap-2.5 mb-6">
-                                  <Icon
-                                    size={15}
-                                    strokeWidth={1.5}
-                                    className="text-[#B8956B]"
-                                  />
-                                  <p className="text-[9px] tracking-[0.3em] uppercase text-[#5A7A6A] font-medium">
-                                    {item.description}
-                                  </p>
-                                </div>
-
-                                <div
-                                  className="grid gap-x-8 gap-y-8"
-                                  style={{
-                                    gridTemplateColumns: `repeat(${Math.min(
-                                      item.columns!.length,
-                                      3
-                                    )}, minmax(180px, 1fr))`,
-                                  }}
-                                >
-                                  {item.columns!.map((col) => (
-                                    <div key={col.title}>
-                                      <p className="text-[9px] tracking-[0.25em] uppercase text-[#B8956B] font-medium mb-4 pb-2 border-b border-[#2D5A45]/20">
-                                        {col.title}
-                                      </p>
-                                      <ul className="space-y-0">
-                                        {col.links.map((link) => (
-                                          <li key={link.href}>
-                                            <a
-                                              href={link.href}
-                                              onClick={onClose}
-                                              className="group flex items-start justify-between py-3 border-b border-[#2D5A45]/10 last:border-b-0 hover:bg-[#FAF9F6]/[0.03] px-2 -mx-2 rounded-sm transition-colors"
-                                            >
-                                              <div>
-                                                <span className="text-[13px] text-[#FAF9F6] group-hover:text-[#B8956B] transition-colors block">
-                                                  {link.label}
-                                                </span>
-                                                {link.sub && (
-                                                  <span className="text-[10px] text-[#5A7A6A] mt-0.5 block leading-relaxed">
-                                                    {link.sub}
-                                                  </span>
-                                                )}
-                                              </div>
-                                              <ArrowUpRight
-                                                size={11}
-                                                strokeWidth={1.5}
-                                                className="text-[#B8956B] opacity-0 group-hover:opacity-100 transition-opacity shrink-0 mt-0.5"
-                                              />
-                                            </a>
-                                          </li>
-                                        ))}
-                                      </ul>
-                                    </div>
-                                  ))}
-                                </div>
-
-                                {item.href && (
-                                  <a
-                                    href={item.href}
-                                    onClick={onClose}
-                                    className="inline-flex items-center gap-2 mt-8 px-5 py-2.5 border border-[#B8956B]/30 text-[#B8956B] text-[10px] tracking-[0.18em] uppercase font-medium hover:bg-[#B8956B]/10 transition-colors"
-                                  >
-                                    See All {item.label}
-                                    <ArrowUpRight size={11} strokeWidth={1.5} />
-                                  </a>
-                                )}
-                              </div>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    )
-                  })}
-                </nav>
-              </div>
-
-              {/* Bottom bar */}
-              <div className="px-6 xl:px-10 py-8 border-t border-[#2D5A45]/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-6">
-                  <a
-                    href="https://investors.murivest.com"
-                    onClick={onClose}
-                    className="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-[#C4B59D] hover:text-[#FAF9F6] transition-colors"
-                  >
-                    <LogIn size={13} strokeWidth={1.5} />
-                    Investor Portal
-                  </a>
-                  <a
-                    href="/underwriting"
-                    onClick={onClose}
-                    className="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-[#C4B59D] hover:text-[#FAF9F6] transition-colors"
-                  >
-                    <Phone size={12} strokeWidth={1.5} />
-                    Underwrite
-                  </a>
-                </div>
-                <p className="text-[9px] tracking-[0.3em] uppercase text-[#5A7A6A]">
-                  Nairobi · Dubai · London · Singapore
-                </p>
-              </div>
-            </div>
+        <div className="mt-auto px-5 pb-7 pt-6">
+          <div className="border-t border-[#D8D5CE] pt-5">
+            <Link
+              href="/underwriting"
+              onClick={onClose}
+              className={`block py-2 text-[14px] font-medium underline-offset-4 hover:text-[#9E1B32] hover:underline ${FOCUS}`}
+            >
+              Underwrite
+            </Link>
+            <a
+              href="https://investors.murivest.com"
+              className={`mt-2 flex items-center gap-2 py-2 text-[14px] font-medium hover:text-[#9E1B32] ${FOCUS}`}
+            >
+              <LogIn size={15} strokeWidth={1.6} aria-hidden="true" />
+              Investor Portal
+            </a>
           </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          <p className="mt-5 text-[11px] leading-5 text-[#6B6862]">
+            Nairobi · Dubai · London · Singapore
+          </p>
+        </div>
+      </div>
+    </div>
   )
 }
-
-/* ═══════════════════════════════════════════════════════════════
-   MAIN COMPONENT
-   ═══════════════════════════════════════════════════════════════ */
 
 export default function GlobalHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [marketsOpen, setMarketsOpen] = useState(false)
-  const pathname = usePathname()
+  const [desktopMenu, setDesktopMenu] = useState<string | null>(null)
+  const pathname = usePathname() ?? '/'
+  const headerRef = useRef<HTMLElement>(null)
+  const mobilePanelRef = useRef<HTMLDivElement>(null)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const mobileCloseRef = useRef<HTMLButtonElement>(null)
 
-  const marketsRef = useRef<HTMLDivElement>(null)
+  const closeMobileMenu = useCallback(() => setMenuOpen(false), [])
 
-  // Close markets on outside click
-  useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (marketsRef.current && !marketsRef.current.contains(e.target as Node)) {
-        setMarketsOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', handler)
-    return () => document.removeEventListener('mousedown', handler)
-  }, [])
-
-  // Close everything on route change
   useEffect(() => {
     setMenuOpen(false)
-    setMarketsOpen(false)
+    setDesktopMenu(null)
   }, [pathname])
 
-  // Lock body scroll
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (desktopMenu && headerRef.current && !headerRef.current.contains(event.target as Node)) {
+        setDesktopMenu(null)
+      }
+    }
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setDesktopMenu(null)
+    }
+    document.addEventListener('mousedown', handleOutsideClick)
+    document.addEventListener('keydown', handleEscape)
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick)
+      document.removeEventListener('keydown', handleEscape)
+    }
+  }, [desktopMenu])
+
+  useEffect(() => {
+    if (!menuOpen) return
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const focusTimer = window.setTimeout(() => mobileCloseRef.current?.focus(), 0)
+
+    const handleDialogKeys = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        setMenuOpen(false)
+        return
+      }
+      if (event.key !== 'Tab' || !mobilePanelRef.current) return
+
+      const focusable = Array.from(
+        mobilePanelRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((element) => element.getClientRects().length > 0)
+      if (!focusable.length) return
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    document.addEventListener('keydown', handleDialogKeys)
+    return () => {
+      window.clearTimeout(focusTimer)
+      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', handleDialogKeys)
+      menuButtonRef.current?.focus()
+    }
   }, [menuOpen])
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 1024px)')
+    const closeOnDesktop = () => {
+      if (media.matches) setMenuOpen(false)
+    }
+    media.addEventListener('change', closeOnDesktop)
+    return () => media.removeEventListener('change', closeOnDesktop)
+  }, [])
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#FAF9F6] border-b border-[#2D5A45]/10 h-[56px]">
-        <div className="max-w-[1600px] mx-auto px-6 xl:px-10 h-full">
-          <div className="flex items-center justify-between h-full">
-            {/* Logo */}
-            <a href="/" className="flex items-center gap-3 shrink-0 group">
-              <span className="text-[17px] font-serif tracking-[0.14em] text-[#1B4332] group-hover:text-[#B8956B] transition-colors duration-300">
-                MURIVEST
-              </span>
-              <span className="hidden sm:block w-px h-4 bg-[#2D5A45]/15" />
-              <span className="hidden sm:block text-[8px] tracking-[0.35em] uppercase text-[#5A7A6A] font-light">
-                Global CRE Advisory
-              </span>
-            </a>
-
-            {/* Right actions — all screens */}
-            <div className="flex items-center gap-4 sm:gap-6">
-              {/* Investor Portal */}
-              <a
-                href="https://investors.murivest.com"
-                className="hidden sm:flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-[#1A1A1A] hover:text-[#1B4332] transition-colors"
-              >
-                <LogIn size={13} strokeWidth={1.5} />
-                <span className="hidden md:inline">Investor Portal</span>
+      <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 h-16 border-b border-[#D8D5CE] bg-[#FAF9F6] lg:h-36">
+        <div className="hidden h-8 border-b border-[#D8D5CE] lg:block">
+          <div className="mx-auto flex h-full max-w-[1600px] items-center justify-between px-6 text-[10px] tracking-[0.04em] text-[#5F5C57] xl:px-10">
+            <p>Global commercial real estate advisory</p>
+            <div className="flex items-center gap-6">
+              <Link href="/underwriting" className={`underline-offset-4 hover:text-[#9E1B32] hover:underline ${FOCUS}`}>
+                Underwrite
+              </Link>
+              <a href="https://investors.murivest.com" className={`flex items-center gap-1.5 underline-offset-4 hover:text-[#9E1B32] hover:underline ${FOCUS}`}>
+                <LogIn size={12} strokeWidth={1.6} aria-hidden="true" />
+                Investor Portal
               </a>
-
-              {/* Markets */}
-              <div ref={marketsRef} className="relative">
-                <button
-                  onClick={() => setMarketsOpen((o) => !o)}
-                  className={`flex items-center gap-1.5 text-[10px] uppercase tracking-[0.14em] transition-colors duration-300 outline-none ${
-                    marketsOpen ? 'text-[#1B4332]' : 'text-[#1A1A1A] hover:text-[#1B4332]'
-                  }`}
-                >
-                  <Globe size={12} strokeWidth={1.5} />
-                  <span className="hidden sm:inline">Markets</span>
-                  <ChevronDown
-                    size={9}
-                    strokeWidth={1.5}
-                    className={`transition-transform duration-300 ${marketsOpen ? 'rotate-180' : ''}`}
-                  />
-                </button>
-                <MarketsDropdown open={marketsOpen} onClose={() => setMarketsOpen(false)} />
-              </div>
-
-              {/* Divider */}
-              <div className="hidden sm:block w-px h-4 bg-[#2D5A45]/15" />
-
-              {/* Modern Menu Button */}
-              <MenuButton open={menuOpen} onClick={() => setMenuOpen((o) => !o)} />
             </div>
           </div>
         </div>
+
+        <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-5 sm:px-6 lg:h-[68px] xl:px-10">
+          <Link href="/" className={`group flex items-center gap-4 ${FOCUS}`} aria-label="Murivest home">
+            <span className="font-serif text-[21px] tracking-[0.12em] text-[#17251D] transition-colors group-hover:text-[#9E1B32] lg:text-[27px]">
+              MURIVEST
+            </span>
+            <span className="hidden h-6 w-px bg-[#D8D5CE] sm:block" aria-hidden="true" />
+            <span className="hidden text-[9px] font-medium uppercase tracking-[0.16em] text-[#5F5C57] sm:block lg:text-[10px]">
+              Global CRE Advisory
+            </span>
+          </Link>
+
+          <div className="hidden items-center gap-5 lg:flex">
+            <p className="text-[11px] text-[#5F5C57]">Nairobi · Dubai · London · Singapore</p>
+            <Link
+              href="/contact"
+              aria-current={isCurrentPage(pathname, '/contact') ? 'page' : undefined}
+              className={`inline-flex min-h-9 items-center bg-[#9E1B32] px-5 text-[12px] font-semibold text-white transition-colors hover:bg-[#821426] ${FOCUS}`}
+            >
+              Contact
+            </Link>
+          </div>
+
+          <button
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            className={`flex min-h-11 items-center gap-2 px-2 text-[13px] font-medium text-[#202020] hover:text-[#9E1B32] lg:hidden ${FOCUS}`}
+          >
+            <span>Menu</span>
+            {menuOpen ? <X size={20} strokeWidth={1.6} aria-hidden="true" /> : <Menu size={20} strokeWidth={1.6} aria-hidden="true" />}
+          </button>
+        </div>
+
+        <div className="hidden h-11 border-t border-[#D8D5CE] lg:block">
+          <nav aria-label="Primary navigation" className="mx-auto flex h-full max-w-[1600px] items-stretch px-6 xl:px-10">
+            <ul className="flex h-full items-stretch gap-1">
+              {GLOBAL_NAV.filter((item) => item.label !== 'Contact').map((item, index) => {
+                const active = itemIsActive(pathname, item)
+                const open = desktopMenu === item.label
+                const menuId = `desktop-section-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
+
+                if (item.href && !item.columns) {
+                  return (
+                    <li key={item.label} className="flex">
+                      <Link
+                        href={item.href}
+                        aria-current={isCurrentPage(pathname, item.href) ? 'page' : undefined}
+                        className={`relative flex items-center px-4 text-[13px] font-medium underline-offset-4 transition-colors hover:text-[#9E1B32] hover:underline ${FOCUS} ${
+                          active ? 'text-[#9E1B32] after:absolute after:inset-x-4 after:bottom-0 after:h-0.5 after:bg-[#9E1B32]' : 'text-[#252525]'
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  )
+                }
+
+                return (
+                  <li key={item.label} className="relative flex">
+                    <button
+                      type="button"
+                      onClick={() => setDesktopMenu((current) => current === item.label ? null : item.label)}
+                      aria-expanded={open}
+                      aria-controls={menuId}
+                      className={`relative flex items-center gap-1.5 px-4 text-[13px] font-medium underline-offset-4 transition-colors hover:text-[#9E1B32] hover:underline ${FOCUS} ${
+                        active || open ? 'text-[#9E1B32]' : 'text-[#252525]'
+                      } ${active ? 'after:absolute after:inset-x-4 after:bottom-0 after:h-0.5 after:bg-[#9E1B32]' : ''}`}
+                    >
+                      {item.label === 'Markets' && <Globe size={14} strokeWidth={1.6} aria-hidden="true" />}
+                      {item.label}
+                      <ChevronDown size={13} strokeWidth={1.6} aria-hidden="true" className={open ? 'rotate-180' : ''} />
+                    </button>
+
+                    {open && item.label === 'Markets' && (
+                      <MarketsDropdown id={menuId} pathname={pathname} onClose={() => setDesktopMenu(null)} />
+                    )}
+
+                    {open && item.label !== 'Markets' && item.columns && (
+                      <div
+                        id={menuId}
+                        className={`absolute top-full z-50 grid w-[min(560px,calc(100vw-3rem))] gap-7 border border-[#D8D5CE] border-t-2 border-t-[#17251D] bg-[#FAF9F6] p-6 shadow-[0_8px_20px_rgba(0,0,0,0.08)] ${
+                          index >= 3 ? 'right-0' : 'left-0'
+                        }`}
+                        style={{ gridTemplateColumns: `repeat(${Math.min(item.columns.length, 2)}, minmax(0, 1fr))` }}
+                      >
+                        {item.columns.map((column) => (
+                          <div key={column.title}>
+                            <p className="border-b border-[#D8D5CE] pb-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#66635E]">
+                              {column.title}
+                            </p>
+                            <ul>
+                              {column.links.map((link) => {
+                                const linkActive = isRouteActive(pathname, link.href)
+                                return (
+                                  <li key={link.href} className="border-b border-[#E5E2DC] last:border-b-0">
+                                    <Link
+                                      href={link.href}
+                                      onClick={() => setDesktopMenu(null)}
+                                      aria-current={isCurrentPage(pathname, link.href) ? 'page' : undefined}
+                                      className={`block py-3 underline-offset-4 transition-colors hover:text-[#9E1B32] ${FOCUS} ${
+                                        linkActive ? 'text-[#9E1B32]' : 'text-[#252525]'
+                                      }`}
+                                    >
+                                      <span className="block text-[13px] font-medium">{link.label}</span>
+                                      {link.sub && <span className="mt-0.5 block text-[11px] text-[#6B6862]">{link.sub}</span>}
+                                    </Link>
+                                  </li>
+                                )
+                              })}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
+        </div>
       </header>
 
-      {/* Full-screen menu — all devices */}
-      <FullScreenMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+      {menuOpen && (
+        <MobileNavigation
+          pathname={pathname}
+          onClose={closeMobileMenu}
+          panelRef={mobilePanelRef}
+          closeButtonRef={mobileCloseRef}
+        />
+      )}
 
-      {/* Spacer */}
-      <div className="h-[56px]" />
+      <div aria-hidden="true" className="h-16 lg:h-36" />
     </>
   )
 }

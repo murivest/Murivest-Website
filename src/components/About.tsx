@@ -14,7 +14,7 @@
             ink #2C2C2C · muted #5A5A5A · bronze #8B7355 · gold #C9A87C ·
             deep green #0B3D2E.
    Motion:  dependency-free IntersectionObserver reveal (mr-reveal) with a
-            prefers-reduced-motion guard; parallax hero retained.
+            prefers-reduced-motion guard; the hero background is static.
    Compliance: advisory-only · no pooled capital · mandate-only access ·
             KYC/AML · fiduciary standards.
 ─────────────────────────────────────────────────────────────────────────────── */
@@ -220,14 +220,6 @@ function TextLinkDark({ href, children }: { href: string; children: ReactNode })
 
 /* ─── COMPONENT ───────────────────────────────────────────────── */
 export default function About() {
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    const onScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   return (
     <div className="jost-ui relative bg-[#F8F7F4] text-[#2C2C2C] antialiased selection:bg-[#8B7355]/20">
       <style dangerouslySetInnerHTML={{ __html: COMPONENT_CSS }} />
@@ -236,17 +228,8 @@ export default function About() {
 
       {/* ── HERO ─────────────────────────────────────────────────── */}
       <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-[#17251D] pt-32">
-        {/* Parallax background */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            transform: `translateY(${scrollY * 0.12}px)`,
-            height: 'calc(100% + 80px)',
-            marginTop: '-40px',
-            transition: 'transform 0.05s linear',
-          }}
-        >
+        {/* Static background */}
+        <div aria-hidden="true" className="absolute inset-0">
           <img
             src="/murivest_secretary.webp"
             alt="Murivest Group Ltd Office"

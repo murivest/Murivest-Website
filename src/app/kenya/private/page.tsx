@@ -181,7 +181,7 @@ export default function AssetBriefPage() {
 
               {/* Animated Institutional Button */}
               <motion.button
-                onClick={() => document.getElementById('access-form')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => document.getElementById('access-form')?.scrollIntoView({ behavior: 'auto' })}
                 className="group relative overflow-hidden bg-transparent border border-[#B8956B] text-[#B8956B] px-10 py-4 text-[0.7rem] tracking-[0.3em] uppercase font-serif mb-12"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
@@ -462,7 +462,7 @@ export default function AssetBriefPage() {
           </p>
           
           <motion.button 
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            onClick={() => window.scrollTo({ top: 0, behavior: 'auto' })}
             className="group relative overflow-hidden bg-[#B8956B] text-[#0a0a0a] px-12 py-5 text-[0.7rem] tracking-[0.3em] uppercase font-serif"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}

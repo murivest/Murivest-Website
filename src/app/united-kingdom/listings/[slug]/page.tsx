@@ -225,13 +225,8 @@ details > summary::-webkit-details-marker { display: none; }
 
 /* ── Gallery slider ── */
 .gallery-slider {
-  scroll-behavior: smooth;
-  scrollbar-width: thin;
-  scrollbar-color: #C9A87C #EFEDE8;
+  overflow-x: auto;
 }
-.gallery-slider::-webkit-scrollbar { height: 6px; }
-.gallery-slider::-webkit-scrollbar-thumb { background: #C9A87C; border-radius: 3px; }
-.gallery-slider::-webkit-scrollbar-track { background: #EFEDE8; }
 
 /* ── Lightbox: driven entirely by hidden radio inputs ── */
 .lightbox-radio { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }

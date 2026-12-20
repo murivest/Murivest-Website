@@ -124,24 +124,6 @@ function AnimatedCounter({ target, suffix = '', prefix = '' }: { target: number;
   return <span ref={ref}>{prefix}{count.toLocaleString()}{suffix}</span>;
 }
 
-/* ─── Scroll Progress ───────────────────────────────────────── */
-function ScrollProgress() {
-  const [width, setWidth] = useState(0);
-  useEffect(() => {
-    const onScroll = () => {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setWidth(docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-  return (
-    <div className="fixed top-0 left-0 right-0 h-1 z-[100] bg-transparent">
-      <div className="h-full bg-[#B8956B] transition-all duration-150" style={{ width: `${width}%` }} />
-    </div>
-  );
-}
-
 /* ─── FAQ Item ────────────────────────────────────────────── */
 function FAQItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
@@ -222,7 +204,7 @@ export default function MandateAccessPage() {
       if (result.success) {
         setIsSuccess(true);
         setLeadId(result.leadId);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'auto' });
       } else {
         setServerError(result.message || 'Something went wrong. Please try again.');
       }
@@ -237,7 +219,6 @@ export default function MandateAccessPage() {
   if (isSuccess) {
     return (
       <div className="min-h-screen bg-[#FAF9F6]" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
-        <ScrollProgress />
         <div className="max-w-2xl mx-auto px-6 py-24 text-center">
           <div className="w-16 h-16 border-2 border-[#B8956B] flex items-center justify-center mx-auto mb-10">
             <IconCheck className="w-7 h-7 text-[#B8956B]" />
@@ -282,7 +263,6 @@ export default function MandateAccessPage() {
   /* ── Main Landing Page ────────────────────────────────── */
   return (
     <div className="min-h-screen bg-[#FAF9F6]" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
-      <ScrollProgress />
 
       {/* Google Fonts injection */}
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap');`}</style>

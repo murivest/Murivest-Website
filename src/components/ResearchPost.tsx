@@ -101,26 +101,6 @@ const DEFAULT_AUTHOR = {
   email: ' capital@murivest.com',
 };
 
-// ─── Scroll Progress ──────────────────────────────────────────────────────────
-function ScrollProgress() {
-  const [progress, setProgress] = useState(0);
-  useEffect(() => {
-    const onScroll = () => {
-      const el = document.documentElement;
-      const scrolled = el.scrollTop || document.body.scrollTop;
-      const total = el.scrollHeight - el.clientHeight;
-      setProgress(total > 0 ? (scrolled / total) * 100 : 0);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-  return (
-    <div style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, height: '3px', background: 'transparent' }}>
-      <div style={{ height: '100%', background: '#7B6C55', width: `${progress}%`, transition: 'width 0.1s linear' }} />
-    </div>
-  );
-}
-
 // ─── Share Bar ────────────────────────────────────────────────────────────────
 function ShareBar({ title, url }: { title: string; url: string }) {
   const [copied, setCopied] = useState(false);
@@ -187,7 +167,6 @@ function TableOfContents({ toc }: { toc: TocItem[] }) {
           <li key={item.id} style={{ paddingLeft: item.level === 3 ? '16px' : '0', marginBottom: '6px' }}>
             <a
               href={`#${item.id}`}
-              onClick={(e) => { e.preventDefault(); document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
               style={{
                 display: 'block', fontFamily: 'Georgia, serif', fontSize: item.level === 2 ? '14px' : '13px',
                 color: active === item.id ? '#1C1C1C' : '#6B6259', textDecoration: 'none',
@@ -412,8 +391,6 @@ export default function researchPost({ post: postProp, analystSummary: analystSu
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
-      <ScrollProgress />
-
       <div style={{ minHeight: '100vh', background: '#FAFAF8', paddingTop: '64px' }}>
 
         {/* Article */}

@@ -1195,20 +1195,11 @@ export default function DubaiPage() {
         .font-accent { font-family: var(--font-accent); }
         .font-mono { font-family: var(--font-mono); }
 
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #f5f5f4; }
-        ::-webkit-scrollbar-thumb { background: #a8a29e; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #78716c; }
-
-        html { scroll-behavior: smooth; }
-
         ::selection {
           background: rgba(58, 125, 79, 0.2);
           color: #0d2e1c;
         }
 
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
       `}</style>
 
       <Hero />

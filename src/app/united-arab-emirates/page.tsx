@@ -1279,13 +1279,6 @@ export default function HomePage() {
           font-family: 'JetBrains Mono', 'Courier New', monospace;
         }
 
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #F5F4F0; }
-        ::-webkit-scrollbar-thumb { background: #E5E2DC; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #8B7355; }
-
-        html { scroll-behavior: smooth; }
-
         ::selection {
           background: rgba(139, 115, 85, 0.2);
           color: #2C2C2C;

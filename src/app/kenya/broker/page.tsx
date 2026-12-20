@@ -33,7 +33,7 @@ export default function BrokerLeadPage() {
       }
 
       setSubmitted(true)
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      window.scrollTo({ top: 0, behavior: 'auto' })
     } catch (err: any) {
       setError(err.message || 'Something went wrong.')
     } finally {

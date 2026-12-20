@@ -28,7 +28,7 @@
  *
  * QA SIGN-OFF:
  *   ✓ No hydration mismatch — new Date() only inside useEffect
- *   ✓ useMotionValue / useTransform only in component body
+ *   ✓ Book artwork is static and does not react to pointer position
  *   ✓ AnimatePresence children always keyed; mode="wait"
  *   ✓ Modal: Escape key closes; scroll-locked while open
  *   ✓ All async operations wrapped in try/catch/finally
@@ -47,11 +47,6 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import {
   motion,
-  useScroll,
-  useTransform,
-  useSpring,
-  useMotionValue,
-  useMotionTemplate,
   AnimatePresence,
 } from "framer-motion";
 import {
@@ -181,35 +176,14 @@ const SignatureBlock = ({
 // ─── 3D Book ─────────────────────────────────────────────────────────────────
 
 const Book3D = () => {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const rotateX = useTransform(y, [-100, 100], [8, -8]);
-  const rotateY = useTransform(x, [-100, 100], [-8, 8]);
-  const bgPos = useMotionTemplate`${x}px ${y}px`;
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    x.set(e.clientX - (rect.left + rect.width / 2));
-    y.set(e.clientY - (rect.top + rect.height / 2));
-  };
-
   return (
     <motion.div
-      className="relative w-full max-w-[360px] aspect-[3/4] mx-auto cursor-pointer"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => {
-        x.set(0);
-        y.set(0);
-      }}
+      className="relative w-full max-w-[360px] aspect-[3/4] mx-auto"
       initial={{ opacity: 0, y: 40 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 1, delay: 0.5 }}
-      style={{ perspective: 1000 }}
     >
-      <motion.div
-        className="relative w-full h-full"
-        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-      >
+      <div className="relative w-full h-full">
         <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-[75%] h-4 bg-black/15 blur-xl rounded-full" />
         <div
           className="relative w-full h-full shadow-[0_30px_60px_rgba(0,0,0,0.25)] overflow-hidden border-l-[3px] border-[#C9973A]/40"
@@ -222,10 +196,7 @@ const Book3D = () => {
             className="object-cover"
             priority
           />
-          <motion.div
-            className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/8 to-transparent pointer-events-none"
-            style={{ backgroundPosition: bgPos }}
-          />
+          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/8 to-transparent pointer-events-none" />
         </div>
         {/* ── FIX 4: Reframed badge — "No Upfront Cost" replaces "FREE NOW" ── */}
         <motion.div
@@ -241,7 +212,7 @@ const Book3D = () => {
             COST
           </span>
         </motion.div>
-      </motion.div>
+      </div>
     </motion.div>
   );
 };
@@ -802,8 +773,6 @@ const BeforeAfterBlock = () => (
 
 export default function BookLandingPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
 
   const openModal = useCallback(() => setIsModalOpen(true), []);
   const closeModal = useCallback(() => setIsModalOpen(false), []);
@@ -818,9 +787,6 @@ export default function BookLandingPage() {
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap');
         .font-serif { font-family: 'Playfair Display', Georgia, serif; }
       `}</style>
-
-      {/* Scroll Progress */}
-      <motion.div className="fixed top-0 left-0 right-0 h-[3px] bg-[#C9973A] origin-left z-50" style={{ scaleX }} />
 
       {/* ── Header ── */}
       <motion.header

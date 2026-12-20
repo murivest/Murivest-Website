@@ -830,7 +830,6 @@ export default function NDAPage() {
           overflow-y: auto;
           background: #fff;
           margin-bottom: 1.75rem;
-          scroll-behavior: smooth;
         }
         .nda-doc-header {
           display: flex;
