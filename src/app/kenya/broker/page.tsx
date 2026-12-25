@@ -124,7 +124,7 @@ export default function BrokerLeadPage() {
                 <div>
                   <p className="text-[12px] tracking-[0.15em] uppercase text-[#5A5A5A] mb-1">Direct Line</p>
                   <p className="text-[14px] text-[#2C2C2C] font-light">
-                    capital@murivest.co.ke
+                    capital@murivest.com
                   </p>
                 </div>
               </div>

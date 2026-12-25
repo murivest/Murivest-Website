@@ -1,287 +1,343 @@
-﻿import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, TrendingUp, Target, Building2, Factory, Home, Warehouse, Store, Server } from "lucide-react";
-import { Section, SectionHeading, Eyebrow } from "../../components/Section";
-import CTABanner from "../../components/CTABanner";
-import { SITE, PROPERTY_TYPES } from "../../lib/site";
+﻿import type { Metadata } from 'next';
+import EditorialPage, {
+  type EditorialFaq,
+  type EditorialSection,
+  type EditorialStat,
+} from '../../components/EditorialPage';
+
+const BASE = 'https://murivest.com';
+const PATH = '/usa/invest/strategies';
+const URL = `${BASE}${PATH}`;
+const LAST_REVIEWED = '2026-11-21';
+
+const TITLE = 'Investment Strategies | US Commercial Real Estate | Murivest';
+const DESCRIPTION =
+  'Core-plus, value-add, opportunistic and development strategies for US commercial real estate — mandate-driven parameters covering risk profile, income, hold period, sector fit and underwriting discipline.';
 
 export const metadata: Metadata = {
-  title: "Investment Strategies — USA Commercial Real Estate",
-  description:
-    "Murivest Group's U.S. investment strategies: core-plus, value-add, opportunistic, and development mandates tailored to specific return, risk, and hold-period objectives.",
-  alternates: { canonical: `https://${SITE.domain}/usa/invest/strategies` },
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: [
+    'core-plus real estate strategy',
+    'value-add commercial real estate',
+    'opportunistic real estate investing',
+    'real estate development mandates',
+    'US commercial real estate strategies',
+    'institutional real estate strategy',
+    'mandate-based real estate advisory',
+    'commercial real estate underwriting',
+    'Murivest Group Ltd',
+  ],
+  alternates: { canonical: URL },
   openGraph: {
-    title: "Investment Strategies — USA Commercial Real Estate",
-    description:
-      "Core-plus, value-add, opportunistic, and development investment strategies for institutional investors across U.S. commercial real estate.",
-    url: `https://${SITE.domain}/usa/invest/strategies`,
+    title: TITLE,
+    description: DESCRIPTION,
+    url: URL,
+    siteName: 'Murivest Group Ltd',
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
+  robots: {
+    index: true,
+    follow: true,
+    'max-snippet': -1,
+    'max-image-preview': 'large',
   },
 };
 
-const STRATEGIES = [
+const CRUMBS = [
+  { name: 'Home', path: '/' },
+  { name: 'United States', path: '/usa' },
+  { name: 'Invest', path: '/usa/invest' },
+  { name: 'Strategies', path: PATH },
+];
+
+const STATS: EditorialStat[] = [
+  { value: '4 Strategies', label: 'Core-plus, value-add, opportunistic, development' },
+  { value: '3–10 Years', label: 'Typical hold-period ranges by strategy' },
+  { value: '6 Sectors', label: 'Sector fit assessed for every brief' },
+  { value: 'Mandate-only', label: 'Strategy agreed in writing before sourcing' },
+];
+
+const SECTIONS: EditorialSection[] = [
   {
-    slug: "core-plus",
-    title: "Core-Plus",
-    summary:
-      "Stabilized, income-producing assets with modest value-creation potential through operational improvements, lease-up, or moderate capital expenditure. Target returns reflect lower risk profiles with a defensive income focus.",
-    riskProfile: "Lower",
-    typicalHold: "5–10 years",
-    focusAssets: ["Multifamily", "Logistics", "Office"],
+    id: 'overview',
+    eyebrow: 'Strategy Before Asset',
+    title: 'The strategy is settled',
+    titleEm: 'before the first building is seen.',
+    paragraphs: [
+      'A strategy is not a label attached to a fund deck. It is the set of choices that determines which assets an investor will accept, how much income the portfolio must produce, how much execution risk is tolerable and how long capital can remain committed. Get those choices right and underwriting becomes consistent; leave them vague and every opportunity becomes an argument.',
+      'Murivest works with four strategy families — core-plus, value-add, opportunistic and development — and calibrates each to the investor’s written brief. Within a mandate the strategy sets the return objective, the leverage profile, the hold period and the sectors that are in or out of scope. It does not promise a return; it defines what the investor is trying to achieve and the risk that sits behind it.',
+      'The right strategy is also a function of the investor. A pension plan seeking duration and income will not underwrite the same business plan as a private equity fund with a fixed-life vehicle, and a family office may hold through a cycle in a way a closed-end fund cannot. We start with the investor’s constraints, then choose the strategy, never the reverse.',
+    ],
+    atAGlance:
+      'Four strategy families, each defined by its income profile, risk tolerance, value-creation lever and hold horizon. Murivest helps investors select the strategy that fits their mandate, then sources and underwrites assets against it — with the trade-offs and downside cases documented in writing.',
   },
   {
-    slug: "value-add",
-    title: "Value-Add",
-    summary:
-      "Assets with identified near-term upside through capital improvements, lease-up, or repositioning — requiring active asset management and underwriting discipline. Higher risk profile with equity creation as the primary return driver.",
-    riskProfile: "Moderate",
-    typicalHold: "3–7 years",
-    focusAssets: ["Industrial", "Retail", "Office"],
+    id: 'strategies',
+    variant: 'cards',
+    eyebrow: 'The Four Strategies',
+    title: 'Four risk profiles,',
+    titleEm: 'clearly distinguished.',
+    intro:
+      'Each strategy has a distinct source of return. If a transaction cannot be described in those terms, it is not ready for a recommendation.',
+    cards: [
+      {
+        tag: 'Income-led',
+        title: 'Core-Plus',
+        desc: 'Stabilised, income-producing assets with modest value-creation potential through operational improvement, lease-up or moderate capital expenditure. Lower relative risk, defensive income focus and longer holds.',
+      },
+      {
+        tag: 'Operational',
+        title: 'Value-Add',
+        desc: 'Assets with identified near-term upside through renovation, lease-up or repositioning. Requires active asset management and disciplined capital budgeting, with equity creation as the primary return driver.',
+      },
+      {
+        tag: 'Transformation',
+        title: 'Opportunistic',
+        desc: 'Distressed, repositioned or ground-up assets with meaningful execution risk. Return depends on asset transformation, market timing or development feasibility, and requires patient, committed capital.',
+      },
+      {
+        tag: 'Creation',
+        title: 'Development',
+        desc: 'Ground-up construction and adaptive reuse delivering new institutional product into supply-constrained markets. Requires land sourcing, entitlement execution, construction oversight and pre-leasing discipline.',
+      },
+      {
+        tag: 'Across strategies',
+        title: 'Sector Selection',
+        desc: 'Sector fit is tested within each strategy: logistics and multifamily anchor core-plus, retail and office suit selective value-add, and data centres sit firmly in opportunistic and development briefs.',
+      },
+      {
+        tag: 'Across strategies',
+        title: 'Debt and Structuring',
+        desc: 'Leverage is set for the strategy, not borrowed from a template. We model senior debt, mezzanine and preferred equity against the business plan and the hold period before a bid is recommended.',
+      },
+    ],
   },
   {
-    slug: "opportunistic",
-    title: "Opportunistic",
-    summary:
-      "Distressed, repositioned, or ground-up development opportunities with significant execution risk. Returns are driven by asset transformation, market timing, or development feasibility — requiring sophisticated underwriting and patient capital.",
-    riskProfile: "Higher",
-    typicalHold: "4–10 years",
-    focusAssets: ["Data Centers", "Logistics", "Office", "Industrial"],
+    id: 'comparison',
+    variant: 'table',
+    eyebrow: 'Comparing Strategies',
+    title: 'Where income ends',
+    titleEm: 'and execution risk begins.',
+    intro:
+      'The table is a starting point for a mandate conversation, not a set of published return targets. Every parameter is calibrated to the specific brief and market.',
+    table: {
+      caption: 'Exhibit A · Strategy comparison',
+      sideNote: 'Indicative parameters · not a return promise',
+      columns: ['Strategy', 'Return driver', 'Risk profile', 'Typical hold'],
+      rows: [
+        ['Core-Plus', 'Income with modest upside', 'Lower relative', '5–10 years'],
+        ['Value-Add', 'Operations and repositioning', 'Moderate', '3–7 years'],
+        ['Opportunistic', 'Transformation and timing', 'Higher', '4–10 years'],
+        ['Development', 'New supply and lease-up', 'Higher', '3–7 years'],
+      ],
+      note:
+        'Hold periods are illustrative ranges only. Strategy selection depends on the investor’s liquidity needs, income requirements, tax position and tolerance for execution risk. Murivest does not promise a return, an IRR or a distribution; all capital is at risk.',
+    },
   },
   {
-    slug: "development",
-    title: "Development",
-    summary:
-      "Ground-up construction and adaptive reuse projects delivering new institutional-grade product into supply-constrained markets. Requires land sourcing, entitlement execution, construction management, and pre-leasing discipline.",
-    riskProfile: "Higher",
-    typicalHold: "3–7 years",
-    focusAssets: ["Multifamily", "Logistics", "Data Centers"],
+    id: 'sector-fit',
+    variant: 'kv',
+    eyebrow: 'Sector Alignment',
+    title: 'Where each strategy',
+    titleEm: 'tends to fit.',
+    intro:
+      'Sector and strategy must be read together. The same building can be a core-plus asset for one investor and an opportunistic bet for another depending on basis, lease profile and business plan.',
+    rows: [
+      {
+        k: 'Multifamily',
+        v: 'Core-plus for stabilised communities with agency debt; value-add for unit renovations and operational turnaround; development for infill sites in supply-constrained metros.',
+      },
+      {
+        k: 'Industrial and Logistics',
+        v: 'Core-plus for long-lease distribution assets; value-add for lease-up and functional upgrades; development for big-box and last-mile sites with credible pre-leasing.',
+      },
+      {
+        k: 'Office',
+        v: 'Selective value-add and opportunistic repositioning only, with a clear view on occupancy, capital expenditure and refinancing risk. We do not treat office as a passive income allocation.',
+      },
+      {
+        k: 'Retail',
+        v: 'Core-plus and value-add for grocery-anchored and necessity retail with defensible trade areas; opportunistic where a lease-plan or entitlement story needs capital and patience.',
+      },
+      {
+        k: 'Data Centres',
+        v: 'Opportunistic and development mandates with contracted power, long lease structures and creditworthy operators. Underwriting is dominated by power, cooling and obsolescence risk.',
+      },
+      {
+        k: 'Mixed-Use and Land',
+        v: 'Considered only within development or opportunistic briefs where entitlement, phasing and exit optionality can be tested. Raw land is not held as a speculative core position.',
+      },
+    ],
+  },
+  {
+    id: 'underwriting',
+    variant: 'dark',
+    eyebrow: 'Underwriting Standards',
+    title: 'A strategy is only as good',
+    titleEm: 'as its downside case.',
+    intro:
+      'We underwrite to the business plan the investor can actually execute, then test what happens if the plan takes longer or costs more than expected.',
+    cards: [
+      {
+        title: 'Rent and vacancy stress',
+        desc: 'In-place rents are compared with submarket comparables, and vacancy is stress-tested against supply in the pipeline rather than the trailing average.',
+      },
+      {
+        title: 'Debt service and coverage',
+        desc: 'Every plan is tested at the proposed leverage and at a higher rate, with coverage and refinancing risk shown explicitly before a recommendation is made.',
+      },
+      {
+        title: 'Capital expenditure realism',
+        desc: 'Renovation, deferred maintenance and leasing costs are budgeted with contingency. Value-add returns that depend on under-costed capital expenditure are rejected.',
+      },
+      {
+        title: 'Exit assumptions',
+        desc: 'Exit yields, transaction costs and hold periods are stated and sensitivity-tested. We do not rely on cap-rate compression to make a business plan work.',
+      },
+      {
+        title: 'Sponsor and operator alignment',
+        desc: 'Where a local operator or sponsor is involved, we examine track record, co-investment, governance rights and incentive alignment as part of the underwriting.',
+      },
+      {
+        title: 'Downside and liquidity',
+        desc: 'Each opportunity is presented with a downside case and an exit-optionality view, so the investor can see what a delayed lease-up or softer market would mean.',
+      },
+    ],
+    quote:
+      'The purpose of underwriting is not to justify a purchase. It is to decide whether the investor can live with the downside.',
+  },
+  {
+    id: 'engage',
+    variant: 'cta',
+    eyebrow: 'Define Your Mandate',
+    title: 'Choose the strategy in writing.',
+    ctaTitle: 'Put your strategy in writing.',
+    ctaEm: 'Then let the market be tested against it.',
+    ctaLabel: 'Discuss a Strategy Mandate',
+    ctaHref: '/usa/contact',
   },
 ];
 
-const SECTOR_ICONS: Record<string, typeof Building2> = {
-  Office: Building2,
-  Industrial: Factory,
-  Logistics: Warehouse,
-  Multifamily: Home,
-  Retail: Store,
-  "Data Centers": Server,
+const FAQS: EditorialFaq[] = [
+  {
+    question: 'How do you choose between core-plus, value-add and opportunistic?',
+    answer:
+      'The choice follows the investor’s objectives, not a house preference. We look at income requirements, liquidity and hold period, tolerance for execution risk, leverage capacity and tax position, then set the strategy that fits. Once agreed, the strategy is recorded in the written mandate and every opportunity is tested against it.',
+  },
+  {
+    question: 'Do you publish target returns for each strategy?',
+    answer:
+      'No. Return objectives are set for each mandate in light of the investor’s requirements and the market at the time of underwriting. Publishing generic ranges would be misleading and would not survive contact with a specific asset. Nothing we write promises a return, and all capital is at risk.',
+  },
+  {
+    question: 'What is the difference between value-add and opportunistic?',
+    answer:
+      'Value-add starts with a functioning income asset and a defined operational or physical improvement plan — renovations, lease-up or repositioning — where the main risk is execution of that plan. Opportunistic typically involves a more fundamental change: a distressed basis, a major repositioning, an entitlement or a ground-up development where outcomes depend more heavily on timing and capital markets.',
+  },
+  {
+    question: 'Which sectors suit which strategies?',
+    answer:
+      'Multifamily and logistics are the core of most core-plus and value-add mandates. Office is treated selectively, usually within value-add or opportunistic briefs where occupancy and capital expenditure can be analysed honestly. Data centres and ground-up development sit in opportunistic and development mandates because of power, construction and lease-up risk.',
+  },
+  {
+    question: 'Can a single mandate combine several strategies?',
+    answer:
+      'Yes, where the brief allows it. A family office might hold a core-plus income allocation alongside a ring-fenced value-add sleeve, or a fund might sequence value-add assets into a longer hold. We document each sleeve separately so that capital, risk and reporting do not blur together.',
+  },
+  {
+    question: 'How do you underwrite when an asset is pre-stabilisation?',
+    answer:
+      'We build the business plan from leases, capital budget, absorption assumptions and financing terms, then stress-test rent, timing and cost. For development, we review entitlement status, construction budget, contingencies, pre-leasing and the capital stack before recommending any commitment. If the downside cannot be described clearly, the opportunity is not ready for a decision.',
+  },
+  {
+    question: 'Does Murivest provide the equity or debt for a strategy?',
+    answer:
+      'No. Murivest is an advisory and sourcing firm. We help define the strategy, source opportunities and coordinate the process, and we can introduce capital providers through our network where appropriate. We do not lend, guarantee financing or act as a principal in the transaction.',
+  },
+  {
+    question: 'How quickly can a strategy mandate begin?',
+    answer:
+      'A confidential briefing can usually be arranged within a few business days. Once objectives are clear, a written scope and KYC/AML verification can be completed promptly, after which sourcing begins. Timing for actual acquisitions depends on market supply and the specificity of the brief.',
+  },
+];
+
+const RELATED = [
+  { label: 'Invest Platform', href: '/usa/invest' },
+  { label: 'Investment Criteria', href: '/usa/invest/criteria' },
+  { label: 'Investor Mandates', href: '/usa/invest/mandates' },
+  { label: 'Investment Opportunities', href: '/usa/invest/opportunities' },
+  { label: 'Investor Profiles', href: '/usa/investors' },
+  { label: '1031 Exchange Advisory', href: '/usa/1031-exchange' },
+];
+
+const NOTICE =
+  'This page is general information about investment strategy frameworks and is not tax, legal, accounting or investment advice. Strategy descriptions are illustrative and do not promise a return, an IRR, a distribution or a particular outcome. Murivest provides commercial real estate advisory and sourcing on a mandate-only basis under written scope, subject to KYC/AML verification and confidentiality, working alongside the investor’s own licensed US professionals. All real estate investment involves risk, including loss of capital.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${URL}#webpage`,
+      url: URL,
+      name: TITLE,
+      description: DESCRIPTION,
+      inLanguage: 'en-US',
+      dateModified: LAST_REVIEWED,
+      isPartOf: { '@id': `${BASE}/#website` },
+      about: { '@id': `${BASE}/#organization` },
+      breadcrumb: { '@id': `${URL}#breadcrumb` },
+      mainEntity: { '@id': `${URL}#faq` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${URL}#breadcrumb`,
+      itemListElement: CRUMBS.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: `${BASE}${c.path === '/' ? '' : c.path}`,
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${URL}#faq`,
+      mainEntity: FAQS.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    },
+  ],
 };
 
 export default function StrategiesPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": `https://${SITE.domain}/usa/invest/strategies/#webpage`,
-    url: `https://${SITE.domain}/usa/invest/strategies`,
-    name: "Investment Strategies — USA Commercial Real Estate",
-    description:
-      "Core-plus, value-add, opportunistic, and development investment strategies for institutional investors across U.S. commercial real estate.",
-    isPartOf: { "@type": "WebSite", "@id": `https://${SITE.domain}/#website` },
-    inLanguage: "en-US",
-    about: { "@id": `https://${SITE.domain}/usa/#organization` },
-    breadcrumb: {
-      "@id": `https://${SITE.domain}/usa/invest/strategies/#breadcrumb`,
-    },
-  };
-
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-[#1B4332] py-24">
-        <div className="absolute inset-0 bg-gradient-to-br from-navy-950 via-ink-950 to-ink-900" />
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <Eyebrow className="text-gold-400">Investment Strategies</Eyebrow>
-            <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight text-white sm:text-5xl text-balance">
-              Mandate-driven strategies aligned to specific return and risk objectives
-            </h1>
-            <p className="mt-6 text-lg leading-relaxed text-white">
-              Murivest structures every engagement around a clearly defined
-              investment strategy — from core-plus income strategies to
-              opportunistic development mandates — matched to your capital
-              requirements and hold-period expectations.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/usa/invest/mandates"
-                className="group flex items-center justify-center gap-2 rounded-lg bg-gold-400 px-6 py-3 text-sm font-semibold text-[#0F2E22] transition-all hover:bg-[#C9A87C]"
-              >
-                Engage Murivest
-                <ArrowRight
-                  size={16}
-                  className="transition-transform group-hover:translate-x-0.5"
-                />
-              </Link>
-              <Link
-                href="/usa/invest/criteria"
-                className="flex items-center justify-center rounded-lg border border-[#C9A87C] px-6 py-3 text-sm font-semibold text-white transition-all hover:border-ink-400 hover:bg-[#2D5A45]"
-              >
-                View Criteria
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Strategy grid */}
-      <Section className="py-20">
-        <SectionHeading
-          eyebrow="Strategies"
-          title="Four institutional investment strategies"
-          description="Each strategy is defined by risk profile, return drivers, hold period, and asset focus. Murivest matches the strategy to your mandate."
-        />
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
-          {STRATEGIES.map((strategy) => (
-            <div
-              key={strategy.slug}
-              className="rounded-xl border border-[#E8E6E1] bg-white p-6 transition-all hover:border-[#B8956B] hover:shadow-lg hover:shadow-ink-900/5"
-            >
-              <div className="flex items-start justify-between">
-                <h3 className="font-serif text-2xl font-semibold text-[#2C2C2C]">
-                  {strategy.title}
-                </h3>
-                <span
-                  className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider ${
-                    strategy.riskProfile === "Lower"
-                      ? "bg-green-50 text-green-700"
-                      : strategy.riskProfile === "Moderate"
-                      ? "bg-yellow-50 text-yellow-700"
-                      : "bg-red-50 text-red-700"
-                  }`}
-                >
-                  {strategy.riskProfile} risk
-                </span>
-              </div>
-              <p className="mt-4 text-sm leading-relaxed text-[#8B8680]">
-                {strategy.summary}
-              </p>
-              <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-[#8B8680]/70">
-                <span className="font-medium uppercase tracking-wider">
-                  Typical hold: {strategy.typicalHold}
-                </span>
-                <span className="text-white">•</span>
-                <span>
-                  Focus: {strategy.focusAssets.join(", ")}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* How strategies connect to criteria */}
-      <Section className="py-20 bg-[#FAF9F6]">
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div>
-            <Eyebrow>Strategy to Criteria</Eyebrow>
-            <h2 className="mt-3 font-serif text-3xl font-semibold leading-tight text-[#2C2C2C] sm:text-4xl">
-              From strategic intent to deal-level underwriting
-            </h2>
-            <div className="mt-6 space-y-4 text-lg leading-relaxed text-[#8B8680]">
-              <p>
-                A strategy without criteria is merely a thesis. Murivest
-                translates strategic intent into granular investment criteria —
-                asset types, submarket preferences, size thresholds, and
-                financial benchmarks — that govern every mandate engagement.
-              </p>
-              <p>
-                Our criteria are not static. They evolve with market conditions,
-                capital availability, and your specific mandate parameters. The
-                result is underwriting that is both disciplined and responsive
-                to real-time market dynamics.
-              </p>
-            </div>
-            <Link
-              href="/usa/invest/criteria"
-              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#B8956B] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#C9A87C]"
-            >
-              View Investment Criteria
-              <ArrowRight size={16} />
-            </Link>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {PROPERTY_TYPES.map((type) => {
-              const Icon = SECTOR_ICONS[type.label] || Building2;
-              return (
-                <div
-                  key={type.slug}
-                  className="rounded-xl border border-[#E8E6E1] bg-white p-5"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#1B4332] text-gold-400">
-                    <Icon size={20} />
-                  </div>
-                  <div className="mt-3 font-serif text-lg font-semibold text-[#2C2C2C]">
-                    {type.label}
-                  </div>
-                  <p className="mt-1 text-xs leading-relaxed text-[#8B8680]">
-                    {type.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </Section>
-
-      {/* Mandate structure */}
-      <Section className="py-20">
-        <SectionHeading
-          eyebrow="How We Execute"
-          title="Structured execution for every strategy"
-          description="Murivest's mandate model provides clarity, discipline, and alignment throughout the investment lifecycle."
-        />
-        <div className="mt-12 grid gap-8 md:grid-cols-3">
-          <div className="rounded-xl border border-[#E8E6E1] bg-white p-6">
-            <div className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-500">
-              Phase 01
-            </div>
-            <h3 className="mt-2 font-serif text-xl font-semibold text-[#2C2C2C]">
-              Mandate Definition
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#8B8680]">
-              A confidential consultation to define strategy, risk tolerance,
-              return expectations, and success metrics.
-            </p>
-          </div>
-          <div className="rounded-xl border border-[#E8E6E1] bg-white p-6">
-            <div className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-500">
-              Phase 02
-            </div>
-            <h3 className="mt-2 font-serif text-xl font-semibold text-[#2C2C2C]">
-              Sourcing & Underwriting
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#8B8680]">
-              Targeted sourcing, due diligence, and institutional-grade
-              underwriting aligned to your strategic criteria.
-            </p>
-          </div>
-          <div className="rounded-xl border border-[#E8E6E1] bg-white p-6">
-            <div className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-500">
-              Phase 03
-            </div>
-            <h3 className="mt-2 font-serif text-xl font-semibold text-[#2C2C2C]">
-              Execution & Reporting
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#8B8680]">
-              Negotiation, closing, and ongoing asset management reporting
-              with full transparency and fiduciary discipline.
-            </p>
-          </div>
-        </div>
-      </Section>
-
-      <CTABanner
-        title="Discuss your investment strategy with our team"
-        description="Whether you are defining a new mandate or refining an existing strategy, we welcome a confidential conversation."
-        primaryLabel="Request a Mandate"
-        secondaryLabel="View Investment Criteria"
-        secondaryHref="/usa/invest/criteria"
-      />
-    </>
+    <EditorialPage
+      eyebrow="Investment Strategies"
+      title="Strategy sets the risk."
+      titleEm="Discipline sets the outcome."
+      description="Core-plus, value-add, opportunistic and development mandates for US commercial real estate — each calibrated to the investor’s income requirements, hold period and tolerance for execution risk."
+      crumbs={CRUMBS}
+      stats={STATS}
+      sections={SECTIONS}
+      faqs={FAQS}
+      faqsIntro="Direct answers to the questions investors and their advisers ask when selecting a strategy for a US real estate mandate."
+      related={RELATED}
+      notice={NOTICE}
+      reviewed={LAST_REVIEWED}
+      jsonLd={jsonLd}
+      midCtaAfter={-1}
+      primaryLabel="Discuss a Strategy Mandate"
+      primaryHref="/usa/contact"
+      secondaryLabel="View Investment Criteria"
+      secondaryHref="/usa/invest/criteria"
+      closingTitle="Choose the strategy."
+      closingEm="Then commit only to a written scope."
+      closingDescription="Begin with a confidential briefing. We will test the strategy against your objectives, income needs and hold horizon, and document the mandate before sourcing begins."
+    />
   );
 }
-

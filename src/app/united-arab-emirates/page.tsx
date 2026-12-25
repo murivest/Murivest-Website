@@ -635,7 +635,7 @@ function Research() {
 
             <motion.div variants={fadeUp} className="mt-10">
               <a
-                href="/dashboard"
+                href="https://investors.murivest.com/"
                 className="inline-flex items-center gap-3 text-[#2C2C2C] text-[11px] tracking-[0.2em] uppercase font-medium hover:text-[#8B7355] transition-colors"
               >
                 Access the Principal Dashboard
@@ -966,10 +966,10 @@ function Insights() {
   const isInView = useInView(ref, { once: true, margin: '-100px' })
 
   const insights = [
-    { label: 'Quarterly UAE Outlook', href: '/united-arab-emirates/insights/quarterly-outlook' },
-    { label: 'Market Commentary', href: '/united-arab-emirates/insights/market-commentary' },
-    { label: 'Video Briefings', href: '/united-arab-emirates/insights/video-briefings' },
-    { label: 'City Intelligence', href: '/united-arab-emirates/insights/city-intelligence' },
+    { label: 'Quarterly UAE Outlook', href: '/united-arab-emirates/research' },
+    { label: 'Market Commentary', href: '/united-arab-emirates/research' },
+    { label: 'Video Briefings', href: '/united-arab-emirates/research' },
+    { label: 'City Intelligence', href: '/united-arab-emirates/research' },
   ]
 
   return (

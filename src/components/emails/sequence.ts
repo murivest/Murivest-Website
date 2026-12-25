@@ -181,7 +181,7 @@ const signOff = (closing: string, ps?: string): string => `
       color:${color.forest};font-weight:600;">— Mark Muriithi</p>
     <p style="margin:0;font-family:${font.sans};font-size:11px;
       color:${color.muted};letter-spacing:0.05em;">
-      Founder &amp; CEO, Murivest Group Ltd
+      Founder &amp; Managing Director, Murivest Group Ltd
     </p>
     ${
       ps

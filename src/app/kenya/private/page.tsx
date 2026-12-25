@@ -116,7 +116,7 @@ export default function AssetBriefPage() {
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-[#FAF9F6] font-sans selection:bg-[#B8956B] selection:text-[#0a0a0a]">
-      <a ref={downloadRef} href="/assetbrief.pdf" download="Murivest_2026_Asset_Brief.pdf" className="hidden" />
+      <a ref={downloadRef} href="/Murivest%20Realty%20The%20Nairobi%20Yield%20Report%20Q4%202025.pdf" download="Murivest_2026_Asset_Brief.pdf" className="hidden" />
       
       <div className="fixed inset-0 pointer-events-none z-50 opacity-[0.03] bg-[url('data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%3E')] mix-blend-overlay" />
 
@@ -312,7 +312,7 @@ export default function AssetBriefPage() {
                               className="mt-1 w-4 h-4 border border-[#B8956B]/40 bg-[#0a0a0a] rounded-none checked:bg-[#B8956B] checked:border-[#B8956B] appearance-none cursor-pointer relative after:content-['✓'] after:absolute after:text-[10px] after:text-[#0a0a0a] after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:opacity-0 checked:after:opacity-100"
                             />
                             <span className="text-[0.7rem] text-[#FAF9F6]/60 leading-relaxed group-hover:text-[#FAF9F6]/80 transition-colors">
-                              I consent to receiving future Asset Briefs, market reports, and investment opportunities via email and phone from Murivest Realty.
+                              I consent to receiving future Asset Briefs, market reports, and investment opportunities via email and phone from Murivest Group Ltd.
                             </span>
                           </label>
 
@@ -416,7 +416,7 @@ export default function AssetBriefPage() {
               </h2>
 
               <div className="space-y-6 text-[#FAF9F6]/70 leading-relaxed font-light">
-                <p>Murivest Realty is a specialist real estate advisory and acquisition firm focused on institutional-grade commercial assets across Kenya and select global markets.</p>
+                <p>Murivest Group Ltd is a specialist real estate advisory and acquisition firm focused on institutional-grade commercial assets across Kenya and select global markets.</p>
                 <p>We do not list properties publicly. We advise on capital deployment into real estate that is structured to perform — with verified income, institutional tenancy, and defensible valuation.</p>
                 <p>Our clients include pension funds, insurance companies, DFIs, and family offices managing aggregate capital in excess of KES 50B.</p>
               </div>
@@ -483,7 +483,7 @@ export default function AssetBriefPage() {
             <div className="w-8 h-8 border border-[#B8956B]/30 flex items-center justify-center">
               <span className="font-serif text-[#B8956B] text-sm">M</span>
             </div>
-            <span className="font-serif text-[#FAF9F6]/40 tracking-[0.3em] text-xs uppercase">Murivest Realty Ltd</span>
+            <span className="font-serif text-[#FAF9F6]/40 tracking-[0.3em] text-xs uppercase">Murivest Group Ltd</span>
           </div>
           
           <div className="text-center md:text-right">

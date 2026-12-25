@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     'Kenya property law updates',
     'commercial real estate compliance Kenya',
   ].join(', '),
-  alternates: { canonical: 'https://murivest.com/regulatory-updates' },
+  alternates: { canonical: 'https://murivest.com/kenya/regulatory-updates' },
   openGraph: {
     title: 'Kenya Real Estate Regulatory Updates 2026 | Murivest',
     description:
       'Land registration, EARB, CGT, zoning, and foreign ownership. What changed in 2026 and what it means for CRE investors in Nairobi.',
     type: 'article',
-    url: 'https://murivest.com/regulatory-updates',
+    url: 'https://murivest.com/kenya/regulatory-updates',
     siteName: 'Murivest Group Ltd',
   },
   twitter: {
@@ -55,7 +55,7 @@ const articleSchema = {
   },
   datePublished: '2026-05-12',
   dateModified: '2026-05-12',
-  mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://murivest.com/regulatory-updates' },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://murivest.com/kenya/regulatory-updates' },
 };
 
 const faqSchema = {
@@ -110,12 +110,12 @@ const breadcrumbSchema = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://murivest.com' },
-    { '@type': 'ListItem', position: 2, name: 'Research', item: 'https://murivest.com/research' },
+    { '@type': 'ListItem', position: 2, name: 'Research', item: 'https://murivest.com/kenya/research' },
     {
       '@type': 'ListItem',
       position: 3,
       name: 'Regulatory Updates 2026',
-      item: 'https://murivest.com/regulatory-updates',
+      item: 'https://murivest.com/kenya/regulatory-updates',
     },
   ],
 };

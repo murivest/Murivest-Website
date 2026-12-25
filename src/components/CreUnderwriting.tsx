@@ -554,7 +554,7 @@ export default function MurivestatUW(): React.ReactElement {
         (d.propName ? `${d.propName}${d.submarket ? ', ' + d.submarket : ''}` : ''),
     }));
     setTab('loi');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, [d]);
 
   /* Print LOI */
@@ -594,7 +594,7 @@ export default function MurivestatUW(): React.ReactElement {
       });
       if (!res.ok) throw new Error('Server error');
       setSent(true);
-      setTimeout(() => { window.location.href = '/dashboard'; }, 3500);
+      setTimeout(() => { window.location.href = 'https://investors.murivest.com/'; }, 3500);
     } catch {
       setSendErr('Could not send. Please print and email manually, or try again.');
     } finally {

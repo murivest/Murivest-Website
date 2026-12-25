@@ -41,7 +41,7 @@ const MarketIntelligence = () => {
             
             <div className="flex flex-wrap gap-4">
               <a 
-                href="/insights" 
+                href="/insights-cre" 
                 className="inline-flex items-center gap-3 px-8 py-4 bg-[#2C2C2C] text-[#F8F7F4] text-[11px] tracking-[0.25em] uppercase font-medium hover:bg-[#8B7355] transition-colors duration-500"
               >
                 View Research Reports
@@ -273,7 +273,7 @@ const MarketIntelligence = () => {
               </h2>
             </div>
             <a 
-              href="/insights" 
+              href="/insights-cre" 
               className="inline-flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-[#8B7355] font-medium hover:text-[#2C2C2C] transition-colors duration-300"
             >
               View All Reports

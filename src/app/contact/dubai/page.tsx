@@ -34,7 +34,7 @@ export default function ContactDubaiPage() {
         </div>
         <div className="flex items-start gap-3">
           <Phone className="w-5 h-5 text-[#B8956B] mt-0.5 shrink-0" aria-hidden="true" />
-          <span className="font-sans text-sm text-[#1B4332]/80">+971 4 000 0000</span>
+          <span className="font-sans text-sm text-[#1B4332]/80">By appointment</span>
         </div>
       </section>
     </div>

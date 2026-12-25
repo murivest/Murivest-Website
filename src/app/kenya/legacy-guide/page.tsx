@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     images: ['/kenya-night.webp'],
   },
   alternates: {
-    canonical: 'https://murivest.com/legacy-guide',
+    canonical: 'https://murivest.com/kenya/legacy-guide',
   },
 }
 
@@ -35,12 +35,11 @@ export default function LegacyGuidePage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
             <a
-              href="/Murivest-Legacy-Guide.pdf"
-              download
+              href="/research"
               className="group bg-amber-600 hover:bg-amber-500 text-slate-900 px-10 py-5 font-semibold text-lg rounded-lg transition-all duration-300 transform hover:scale-105 shadow-2xl hover:shadow-amber-500/25 flex items-center"
             >
               <Download className="h-5 w-5 mr-3" />
-              Download White Paper
+              Explore Research & Guides
               <ArrowRight className="h-5 w-5 ml-3 group-hover:translate-x-1 transition-transform" />
             </a>
             <Link href="/contact">

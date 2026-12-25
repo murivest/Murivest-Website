@@ -159,7 +159,7 @@ export async function generateMetadata({
     property.seoDescription ||
     `Off-market investment: ${property.title} — ${property.propertyType.toLowerCase()} in ${property.city || "Kenya"}. ${property.sizeRange.max.toLocaleString()} ${property.sizeRange.unit}. ${property.price.displayPrice}. Exclusive mandate through Murivest.`;
 
-  const canonicalUrl = `https://murivest.com/ke-properties/off-market/${property.slug}`;
+  const canonicalUrl = `https://murivest.com/kenya/ke-properties/off-market/${property.slug}`;
   const ogImage =
     property.images?.[0] ||
     "https://murivest.com/images/off-market-default-og.jpg";
@@ -194,7 +194,7 @@ export async function generateMetadata({
       type: "article",
       publishedTime: property.listingDate,
       modifiedTime: property.listingDate,
-      authors: ["https://murivest.com/authors/murivest-research"],
+      authors: ["https://murivest.com/kenya/authors/murivest-research"],
       section: "Off-Market Commercial Property",
       tags: [property.propertyType, property.city || "Kenya", "Off-Market", "Private Sale"],
     },
@@ -278,7 +278,7 @@ export default async function OffMarketPropertyPage({
   const property = await getProperty(params.slug);
   if (!property) notFound();
 
-  const canonicalUrl = `https://murivest.com/ke-properties/off-market/${property.slug}`;
+  const canonicalUrl = `https://murivest.com/kenya/ke-properties/off-market/${property.slug}`;
   const schema = generatePropertySchema(property);
 
   return (

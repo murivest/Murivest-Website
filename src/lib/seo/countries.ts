@@ -90,7 +90,7 @@ export const countrySEO: Record<CountryCode, CountrySEOConfig> = {
     region: 'Asia Pacific',
     cities: 'Singapore · Hong Kong · Tokyo · Sydney',
     schemaRegion: 'SG',
-    telephone: '+65-0115-277-610 ',
+    telephone: '+65-6123-4567',
     keywords: [
       'commercial real estate services Singapore',
       'Singapore institutional real estate',
@@ -115,7 +115,7 @@ export const countrySEO: Record<CountryCode, CountrySEOConfig> = {
     region: 'Middle East & GCC',
     cities: 'Dubai · Abu Dhabi · Riyadh · Doha',
     schemaRegion: 'AE',
-    telephone: '+971-00-115-277-610 ',
+    telephone: '+254-115-277-610',
     keywords: [
       'commercial real estate services UAE',
       'Dubai institutional real estate',
@@ -140,7 +140,7 @@ export const countrySEO: Record<CountryCode, CountrySEOConfig> = {
     region: 'Europe',
     cities: 'London · Paris · Berlin · Amsterdam',
     schemaRegion: 'GB',
-    telephone: '+44-7864-855742 ',
+    telephone: '+44-7864-855742',
     keywords: [
       'commercial real estate services UK',
       'City of London real estate investment',
@@ -164,7 +164,7 @@ export const countrySEO: Record<CountryCode, CountrySEOConfig> = {
     region: 'North America',
     cities: 'New York · Miami · Los Angeles · Chicago',
     schemaRegion: 'US',
-    telephone: '+1-000-115-277-610 ',
+    telephone: '+254-115-277-610',
     keywords: [
       'commercial real estate services United States',
       'institutional real estate US',

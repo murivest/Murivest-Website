@@ -47,7 +47,7 @@ export async function submitBrokerLead(formData: FormData) {
     // ─── 1. EMAIL TO MURIVEST TEAM ───
     await transporter.sendMail({
       from: process.env.SMTP_FROM || 'noreply@murivest.co.ke',
-      to: 'capital@murivest.co.ke',
+      to: 'capital@murivest.com',
       replyTo: email,
       subject: `Broker Lead: ${assetClass} — ${location} — ${name}`,
       text: `
@@ -78,7 +78,7 @@ Files Attached: ${attachments.length}
       html: `
         <div style="font-family: Georgia, 'Times New Roman', serif; color: #2C2C2C; max-width: 640px; line-height: 1.6;">
           <div style="border-bottom: 1px solid #E5E2DC; padding-bottom: 16px; margin-bottom: 24px;">
-            <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.3em; color: #8B7355; margin: 0 0 8px;">Murivest Realty</p>
+            <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.3em; color: #8B7355; margin: 0 0 8px;">Murivest Group Ltd</p>
             <h2 style="font-size: 24px; font-weight: normal; margin: 0;">New Broker Lead</h2>
           </div>
 
@@ -119,12 +119,12 @@ Files Attached: ${attachments.length}
     await transporter.sendMail({
       from: process.env.SMTP_FROM || 'noreply@murivest.co.ke',
       to: email,
-      replyTo: 'capital@murivest.co.ke',
-      subject: 'Property Received — Murivest Realty',
+      replyTo: 'capital@murivest.com',
+      subject: 'Property Received — Murivest Group Ltd',
       text: `
 Dear ${name},
 
-Thank you for registering your lead with Murivest Realty.
+Thank you for registering your lead with Murivest Group Ltd.
 
 We have received the following details:
 
@@ -139,7 +139,7 @@ What happens next:
 
 Your introduction is protected under our co-broke policy. We do not circumvent brokers.
 
-If you have any questions, reply to this email or contact us directly at capital@murivest.co.ke.
+If you have any questions, reply to this email or contact us directly at capital@murivest.com.
 
 Best regards,
 Murivest Capital Markets Team
@@ -147,14 +147,14 @@ Murivest Capital Markets Team
       html: `
         <div style="font-family: Georgia, 'Times New Roman', serif; color: #2C2C2C; max-width: 560px; line-height: 1.6; margin: 0 auto;">
           <div style="border-bottom: 1px solid #E5E2DC; padding-bottom: 20px; margin-bottom: 32px; text-align: center;">
-            <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.4em; color: #8B7355; margin: 0 0 12px;">Murivest Realty</p>
+            <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.4em; color: #8B7355; margin: 0 0 12px;">Murivest Group Ltd</p>
             <h2 style="font-size: 22px; font-weight: normal; margin: 0;">Property Received</h2>
           </div>
 
           <p style="font-size: 15px; color: #2C2C2C; margin-bottom: 24px;">Dear ${name},</p>
           
           <p style="font-size: 14px; color: #5A5A5A; font-weight: 300; margin-bottom: 24px;">
-            Thank you for registering your lead with Murivest Realty. We have received your submission and our origination team is now reviewing it.
+            Thank you for registering your lead with Murivest Group Ltd. We have received your submission and our origination team is now reviewing it.
           </p>
 
           <div style="background: #F8F7F4; border: 1px solid #E5E2DC; padding: 20px; margin-bottom: 28px;">
@@ -200,7 +200,7 @@ Murivest Capital Markets Team
           </div>
 
           <p style="font-size: 13px; color: #5A5A5A; font-weight: 300; margin-bottom: 24px;">
-            If you have any questions, reply to this email or contact us directly at <a href="mailto:capital@murivest.co.ke" style="color: #8B7355; text-decoration: none;">capital@murivest.co.ke</a>.
+            If you have any questions, reply to this email or contact us directly at <a href="mailto:capital@murivest.com" style="color: #8B7355; text-decoration: none;">capital@murivest.com</a>.
           </p>
 
           <p style="font-size: 14px; color: #2C2C2C; margin-bottom: 4px;">Best regards,</p>
@@ -208,7 +208,7 @@ Murivest Capital Markets Team
 
           <div style="border-top: 1px solid #E5E2DC; margin-top: 32px; padding-top: 16px;">
             <p style="font-size: 11px; color: #B0ADA6; margin: 0;">
-              Murivest Realty &middot; 14th Floor, The Lofts, Riverside Drive, Westlands, Nairobi<br/>
+              Murivest Group Ltd &middot; 14th Floor, The Lofts, Riverside Drive, Parklands, Nairobi<br/>
               <a href="https://murivest.com" style="color: #8B7355; text-decoration: none;">murivest.com</a>
             </p>
           </div>
@@ -219,6 +219,6 @@ Murivest Capital Markets Team
     return { success: true, message: 'Lead submitted successfully' }
   } catch (err) {
     console.error('Broker lead submission error:', err)
-    return { success: false, message: 'Failed to send. Please try again or email capital@murivest.co.ke directly.' }
+    return { success: false, message: 'Failed to send. Please try again or email capital@murivest.com directly.' }
   }
 }

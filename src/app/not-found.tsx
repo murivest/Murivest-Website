@@ -1,137 +1,80 @@
-'use client';
-
 import Link from 'next/link';
-import { Home, ArrowLeft, Shield, FileX } from 'lucide-react';
-import { motion } from 'framer-motion';
+
+const LINKS = [
+  { label: 'Global Home', href: '/' },
+  { label: 'United States Advisory', href: '/usa' },
+  { label: 'Kenya Advisory', href: '/kenya' },
+  { label: 'United Kingdom', href: '/united-kingdom' },
+  { label: 'United Arab Emirates', href: '/united-arab-emirates' },
+  { label: 'Singapore', href: '/singapore' },
+  { label: 'Research', href: '/research' },
+  { label: 'Contact', href: '/contact' },
+];
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#2C2C2C] font-sans selection:bg-[#B8956B]/30 flex flex-col items-center px-6 overflow-hidden relative">
-      
-      {/* Background Architectural Element - Subtle elegance */}
-      <div className="absolute inset-0 opacity-30 pointer-events-none">
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-[#1B4332]/5 rounded-full blur-[120px]" />
-      </div>
-
-      {/* Decorative border frame */}
-      <div className="absolute inset-8 border border-[#E8E6E1] pointer-events-none hidden md:block" />
-      <div className="absolute inset-12 border border-[#E8E6E1]/50 pointer-events-none hidden lg:block" />
-
-      {/* Content Container */}
-      <div className="text-center max-w-2xl relative z-10 pt-32 pb-24 md:pt-48 md:pb-32 flex-grow flex flex-col justify-center">
-        
-        {/* The 404 Indicator */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
-          className="flex justify-center mb-8"
-        >
-          <div className="p-4 border border-[#B8956B]/30 bg-white/80 backdrop-blur-sm">
-            <FileX className="h-6 w-6 text-[#B8956B]" strokeWidth={1.5} />
-          </div>
-        </motion.div>
-
-        {/* Large Watermark */}
-        <div className="text-[10rem] md:text-[16rem] font-serif leading-none text-[#1B4332]/[0.03] absolute top-16 left-1/2 -translate-x-1/2 select-none pointer-events-none tracking-tighter">
-          404
+    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#17251D] px-6 py-24 text-white">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(201,168,124,0.16),transparent_65%)]"
+      />
+      <div className="relative z-10 mx-auto w-full max-w-3xl text-center">
+        <div className="mb-6 flex items-center justify-center gap-3">
+          <span className="h-px w-8 bg-[#C9A87C]" />
+          <p className="text-[10px] font-medium uppercase tracking-[0.35em] text-[#C9A87C]">
+            Error 404 · Page Not Found
+          </p>
+          <span className="h-px w-8 bg-[#C9A87C]" />
         </div>
 
-        <motion.p 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1, ease: [0.23, 1, 0.32, 1] }}
-          className="text-[#B8956B] uppercase tracking-[0.4em] text-[10px] font-medium mb-6"
-        >
-          Page Not Found
-        </motion.p>
+        <p className="font-serif text-[7rem] leading-none text-white/10 md:text-[11rem]">404</p>
 
-        <motion.h1 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2, ease: [0.23, 1, 0.32, 1] }}
-          className="text-4xl md:text-5xl lg:text-6xl font-serif mb-8 tracking-tight leading-[1.1] text-[#2C2C2C]"
-        >
-          This Page is <span className="italic text-[#1B4332] font-light">Unavailable</span>
-        </motion.h1>
+        <h1 className="mt-4 font-serif text-3xl leading-[1.15] text-[#F8F7F4] md:text-5xl">
+          This page is <em className="italic text-[#C9A87C]">no longer available.</em>
+        </h1>
+        <div className="mx-auto mt-6 h-px w-16 bg-[#C9A87C]/60" />
+        <p className="mx-auto mt-6 max-w-xl text-[14px] font-light leading-[1.9] text-white/70">
+          The page may have been moved, retired, or the address may be incomplete. Use the
+          directory below to reach the right Murivest desk, or contact our advisory team directly.
+        </p>
 
-        <motion.div 
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="h-[1px] w-24 bg-[#B8956B] mx-auto mb-10" 
-        />
-
-        <motion.p 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4, ease: [0.23, 1, 0.32, 1] }}
-          className="text-[#8B8680] font-light leading-[1.8] text-[15px] mb-12 max-w-md mx-auto"
-        >
-          The requested resource may have been relocated, removed, or requires 
-          <span className="text-[#1B4332] italic"> authenticated access</span>. 
-          Please return to the main collection or contact your portfolio advisor.
-        </motion.p>
-
-        {/* Institutional Actions */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5, ease: [0.23, 1, 0.32, 1] }}
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-        >
+        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Link
             href="/"
-            className="w-full sm:w-auto px-10 py-4 bg-[#1B4332] text-[#FAF9F6] text-[11px] tracking-[0.2em] uppercase font-medium hover:bg-[#2D5A45] transition-colors duration-500 flex items-center justify-center gap-3 group"
+            className="inline-flex items-center justify-center bg-[#F8F7F4] px-8 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[#0B3D2E] transition-colors duration-500 hover:bg-[#C9A87C]"
           >
-            <Home size={14} strokeWidth={1.5} className="group-hover:scale-110 transition-transform duration-300" />
             Return Home
           </Link>
-
           <Link
-            href="/properties"
-            className="w-full sm:w-auto px-10 py-4 border border-[#1B4332] text-[#1B4332] text-[11px] tracking-[0.2em] uppercase font-medium hover:bg-[#1B4332] hover:text-[#FAF9F6] transition-colors duration-500 flex items-center justify-center gap-3"
+            href="/contact"
+            className="inline-flex items-center justify-center border border-white/40 px-8 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[#F8F7F4] transition-colors duration-500 hover:border-[#C9A87C] hover:text-[#C9A87C]"
           >
-            <Shield size={14} strokeWidth={1.5} />
-            View Portfolio
+            Contact Advisory
           </Link>
-        </motion.div>
+        </div>
 
-        {/* Secondary Navigation */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-12"
-        >
-          <button
-            onClick={() => window.history.back()}
-            className="text-[10px] tracking-[0.2em] uppercase text-[#8B8680] hover:text-[#B8956B] transition-colors duration-300 flex items-center gap-2 mx-auto group"
-          >
-            <ArrowLeft size={14} strokeWidth={1.5} className="group-hover:-translate-x-1 transition-transform duration-300" />
-            Go Back
-          </button>
-        </motion.div>
+        <nav aria-label="Site directory" className="mt-14 border-t border-white/10 pt-8">
+          <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.35em] text-[#C9A87C]">
+            Site Directory
+          </p>
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+            {LINKS.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  className="text-[11px] uppercase tracking-[0.2em] text-white/60 transition-colors duration-300 hover:text-[#C9A87C]"
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-        {/* Footer Signature */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.7 }}
-          className="mt-24 pt-12 border-t border-[#E8E6E1]"
-        >
-          <div className="flex flex-col items-center gap-4">
-             <div className="flex items-center gap-3 opacity-60">
-                <div className="w-8 h-[1px] bg-[#B8956B]" />
-                <span className="text-[9px] tracking-[0.3em] uppercase text-[#8B8680]">Murivest</span>
-                <div className="w-8 h-[1px] bg-[#B8956B]" />
-             </div>
-             <p className="text-[10px] text-[#8B8680] uppercase tracking-[0.2em]">
-                Institutional Real Estate
-             </p>
-          </div>
-        </motion.div>
+        <p className="mt-12 text-[10px] uppercase tracking-[0.3em] text-white/35">
+          Murivest Group Ltd · Principal Intelligence in Institutional Real Estate
+        </p>
       </div>
-    </div>
+    </main>
   );
 }

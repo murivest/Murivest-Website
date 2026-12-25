@@ -123,11 +123,6 @@ html:has(.mvx-root) {
   outline-offset: 2px;
 }
 
-.mvx-root ::-webkit-scrollbar { width: 10px; height: 10px; }
-.mvx-root ::-webkit-scrollbar-track { background: rgba(33, 37, 33, 0.04); }
-.mvx-root ::-webkit-scrollbar-thumb { background: rgba(184, 149, 107, 0.45); border-radius: 9999px; }
-.mvx-root ::-webkit-scrollbar-thumb:hover { background: rgba(184, 149, 107, 0.7); }
-
 /* ————————————————————————————————————————————————
    RESPONSIVE FLUID SCALE
    Display sizes and rhythm scale continuously with the

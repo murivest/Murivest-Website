@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     siteName:    'Murivest',
   },
   alternates: {
-    canonical: 'https://murivest.com/uae-properties',
+    canonical: 'https://murivest.com/united-arab-emirates/listings',
   },
 };
 

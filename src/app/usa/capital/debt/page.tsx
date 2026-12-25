@@ -1,229 +1,329 @@
-﻿import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, Landmark, Scale, ShieldCheck, Gauge } from "lucide-react";
-import { Section, SectionHeading, Eyebrow } from "../../components/Section";
-import CTABanner from "../../components/CTABanner";
-import { SITE } from "../../lib/site";
+﻿import type { Metadata } from 'next';
+import EditorialPage, {
+  type EditorialFaq,
+  type EditorialSection,
+} from '../../components/EditorialPage';
+
+/* ─── SEO ─────────────────────────────────────────────────────── */
+const BASE = 'https://murivest.com';
+const PATH = '/usa/capital/debt';
+const URL = `${BASE}${PATH}`;
+const LAST_REVIEWED = '2026-11-21';
+
+const TITLE = 'Debt Financing & Structured Debt Sourcing | Murivest USA';
+const DESCRIPTION =
+  'Debt advisory and sourcing for US commercial real estate: senior, mezzanine, bridge, construction and agency debt placed through licensed lenders and mortgage professionals under written mandate — advisory-only, KYC/AML verified.';
 
 export const metadata: Metadata = {
-  title: "Debt Financing  -  U.S. Commercial Real Estate",
-  description:
-    "Debt financing for U.S. commercial real estate  -  senior, mezzanine, and structured debt placement matched to the asset, the business plan, and the sponsor's return profile.",
-  alternates: { canonical: `https://${SITE.domain}/usa/capital/debt` },
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: [
+    'commercial real estate debt financing',
+    'senior debt sourcing',
+    'mezzanine debt advisory',
+    'bridge financing commercial real estate',
+    'construction loan advisory',
+    'agency debt Fannie Freddie multifamily',
+    'debt placement advisory USA',
+    'Murivest debt financing',
+  ],
+  alternates: { canonical: URL },
   openGraph: {
-    title: "Debt Financing  -  U.S. Commercial Real Estate",
-    description:
-      "Senior, mezzanine, and structured debt placement for U.S. commercial real estate.",
-    url: `https://${SITE.domain}/usa/capital/debt`,
+    title: TITLE,
+    description: DESCRIPTION,
+    url: URL,
+    siteName: 'Murivest Group Ltd',
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
+  robots: {
+    index: true,
+    follow: true,
+    'max-snippet': -1,
+    'max-image-preview': 'large',
   },
 };
 
-const PRODUCTS = [
+/* ─── DATA ────────────────────────────────────────────────────── */
+const CRUMBS = [
+  { name: 'Home', path: '/' },
+  { name: 'United States', path: '/usa' },
+  { name: 'Capital', path: '/usa/capital' },
+  { name: 'Debt Financing', path: PATH },
+];
+
+const STATS = [
+  { value: 'Five Facilities', label: 'Senior · Mezz · Bridge · Construction · Agency' },
+  { value: 'Advisory-Only', label: 'No balance sheet · no product to favour' },
+  { value: 'Written Mandate', label: 'Scope, fees and reporting agreed first' },
+  { value: 'KYC/AML Verified', label: 'Every principal and source qualified' },
+];
+
+const SECTIONS: EditorialSection[] = [
   {
-    icon: Landmark,
-    title: "Senior Debt",
-    description:
-      "First-mortgage financing placed with balance-sheet lenders, debt funds, and agency sources  -  structured to the asset's cash flow and the sponsor's hold period.",
+    id: 'mandate',
+    eyebrow: 'The Debt Mandate',
+    title: 'Debt is a tool with many forms.',
+    titleEm: 'The asset decides which.',
+    variant: 'editorial',
+    paragraphs: [
+      'Debt is not a single product. A stabilised apartment community, a transitional value-add asset and a ground-up development each require a different instrument, a different lender and a different covenant package. Murivest advises sponsors and owners on which facility fits the business plan, then coordinates a competitive, confidential process across licensed lenders and mortgage professionals.',
+      'Our role is advisory and sourcing. We do not lend, carry a balance sheet or hold a proprietary book, so no recommendation is steered toward a product we must place. Every mandate begins with the underwriting: cash flow, downside case, hold period and exit assumptions are tested before leverage is sized.',
+      'Regulated debt placement and mortgage origination are performed by appropriately licensed lenders, mortgage professionals or broker-dealers alongside Murivest. We define the scope, prepare the institutional materials and manage the process from first indication to closing coordination.',
+    ],
+    atAGlance:
+      'A debt mandate typically delivers a financing memorandum, a lender universe matched to the asset, a managed competitive process, term-sheet comparison across pricing and covenants, and negotiation support through closing. All engagements are fee-based, subject to written scope, KYC/AML verification and confidentiality.',
   },
   {
-    icon: Scale,
-    title: "Mezzanine & Preferred",
-    description:
-      "Subordinate debt and preferred structures that augment proceeds and optimize the blended cost of capital without diluting common equity control.",
+    id: 'facilities',
+    eyebrow: 'Debt Facilities',
+    title: 'Five facilities across',
+    titleEm: 'the capital life cycle.',
+    intro:
+      'We source and advise across the principal debt instruments used in US commercial real estate, matching each to the phase of the asset and the objectives of the sponsor.',
+    variant: 'cards',
+    cards: [
+      {
+        tag: 'First Lien',
+        title: 'Senior Debt',
+        desc: 'First-mortgage financing from banks, life companies, debt funds and agency lenders, sized to stabilised cash flow, coverage tests and the sponsor’s hold period.',
+      },
+      {
+        tag: 'Agency',
+        title: 'Agency Debt',
+        desc: 'Fannie Mae, Freddie Mac and HUD executions for stabilised multifamily — long-term, non-recourse and competitive where the asset and sponsorship qualify.',
+      },
+      {
+        tag: 'Subordinate',
+        title: 'Mezzanine Debt',
+        desc: 'Subordinate financing secured by the ownership interest, raising leverage behind senior debt without diluting common equity control, subject to intercreditor terms.',
+      },
+      {
+        tag: 'Transitional',
+        title: 'Bridge Financing',
+        desc: 'Short-term facilities for acquisitions, lease-up and repositioning where the business plan, not current income, drives the underwriting and the exit.',
+      },
+      {
+        tag: 'Ground-Up',
+        title: 'Construction Debt',
+        desc: 'Construction and construction-to-permanent facilities with draw schedules, completion guaranties and budget controls calibrated to the development timeline.',
+      },
+      {
+        tag: 'Structured',
+        title: 'Structured Capital',
+        desc: 'Stretch senior, unitranche and hybrid structures where a conventional lender’s appetite does not fit the leverage target or the asset’s income profile.',
+      },
+    ],
   },
   {
-    icon: Gauge,
-    title: "Structured & Bridge",
-    description:
-      "Transitional and bridge facilities for value-add, repositioning, and construction  -  with terms calibrated to the execution timeline.",
+    id: 'instrument-fit',
+    eyebrow: 'Instrument Fit',
+    title: 'Match the facility',
+    titleEm: 'to the phase.',
+    intro:
+      'The right question is not which lender will lend the most, but which instrument leaves the business plan intact through the hold period.',
+    variant: 'table',
+    table: {
+      caption: 'Exhibit A · Indicative Facility Comparison',
+      sideNote: 'Illustrative framework · not advice',
+      columns: ['Facility', 'Typical use', 'Tenor', 'Underwriting focus', 'Relative cost'],
+      rows: [
+        ['Senior debt', 'Stabilised assets with predictable income', '5–10 years', 'DSCR, LTV, debt yield', 'Lowest'],
+        ['Agency debt', 'Stabilised multifamily, non-recourse', '7–30 years', 'Coverage, occupancy, sponsorship', 'Low'],
+        ['Bridge financing', 'Value-add, lease-up, repositioning', '1–3 years', 'Business plan, exit, interest reserve', 'Moderate'],
+        ['Construction debt', 'Ground-up development', '2–4 years', 'Budget, guaranties, presales or preleasing', 'Moderate to high'],
+        ['Mezzanine debt', 'Leverage above senior, gap capital', '2–5 years', 'LTV, intercreditor, cash management', 'Highest'],
+      ],
+      note: 'Indicative ranges and ordering only. Actual terms depend on the asset, sponsorship, market conditions and lender credit approval. This is not an offer, commitment or investment advice.',
+    },
   },
   {
-    icon: ShieldCheck,
-    title: "Independent Placement",
-    description:
-      "We run a competitive, confidential process across lenders we know  -  without a proprietary book compelling a single outlet.",
+    id: 'placement-discipline',
+    eyebrow: 'Placement Discipline',
+    title: 'A competitive process',
+    titleEm: 'protects the terms.',
+    variant: 'kv',
+    rows: [
+      {
+        k: 'Underwriting package',
+        v: 'A financing memorandum, cash-flow model and asset narrative prepared to institutional standards so lenders can credit-assess efficiently.',
+      },
+      {
+        k: 'Lender universe',
+        v: 'A shortlist matched to the asset profile, loan size, geography and risk appetite — not a generic distribution list.',
+      },
+      {
+        k: 'Term-sheet comparison',
+        v: 'Offers compared on rate, fees, proceeds, covenants, prepayment, recourse, reserves and flexibility, not headline pricing alone.',
+      },
+      {
+        k: 'Negotiation & closing',
+        v: 'Support through lender Q&A, diligence, documentation and closing coordination, with the sponsor’s counsel and advisers.',
+      },
+      {
+        k: 'Role clarity',
+        v: 'Murivest’s advisory role and any licensed lender’s, mortgage professional’s or broker-dealer’s role are documented in writing.',
+      },
+      {
+        k: 'No outcome guarantees',
+        v: 'We do not guarantee a loan, a rate, a proceeds level or a closing date. We commit to a disciplined process and candid advice.',
+      },
+    ],
+  },
+  {
+    id: 'boundaries',
+    eyebrow: 'Boundaries & Compliance',
+    title: 'What a debt mandate',
+    titleEm: 'does and does not do.',
+    variant: 'dark',
+    paragraphs: [
+      'We advise on structure and coordinate the process; we do not lend, fund or approve credit. Credit decisions rest entirely with licensed lenders and their committees, and terms can change with rates, asset performance and market conditions.',
+      'Nor do we advise on the tax treatment of debt, entity structuring, recourse or forgiveness. Those questions belong with the sponsor’s own tax and legal advisers, working alongside the lender’s documentation.',
+    ],
+    cards: [
+      {
+        title: 'Advisory-Only',
+        desc: 'No balance sheet, no lending, no proprietary product. The recommendation follows the asset and the business plan.',
+      },
+      {
+        title: 'Licensed Execution',
+        desc: 'Origination, placement and any securities activity are performed by appropriately licensed US professionals.',
+      },
+      {
+        title: 'No Return Guarantees',
+        desc: 'No loan commitment, rate, leverage or outcome is promised. Credit approval and closing are the lender’s decision.',
+      },
+    ],
+    quote:
+      'The cheapest loan is rarely the one that survives the downside case. Structure for the plan, not the headline.',
+  },
+  {
+    id: '',
+    eyebrow: 'Engage Murivest',
+    title: 'Place your debt on the right terms.',
+    variant: 'cta',
+    ctaTitle: 'Structure the debt before',
+    ctaEm: 'the lender prices it.',
+    ctaLabel: 'Discuss Debt Financing',
+    ctaHref: '/usa/contact',
   },
 ];
 
-export default function DebtPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "Debt Financing",
-    serviceType: "Debt placement and structuring",
-    provider: {
-      "@type": "Organization",
-      name: SITE.name,
-      url: `https://${SITE.domain}/usa`,
+const FAQS: EditorialFaq[] = [
+  {
+    question: 'What debt facilities does Murivest advise on?',
+    answer:
+      'Senior debt, agency debt, mezzanine debt, bridge financing, construction debt and structured capital such as stretch senior or unitranche. The facility is matched to the asset’s phase, cash flow, business plan and the sponsor’s leverage target.',
+  },
+  {
+    question: 'Does Murivest lend its own capital?',
+    answer:
+      'No. Murivest does not lend, invest or carry proprietary positions. It advises on structure and coordinates with licensed lenders, mortgage professionals or broker-dealers, which keeps the advice independent of any product.',
+  },
+  {
+    question: 'Is Murivest a mortgage broker or lender?',
+    answer:
+      'No. Murivest is not a lender, mortgage broker or licensed US real estate broker. Where placement or origination is required, appropriately licensed professionals perform the regulated function alongside Murivest and are identified in the written scope.',
+  },
+  {
+    question: 'Which lenders do you approach for agency debt?',
+    answer:
+      'For stabilised multifamily, agency executions are typically arranged through licensed lender correspondents or mortgage professionals working with Fannie Mae, Freddie Mac or HUD programmes. Eligibility depends on the asset, occupancy, sponsorship and loan size.',
+  },
+  {
+    question: 'What is the difference between bridge and construction debt?',
+    answer:
+      'Bridge financing is usually short-term debt for an existing asset undergoing lease-up, renovation or repositioning, repaid from stabilisation or sale. Construction debt funds ground-up development through controlled draws and is underwritten on budget, timeline, guaranties and completion risk.',
+  },
+  {
+    question: 'How does the debt placement process work?',
+    answer:
+      'We prepare the financing memorandum and model, shortlist matched lenders, run a confidential competitive process, compare term sheets across pricing and covenants, and support negotiation and closing coordination with the sponsor’s counsel.',
+  },
+  {
+    question: 'How is a debt mandate priced?',
+    answer:
+      'Fees are agreed in writing before work begins, typically a fixed fee, retainer or success-based basis depending on scope and complexity. Any placement fee payable to licensed professionals is disclosed and documented separately.',
+  },
+  {
+    question: 'What information is needed to begin?',
+    answer:
+      'Typically the asset summary, rent roll, operating statements, capital plan, loan or entity documents, financing requirement and exit assumptions. KYC/AML verification is completed on all principals before engagement, and confidentiality is governed by written agreement.',
+  },
+];
+
+const RELATED = [
+  { label: 'All Capital Services', href: '/usa/capital' },
+  { label: 'Equity Financing', href: '/usa/capital/equity' },
+  { label: 'Recapitalization', href: '/usa/capital/recapitalization' },
+  { label: 'Capital Advisory', href: '/usa/capital/capital-advisory' },
+  { label: 'Capital Introduction', href: '/usa/capital/capital-introduction' },
+];
+
+const NOTICE =
+  'This page is general information and is not tax, legal, accounting or investment advice. Murivest provides mandate-based commercial real estate advisory and sourcing, working alongside the investor’s own advisers and licensed US professionals. Murivest is not a lender, mortgage broker, securities broker-dealer or licensed US real estate broker, and does not lend or invest its own capital. Indicative terms and tables are illustrative only; no loan, rate, proceeds or outcome is guaranteed. All engagements are subject to written scope, KYC/AML verification and confidentiality.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${URL}#webpage`,
+      url: URL,
+      name: TITLE,
+      description: DESCRIPTION,
+      inLanguage: 'en-US',
+      dateModified: LAST_REVIEWED,
+      isPartOf: { '@id': `${BASE}/#website` },
+      breadcrumb: { '@id': `${URL}#breadcrumb` },
     },
-    areaServed: "US",
-    description:
-      "Senior, mezzanine, and structured debt placement for U.S. commercial real estate, matched to the asset and the sponsor's return profile.",
-  };
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${URL}#breadcrumb`,
+      itemListElement: CRUMBS.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: `${BASE}${c.path === '/' ? '' : c.path}`,
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${URL}#faq`,
+      mainEntity: FAQS.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    },
+  ],
+};
 
+export default function DebtPage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-
-      <section className="relative overflow-hidden bg-[#1B4332] py-24">
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-navy-950 via-ink-950 to-ink-900" />
-        </div>
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <Eyebrow className="text-gold-400">
-              Capital  |  Debt
-            </Eyebrow>
-            <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight text-white sm:text-5xl text-balance">
-              Debt financing placed on the terms the asset  -  not the lender  -  deserves
-            </h1>
-            <p className="mt-6 text-lg leading-relaxed text-white">
-              Murivest places senior, mezzanine, and structured debt for U.S.
-              commercial real estate  -  matched to the asset, the business plan, and
-              the sponsor's return profile. We run a competitive, confidential
-              process across the lender universe so the terms reflect the
-              opportunity, not a single outlet's appetite.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/usa/contact"
-                className="group flex items-center justify-center gap-2 rounded-lg bg-gold-400 px-6 py-3 text-sm font-semibold text-[#0F2E22] transition-all hover:bg-[#C9A87C]"
-              >
-                Discuss Debt Financing
-                <ArrowRight
-                  size={16}
-                  className="transition-transform group-hover:translate-x-0.5"
-                />
-              </Link>
-              <Link
-                href="/usa/capital"
-                className="flex items-center justify-center rounded-lg border border-[#C9A87C] px-6 py-3 text-sm font-semibold text-white transition-all hover:border-ink-400 hover:bg-[#2D5A45]"
-              >
-                All Capital Services
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <Section className="py-20">
-        <SectionHeading
-          eyebrow="Debt Products"
-          title="The right facility for the right phase"
-          description="Debt is a tool with many forms. We match the instrument  -  senior, mezzanine, bridge, or structured  -  to where the asset is in its lifecycle and what the business plan requires."
-        />
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {PRODUCTS.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-xl border border-[#E8E6E1] bg-white p-6"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#1B4332] text-gold-400">
-                <item.icon size={22} />
-              </div>
-              <h3 className="mt-4 font-serif text-lg font-semibold text-[#2C2C2C]">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#8B8680]">
-                {item.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section className="py-20 bg-[#FAF9F6]">
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div>
-            <Eyebrow>Placement Discipline</Eyebrow>
-            <h2 className="mt-3 font-serif text-3xl font-semibold leading-tight text-[#2C2C2C] sm:text-4xl">
-              A competitive process protects the terms
-            </h2>
-            <p className="mt-6 text-lg leading-relaxed text-[#8B8680]">
-              The cost and flexibility of debt are determined by the process that
-              produces them. We run a structured, confidential lender process  - 
-              qualifying the asset story, preparing institutional materials, and
-              managing competing term sheets so the sponsor captures the best
-              available execution rather than the first offered.
-            </p>
-            <p className="mt-4 text-lg leading-relaxed text-[#8B8680]">
-              We also advise on the debt versus equity split as part of the overall
-              capital structure, ensuring the leverage supports  -  rather than
-              constrains  -  the business plan.
-            </p>
-          </div>
-          <div className="rounded-xl border border-[#E8E6E1] bg-white p-8">
-            <h3 className="font-serif text-xl font-semibold text-[#2C2C2C]">
-              What we manage in a debt placement
-            </h3>
-            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[#8B8680]">
-              <li className="flex gap-3">
-                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400" />
-                Lender universe selection matched to the asset profile.
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400" />
-                Institutional underwriting package and model.
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400" />
-                Term sheet comparison across rate, covenants, and flexibility.
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400" />
-                Negotiation and closing coordination.
-              </li>
-            </ul>
-            <Link
-              href="/usa/capital/capital-advisory"
-              className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#B8956B] transition-colors hover:text-[#C9A87C]"
-            >
-              Optimize the full stack
-              <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </Section>
-
-      <Section className="py-20">
-        <SectionHeading
-          eyebrow="Adjacent Services"
-          title="Debt within the capital stack"
-          description="Debt is typically paired with equity and structuring advice to complete the capitalization."
-        />
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {[
-            { label: "Equity Financing", href: "/usa/capital/equity" },
-            { label: "Capital Advisory", href: "/usa/capital/capital-advisory" },
-            { label: "Recapitalization", href: "/usa/capital/recapitalization" },
-          ].map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="group flex items-center justify-between rounded-xl border border-[#E8E6E1] bg-white p-5 transition-all hover:border-[#B8956B] hover:shadow-md"
-            >
-              <span className="font-serif text-lg font-semibold text-[#2C2C2C] group-hover:text-[#B8956B] transition-colors">
-                {item.label}
-              </span>
-              <ArrowRight
-                size={18}
-                className="text-[#FAF9F6] transition-all group-hover:translate-x-1 group-hover:text-[#C9A87C]"
-              />
-            </Link>
-          ))}
-        </div>
-      </Section>
-
-      <CTABanner
-        title="Place your debt on the right terms"
-        description="If you are financing an acquisition, development, or recapitalization, we will run a competitive process across the lender universe."
-        primaryLabel="Discuss Debt Financing"
-        secondaryLabel="Explore Equity Financing"
-        secondaryHref="/usa/capital/equity"
-      />
-    </>
+    <EditorialPage
+      eyebrow="Capital · Debt Financing"
+      title="Debt on the terms"
+      titleEm="the asset deserves."
+      description="Murivest advises on and sources senior, mezzanine, bridge, construction and agency debt for US commercial real estate — a confidential, competitive process matched to the asset, the business plan and the sponsor’s return profile, coordinated with licensed lenders and mortgage professionals."
+      crumbs={CRUMBS}
+      stats={STATS}
+      sections={SECTIONS}
+      faqs={FAQS}
+      faqsIntro="Direct answers on facilities, process, licensing and what a debt mandate does and does not cover."
+      related={RELATED}
+      notice={NOTICE}
+      reviewed={LAST_REVIEWED}
+      closingTitle="Place your debt"
+      closingEm="on the right terms."
+      closingDescription="Tell us the asset, the business plan and the financing requirement. We will set out the facility fit, the lender universe and a written scope before any work begins."
+      primaryLabel="Discuss Debt Financing"
+      primaryHref="/usa/contact"
+      secondaryLabel="Explore Equity Financing"
+      secondaryHref="/usa/capital/equity"
+      jsonLd={jsonLd}
+      midCtaAfter={-1}
+    />
   );
 }

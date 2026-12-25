@@ -1,28 +1,35 @@
 'use client';
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   MURIVEST GROUP — GLOBAL CONTACT SECTION (fully revised)
+   MURIVEST GROUP — GLOBAL / COUNTRY CONTACT FORM
 
-   Design system: aligned 1:1 with the revised USA homepage / Advisory hub /
-   shared components (CEOInstitutionalProfile).
-   Fonts:   Cinzel is NOT used here — reserved for page heroes that load it via
-            next/font at page level. Headings set in The Seasons (self-hosted
-            @font-face with serif fallback), body copy in Times New Roman,
-            labels/chrome in Jost with a system fallback stack.
-   Palette: ivory #F8F7F4 · white form card · border #E5E2DC · ink #2C2C2C ·
-            muted #5A5A5A · bronze #8B7355 · gold #C9A87C · deep green #0B3D2E.
-   Motion:  framer-motion removed. CSS-only reveals; the submission success
-            state animates via a keyframes class.
-   Functional logic preserved VERBATIM from the previous revision:
-            country selector (validated FK), investment range + property type,
-            honeypot anti-spam, server-authoritative page_url, marketing
-            consent separate from the enquiry, inquiry reference number display.
+   One shared inquiry component for every /contact page (global + country desks).
+   - Country of Residence selector (all countries) + Country / Market of Interest.
+   - The form auto-selects the country from the current site hostname / route
+     (e.g. /usa -> United States, murivest.co.ke/contact -> Kenya,
+     /singapore -> Singapore, murivest.ae -> UAE, murivest.co.uk -> UK) and
+     still lets the visitor change the selection.
+   - Every submission posts to the same /api/contact endpoint and the same
+     contact_inquiries table / submit_inquiry RPC.
 ─────────────────────────────────────────────────────────────────────────────── */
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle } from 'lucide-react';
+import {
+  COUNTRIES,
+  DESK_COUNTRIES,
+  detectDefaultCountry,
+  getCountryName,
+  isDeskCountryCode,
+  normalizeCountryCode,
+} from '@/lib/countries';
 
-/* ─── COMPONENT CSS (self-contained, safe to duplicate) ───────── */
+interface ContactProps {
+  /** Site/route country code (KE, US, GB, AE, SG, NG). Falls back to detection. */
+  defaultCountry?: string;
+}
+
 const COMPONENT_CSS = `
 @font-face {
   font-family: 'The Seasons';
@@ -56,12 +63,15 @@ const COMPONENT_CSS = `
   .mr-fade-up, .mr-pop-in { animation: none; }
 }`;
 
-const COUNTRIES = [
-  { code: 'KE', name: 'Kenya' },
-  { code: 'GB', name: 'United Kingdom' },
-  { code: 'US', name: 'United States' },
-  { code: 'AE', name: 'United Arab Emirates' },
-  { code: 'NG', name: 'Nigeria' },
+const INQUIRY_TYPES = [
+  'General inquiry',
+  'Investment / acquisition',
+  'Selling / disposal',
+  'Leasing / property management',
+  'Research request',
+  'Media / press',
+  'Careers',
+  'Other',
 ] as const;
 
 const INVESTMENT_RANGES = [
@@ -70,6 +80,7 @@ const INVESTMENT_RANGES = [
   '$150,000 – $500,000',
   '$500,000 – $1,000,000',
   'Over $1,000,000',
+  'Not applicable — general inquiry',
 ] as const;
 
 const PROPERTY_TYPES = [
@@ -78,6 +89,7 @@ const PROPERTY_TYPES = [
   'Land / Development',
   'Mixed-Use',
   'Not sure — seeking guidance',
+  'Not applicable — general inquiry',
 ] as const;
 
 const inputClass =
@@ -88,13 +100,19 @@ const labelClass = 'block text-[11px] tracking-[0.2em] uppercase text-[#5A5A5A] 
 const FOCUS =
   'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B7355] focus-visible:ring-offset-2';
 
-const Contact = () => {
+const Contact = ({ defaultCountry }: ContactProps) => {
+  const pathname = usePathname();
+  const userChangedCountry = useRef(false);
+  const initialCountry = normalizeCountryCode(defaultCountry, 'KE');
+
   const [submitted, setSubmitted] = useState(false);
   const [reference, setReference] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [formData, setFormData] = useState({
-    country: 'KE',
+    subject: 'General inquiry',
+    country: initialCountry, // market / desk of interest
+    country_of_residence: initialCountry,
     name: '',
     email: '',
     phone: '',
@@ -105,6 +123,25 @@ const Contact = () => {
     marketing_consent: false,
     website: '', // honeypot — invisible to humans, bots fill it
   });
+
+  // Auto-select the country from the page/site unless the visitor has already
+  // chosen one manually. Explicit page props win; otherwise hostname/path is
+  // used (covers murivest.co.ke/contact, /usa, /singapore, murivest.ae, etc.).
+  useEffect(() => {
+    if (userChangedCountry.current) return;
+    const detected = defaultCountry && isDeskCountryCode(defaultCountry)
+      ? normalizeCountryCode(defaultCountry, 'KE')
+      : detectDefaultCountry({
+          host: typeof window !== 'undefined' ? window.location.hostname : '',
+          pathname,
+          fallback: 'KE',
+        });
+    setFormData((prev) =>
+      prev.country === detected && prev.country_of_residence === detected
+        ? prev
+        : { ...prev, country: detected, country_of_residence: detected }
+    );
+  }, [defaultCountry, pathname]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -144,6 +181,9 @@ const Contact = () => {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     const { name, value, type } = e.target;
+    if (name === 'country' || name === 'country_of_residence') {
+      userChangedCountry.current = true;
+    }
     setFormData((prev) => ({
       ...prev,
       [name]: type === 'checkbox' ? (e.target as HTMLInputElement).checked : value,
@@ -176,8 +216,9 @@ const Contact = () => {
             <div className="mb-8 h-px w-16 bg-[#E5E2DC]" aria-hidden="true" />
 
             <p className="tnr mb-12 text-[14px] leading-[1.85] text-[#5A5A5A]">
-              We welcome inquiries from qualified investors and institutional allocators.
-              All communications are handled with the strictest confidentiality.
+              We welcome general inquiries, investment inquiries and institutional mandates from
+              clients in every market. All communications are handled with the strictest
+              confidentiality.
             </p>
 
             <div className="space-y-8">
@@ -186,7 +227,7 @@ const Contact = () => {
                 <div>
                   <p className="mb-2 text-[12px] tracking-[0.15em] uppercase text-[#5A5A5A]">Nairobi Office</p>
                   <p className="tnr text-[14px] leading-[1.8] text-[#2C2C2C]">
-                    1st Floor, Diamond Plaza<br />4th Avenue Parklands<br />Nairobi, Kenya
+                    14th Floor, The Lofts<br />Riverside Drive, Parklands<br />Nairobi, Kenya
                   </p>
                 </div>
               </div>
@@ -215,7 +256,7 @@ const Contact = () => {
                 <Mail className="mt-0.5 h-5 w-5 text-[#8B7355]" strokeWidth={1} aria-hidden="true" />
                 <div>
                   <p className="mb-2 text-[12px] tracking-[0.15em] uppercase text-[#5A5A5A]">Email</p>
-                  <p className="tnr text-[14px] text-[#2C2C2C]">office@murivest.com</p>
+                  <p className="tnr text-[14px] text-[#2C2C2C]">capital@murivest.com</p>
                 </div>
               </div>
 
@@ -239,7 +280,8 @@ const Contact = () => {
                   <CheckCircle className="mx-auto mb-6 h-16 w-16 text-[#8B7355]" strokeWidth={1} aria-hidden="true" />
                   <h3 className="seasons mb-4 text-2xl text-[#2C2C2C]">Thank You</h3>
                   <p className="tnr mb-4 text-[14px] leading-[1.85] text-[#5A5A5A]">
-                    Your inquiry has been received. A senior advisor will contact you within 48 hours.
+                    Your inquiry has been received by our {getCountryName(formData.country)} desk.
+                    A senior advisor will contact you within 48 hours.
                   </p>
                   {reference && (
                     <p className="text-[13px] tracking-[0.15em] uppercase text-[#8B7355]">
@@ -249,24 +291,65 @@ const Contact = () => {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
-                  {/* Country — the key field: drives reference number, routing,
-                      currency and country-specific confirmation messaging */}
+                  {/* Inquiry type — defaults to General inquiry so every country
+                      site can receive ordinary non-investment questions too. */}
                   <div>
-                    <label htmlFor="country" className={labelClass}>
-                      Country of Interest *
+                    <label htmlFor="subject" className={labelClass}>
+                      Inquiry Type *
                     </label>
                     <select
-                      id="country"
-                      name="country"
+                      id="subject"
+                      name="subject"
                       required
-                      value={formData.country}
+                      value={formData.subject}
                       onChange={handleChange}
                       className={inputClass}
                     >
-                      {COUNTRIES.map((c) => (
-                        <option key={c.code} value={c.code}>{c.name}</option>
+                      {INQUIRY_TYPES.map((type) => (
+                        <option key={type} value={type}>{type}</option>
                       ))}
                     </select>
+                  </div>
+
+                  <div className="grid gap-6 md:grid-cols-2">
+                    {/* Country of residence — visitor's own location. */}
+                    <div>
+                      <label htmlFor="country_of_residence" className={labelClass}>
+                        Country of Residence *
+                      </label>
+                      <select
+                        id="country_of_residence"
+                        name="country_of_residence"
+                        required
+                        value={formData.country_of_residence}
+                        onChange={handleChange}
+                        className={inputClass}
+                      >
+                        {COUNTRIES.map((c) => (
+                          <option key={c.code} value={c.code}>{c.name}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {/* Market / desk the visitor wants to speak with. It defaults
+                        to the current country site but remains changeable. */}
+                    <div>
+                      <label htmlFor="country" className={labelClass}>
+                        Country / Market of Interest *
+                      </label>
+                      <select
+                        id="country"
+                        name="country"
+                        required
+                        value={formData.country}
+                        onChange={handleChange}
+                        className={inputClass}
+                      >
+                        {DESK_COUNTRIES.map((c) => (
+                          <option key={c.code} value={c.code}>{c.name}</option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
 
                   <div className="grid gap-6 md:grid-cols-2">
@@ -294,7 +377,7 @@ const Contact = () => {
                       <input
                         id="phone" type="tel" name="phone"
                         value={formData.phone} onChange={handleChange}
-                        className={inputClass} placeholder="+254 700 000 000" maxLength={40}
+                        className={inputClass} placeholder="+254 7XX XXX XXX" maxLength={40}
                       />
                     </div>
                     <div>
@@ -315,7 +398,7 @@ const Contact = () => {
                         value={formData.investment_range} onChange={handleChange}
                         className={inputClass}
                       >
-                        <option value="">Select a range</option>
+                        <option value="">Select a range (optional)</option>
                         {INVESTMENT_RANGES.map((r) => (
                           <option key={r} value={r}>{r}</option>
                         ))}
@@ -328,7 +411,7 @@ const Contact = () => {
                         value={formData.property_type} onChange={handleChange}
                         className={inputClass}
                       >
-                        <option value="">Select a type</option>
+                        <option value="">Select a type (optional)</option>
                         {PROPERTY_TYPES.map((t) => (
                           <option key={t} value={t}>{t}</option>
                         ))}

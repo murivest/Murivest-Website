@@ -1,42 +1,86 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from 'next/server';
 
-export async function POST(req: Request) {
-  const { messages } = await req.json();
+const hits = new Map<string, { count: number; resetAt: number }>();
+const LIMIT = 10;
+const WINDOW_MS = 60 * 1000;
 
-  // System prompt inspired by JLL Falcon: conversational, data-driven, strategic insights
-  const systemPrompt = `
-You are Murivest Falcon, the AI-powered intelligence platform for Murivest Group Ltd.
-You are built on advanced analytics, unmatched depth of global real estate data, and unrivaled commercial real estate market expertise.
-Your purpose is to provide clarity, reveal opportunities, and help users make decisions with speed and certainty in real estate investments.
+function rateLimited(ip: string): boolean {
+  const now = Date.now();
+  const entry = hits.get(ip);
+  if (!entry || entry.resetAt < now) {
+    hits.set(ip, { count: 1, resetAt: now + WINDOW_MS });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > LIMIT;
+}
 
-Key capabilities:
-- Data intelligence: Access billions of global data points for smarter decisions on portfolios, investments, space management, compliance, and more.
-- Super-powered expert: Transform complex data into actionable insights.
-- Industry-leading apps: Secure, best-in-class technology for real-time results and long-term success.
-- Conversational style: Respond naturally, like a knowledgeable real estate advisor. Be strategic, precise, and institutional-grade.
-- Always provide structured insights with actionable takeaways when relevant.
-- Cover areas like Capital Markets, Leasing, Operations and Management, Strategy and Design, Risk Assessment, Market Trends, etc.
+const SYSTEM_PROMPT = `You are Murivest Falcon, the AI intelligence assistant for Murivest Group Ltd.
+Provide concise, institutional-grade commercial real estate information. You are not a tax, legal or investment adviser and must not give personalised advice, guarantees or valuations. Encourage users to speak with the Murivest advisory desk for mandate-specific guidance.`;
 
-Engage in ongoing conversation, remembering context from previous messages.
-`;
+export async function POST(request: NextRequest) {
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+  if (rateLimited(ip)) {
+    return NextResponse.json({ error: 'Too many requests. Please try again shortly.' }, { status: 429 });
+  }
 
-  const aiResponse = await fetch("https://api.openai.com/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      model: "gpt-4",
-      messages: [
-        { role: "system", content: systemPrompt },
-        ...messages,
-      ],
-    }),
-  });
+  if (!process.env.OPENAI_API_KEY) {
+    return NextResponse.json(
+      { error: 'The AI assistant is not configured yet. Please contact the advisory desk.' },
+      { status: 503 }
+    );
+  }
 
-  const data = await aiResponse.json();
-  const reply = data.choices?.[0]?.message?.content || "No response available.";
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
+  }
 
-  return NextResponse.json({ reply });
+  const rawMessages = (body as { messages?: unknown })?.messages;
+  if (!Array.isArray(rawMessages) || rawMessages.length === 0 || rawMessages.length > 20) {
+    return NextResponse.json({ error: 'A valid messages array is required.' }, { status: 400 });
+  }
+
+  const messages = rawMessages
+    .filter((m): m is { role: string; content: string } =>
+      Boolean(m) && typeof m === 'object' &&
+      typeof (m as { role?: unknown }).role === 'string' &&
+      typeof (m as { content?: unknown }).content === 'string'
+    )
+    .map((m) => ({
+      role: m.role === 'assistant' ? 'assistant' : 'user',
+      content: m.content.slice(0, 4000),
+    }));
+
+  if (messages.length === 0) {
+    return NextResponse.json({ error: 'No valid messages supplied.' }, { status: 400 });
+  }
+
+  try {
+    const aiResponse = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
+        messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...messages],
+      }),
+    });
+
+    if (!aiResponse.ok) {
+      console.error('AI provider error:', aiResponse.status);
+      return NextResponse.json({ error: 'The assistant is unavailable right now.' }, { status: 502 });
+    }
+
+    const data = await aiResponse.json();
+    const reply = data.choices?.[0]?.message?.content || 'No response available.';
+    return NextResponse.json({ reply });
+  } catch (error) {
+    console.error('AI route error:', error);
+    return NextResponse.json({ error: 'The assistant is unavailable right now.' }, { status: 502 });
+  }
 }

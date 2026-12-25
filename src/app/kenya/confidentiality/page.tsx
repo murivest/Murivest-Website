@@ -598,7 +598,7 @@ export default function NDAPage() {
       </div>
 
       <footer className="nda-footer">
-        <span>© {new Date().getFullYear()} Murivest Realty Ltd · Nairobi, Kenya</span>
+        <span>© {new Date().getFullYear()} Murivest Group Ltd · Nairobi, Kenya</span>
         <span>Governed by the Laws of Kenya</span>
         <Link href="/kenya/confidentiality" className="nda-footer-link">
           Confidentiality Policy

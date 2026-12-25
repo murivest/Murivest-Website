@@ -30,7 +30,7 @@ const sitemapSections = [
       { href: "/kenya/process", label: "Investment Process", description: "How we identify and manage investments" },
       { href: "/kenya/market", label: "Market Intelligence", description: "Kenya real estate market analysis" },
       { href: "/leadership", label: "Executive Leadership", description: "Meet our investment team" },
-      { href: "/calculator", label: "Investment Calculator", description: "Calculate potential returns" }
+      { href: "/tools", label: "Investment Calculator", description: "Calculate potential returns" }
     ]
   },
   {
@@ -47,7 +47,7 @@ const sitemapSections = [
 const quickLinks = [
   { href: "/properties", label: "Browse Properties", icon: Building },
   { href: "/research", label: "Latest Insights", icon: FileText },
-  { href: "/calculator", label: "ROI Calculator", icon: Calculator },
+  { href: "/tools", label: "ROI Calculator", icon: Calculator },
   { href: "/contact", label: "Schedule Consultation", icon: Phone }
 ]
 
@@ -145,8 +145,8 @@ export default function SitemapPage() {
               <div className="bg-white p-4 rounded-xl shadow-sm border border-amber-100 mb-4">
                 <Mail className="h-8 w-8 text-amber-600 mx-auto mb-2" />
                 <h4 className="font-serif font-medium text-gray-900 mb-1">Email Us</h4>
-                <Link href="mailto:info@murivest.co.ke" className="text-amber-600 hover:text-amber-700 font-serif">
-                  info@murivest.co.ke
+                <Link href="mailto:capital@murivest.com" className="text-amber-600 hover:text-amber-700 font-serif">
+                  capital@murivest.com
                 </Link>
               </div>
             </div>
@@ -167,16 +167,16 @@ export default function SitemapPage() {
         {/* SEO Footer */}
         <div className="mt-12 text-center">
           <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-600">
-            <Link href="/privacy-policy" className="hover:text-amber-600 transition-colors">
+            <Link href="/privacy" className="hover:text-amber-600 transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/terms-of-service" className="hover:text-amber-600 transition-colors">
+            <Link href="/terms" className="hover:text-amber-600 transition-colors">
               Terms of Service
             </Link>
-            <Link href="/investment-disclaimer" className="hover:text-amber-600 transition-colors">
+            <Link href="/compliance" className="hover:text-amber-600 transition-colors">
               Investment Disclaimer
             </Link>
-            <Link href="/sitemap.xml" className="hover:text-amber-600 transition-colors">
+            <Link href="/sitemap" className="hover:text-amber-600 transition-colors">
               XML Sitemap
             </Link>
           </div>

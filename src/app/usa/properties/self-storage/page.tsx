@@ -1,210 +1,353 @@
-﻿import type { Metadata } from "next";
-import Link from "next/link";
-import {
-  ArrowRight,
-  WarehouseIcon,
-  TrendingUp,
-  Users,
-  ShieldCheck,
-  MapPin,
-} from "lucide-react";
-import { Section, SectionHeading, Eyebrow } from "../../components/Section";
-import CTABanner from "../../components/CTABanner";
-import { SITE } from "../../lib/site";
+﻿import type { Metadata } from 'next';
+import EditorialPage, {
+  type EditorialFaq,
+  type EditorialSection,
+  type EditorialStat,
+} from '../../components/EditorialPage';
+
+const BASE = 'https://murivest.com';
+const PATH = '/usa/properties/self-storage';
+const URL = `${BASE}${PATH}`;
+const LAST_REVIEWED = '2026-11-21';
+
+const TITLE = 'US Self-Storage Real Estate Advisory | Murivest';
+const DESCRIPTION =
+  'Mandate-only advisory on US self-storage real estate — climate-controlled and drive-up facilities. Underwritten on recurring month-to-month income, operator performance, submarket supply and expense control.';
 
 export const metadata: Metadata = {
-  title: "Self-Storage Real Estate — USA CRE Advisory",
-  description:
-    "Murivest Group's U.S. self-storage real estate advisory — investment sales for climate-controlled and drive-up facilities in dense urban and suburban markets.",
-  alternates: { canonical: `https://${SITE.domain}/usa/properties/self-storage` },
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: [
+    'self storage real estate advisory',
+    'self storage investment USA',
+    'climate controlled storage investment',
+    'self storage investment sales',
+    'self storage underwriting',
+    'storage facility operator selection',
+    'self storage 1031 exchange',
+    'US self storage CRE',
+    'Murivest USA',
+    'Murivest Group Ltd',
+  ],
+  alternates: { canonical: URL },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: URL,
+    siteName: 'Murivest Group Ltd',
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
+  robots: {
+    index: true,
+    follow: true,
+    'max-snippet': -1,
+    'max-image-preview': 'large',
+  },
 };
 
-const MARKET_CONTEXT =
-  "U.S. self-storage has emerged as a resilient commercial real estate sector, supported by lifecycle transitions — moving, downsizing, student enrollment, and business storage demand. Climate-controlled and drive-up facilities in dense urban and suburban markets have demonstrated strong occupancy and rent growth through multiple economic cycles. Murivest advises on the acquisition and disposition of self-storage assets across the U.S., with attention to market penetration, operating metrics, and supply constraints.";
-
-const KEY_DRIVERS = [
-  "Lifecycle demand drivers: moving, downsizing, student enrollment",
-  "Business storage growth from e-commerce and small business",
-  "Climate-controlled facility premium in dense markets",
-  "Resilience through economic cycles relative to other CRE sectors",
-  "Limited new supply in supply-constrained urban markets",
+const CRUMBS = [
+  { name: 'Home', path: '/' },
+  { name: 'United States', path: '/usa' },
+  { name: 'Properties', path: '/usa/properties' },
+  { name: 'Self-Storage', path: PATH },
 ];
 
-const ADVISORY_SCOPE = [
-  "Self-storage facility dispositions and acquisitions",
-  "Portfolio transactions across multiple markets",
-  "Market feasibility and competitive analysis support",
-  "Capital markets advisory for self-storage financing",
-  "Self-storage REIT and private investor representation",
+const STATS: EditorialStat[] = [
+  { value: 'Month-to-Month', label: 'Short lease terms reprice quickly' },
+  { value: 'Operator-Led', label: 'Management and third-party platforms drive income' },
+  { value: 'Need-Based', label: 'Life-event demand is relatively resilient' },
+  { value: 'Adviser-Led', label: 'Operating, environmental and tax diligence coordinated' },
 ];
 
-const RELATED_MARKETS = [
-  { name: "California", href: "/usa/markets/california" },
-  { name: "Texas", href: "/usa/markets/texas" },
-  { name: "Florida", href: "/usa/markets/florida" },
-  { name: "New York", href: "/usa/markets/new-york" },
-  { name: "Colorado", href: "/usa/markets/colorado" },
+const SECTIONS: EditorialSection[] = [
+  {
+    id: 'market-context',
+    eyebrow: 'Market Context',
+    title: 'Self-storage is an operating business with',
+    titleEm: 'real-estate economics.',
+    intro:
+      'Short lease terms allow rapid repricing, but they also make income sensitive to competition, marketing and operator execution.',
+    variant: 'editorial',
+    paragraphs: [
+      'US self-storage is a mature, institutionalised sector with a long record of resilient demand through economic cycles. Household moves, downsizing, life transitions, small-business inventory and temporary storage needs create recurring demand for space. Climate-controlled and drive-up formats serve different customer segments, and urban infill sites with limited land compete with suburban surface facilities.',
+      'Income is priced month-to-month, so operators can adjust rents quickly when demand is strong and supply is constrained. The same flexibility works in reverse when new supply opens nearby: occupancy and street rates can fall, marketing spend rises, and performance depends heavily on operator capability. Third-party management platforms, brand systems and revenue management tools can materially affect results.',
+      'Murivest advises on acquisitions and dispositions of climate-controlled and drive-up storage facilities, with attention to submarket supply, operator performance, expense control and the physical condition of the asset. We coordinate operating, environmental and tax diligence alongside your advisers.',
+    ],
+    atAGlance:
+      'Self-storage underwriting combines real-estate location analysis with operating performance. We review occupancy, street rates, unit mix, operating expenses, marketing, capital needs and competitive supply, then stress rents and occupancy through a realistic cycle.',
+  },
+  {
+    id: 'drivers',
+    eyebrow: 'Demand Drivers',
+    title: 'What sustains self-storage demand and',
+    titleEm: 'investor interest.',
+    intro:
+      'Demand is need-based and local. These are the forces that shape performance and capital appetite.',
+    variant: 'cards',
+    cards: [
+      {
+        title: 'Life-Event Demand',
+        desc: 'Moves, downsizing, divorce, bereavement and temporary transitions generate recurring, need-based storage demand.',
+      },
+      {
+        title: 'Small-Business Use',
+        desc: 'Small businesses use storage for inventory, equipment and records, adding a commercial demand vector alongside households.',
+      },
+      {
+        title: 'Short Lease Flexibility',
+        desc: 'Month-to-month leases allow operators to reprice quickly in strong markets, supporting revenue growth and inflation response.',
+      },
+      {
+        title: 'Climate-Controlled Premium',
+        desc: 'Climate-controlled units serve higher-value goods and command rent premiums, though they carry higher build and operating costs.',
+      },
+      {
+        title: 'Limited New Supply',
+        desc: 'Higher construction and financing costs have slowed development in many submarkets, supporting occupancy and rate growth.',
+      },
+      {
+        title: 'Institutional & Private Capital',
+        desc: 'REITs, private operators, family offices and exchange buyers compete for well-located, well-operated facilities.',
+      },
+    ],
+  },
+  {
+    id: 'advisory-scope',
+    eyebrow: 'Advisory Scope',
+    title: 'Where Murivest is engaged on self-storage',
+    titleEm: 'mandates.',
+    intro:
+      'We advise on storage real estate across formats and operating structures, always as adviser and coordinator rather than operator.',
+    variant: 'cards',
+    cards: [
+      {
+        title: 'Climate-Controlled Facilities',
+        desc: 'Acquisition and disposition advisory for climate-controlled assets, with attention to mechanical systems, unit mix and operating costs.',
+      },
+      {
+        title: 'Drive-Up & Surface Facilities',
+        desc: 'Advisory on traditional drive-up and surface storage properties, evaluating access, visibility, site layout and expansion potential.',
+      },
+      {
+        title: 'Operator & Platform Review',
+        desc: 'Assessment of third-party management agreements, brand platforms, fee structures and operator track record.',
+      },
+      {
+        title: 'Rent Roll & Expense Review',
+        desc: 'Detailed review of occupancy, street rates, unit mix, discounts, payroll, marketing, maintenance and insurance costs.',
+      },
+      {
+        title: 'Expansion & Conversion',
+        desc: 'Evaluation of expansion, conversion and adaptive-reuse opportunities, including cost, entitlement and competitive supply.',
+      },
+      {
+        title: '1031 Replacement Sourcing',
+        desc: 'Like-kind self-storage replacement sourcing for exchange buyers, coordinated with qualified intermediaries and tax counsel.',
+      },
+    ],
+  },
+  {
+    id: 'underwriting',
+    eyebrow: 'Underwriting & Process',
+    title: 'Underwriting occupancy, rate and the',
+    titleEm: 'operator.',
+    intro:
+      'Self-storage models depend on operating data and local competition. We organise diligence around four decision gates.',
+    variant: 'steps',
+    steps: [
+      {
+        step: '01',
+        title: 'Mandate & Market Brief',
+        desc: 'Define target markets, format, unit mix, operator model, leverage and hold period in a written mandate.',
+      },
+      {
+        step: '02',
+        title: 'Supply & Location Review',
+        desc: 'Assess population, household density, competing supply, visibility, access, zoning and expansion potential.',
+      },
+      {
+        step: '03',
+        title: 'Operating & Capex Model',
+        desc: 'Underwrite occupancy, street rates, unit mix, discounts, operating expenses, marketing, capital reserves and exit value.',
+      },
+      {
+        step: '04',
+        title: 'Execution & Closing',
+        desc: 'Coordinate environmental, property condition, title and lender diligence, and licensed brokers through to closing.',
+      },
+    ],
+  },
+  {
+    id: 'risks',
+    eyebrow: 'Risks & Considerations',
+    title: 'What can erode self-storage cash flow — and how',
+    titleEm: 'we test it.',
+    intro:
+      'Short lease terms make storage income nimble but competitive. These are the considerations we focus on before a principal commits.',
+    variant: 'kv',
+    rows: [
+      {
+        k: 'Competitive Supply',
+        v: 'New facilities can pressure occupancy and street rates quickly. Review existing and planned supply, including competing climate-controlled projects.',
+      },
+      {
+        k: 'Operator Execution',
+        v: 'Marketing, pricing, staffing and expense control are operator-driven. Review platform, incentive structure and track record in similar markets.',
+      },
+      {
+        k: 'Rate & Occupancy Volatility',
+        v: 'Month-to-month leases can reset rapidly. Stress rate and occupancy assumptions and model marketing costs needed to sustain volume.',
+      },
+      {
+        k: 'Operating Cost Inflation',
+        v: 'Insurance, payroll, utilities, property taxes and marketing costs have risen. Verify trailing expenses and model realistic growth.',
+      },
+      {
+        k: 'Physical Condition & Environmental',
+        v: 'Climate-controlled facilities carry mechanical capital needs, and older sites may have environmental history. Complete technical and environmental diligence.',
+      },
+      {
+        k: 'Security & Liability',
+        v: 'Access control, lighting, insurance and liability management affect operating risk. Review security systems and claims history.',
+      },
+    ],
+  },
+  {
+    id: 'mandate',
+    eyebrow: 'Engage Murivest',
+    title: 'Self-storage rewards operating and submarket',
+    titleEm: 'precision.',
+    variant: 'cta',
+    ctaTitle: 'Evaluating a self-storage acquisition, disposition or expansion?',
+    ctaEm: 'Begin with a confidential briefing.',
+    ctaLabel: 'Discuss a Self-Storage Mandate',
+    ctaHref: '/usa/contact',
+  },
 ];
+
+const FAQS: EditorialFaq[] = [
+  {
+    question: 'What self-storage assets does Murivest advise on?',
+    answer:
+      'We advise on climate-controlled and drive-up storage facilities, and on selective expansion and conversion opportunities. Each mandate is scoped to the format, market and operating structure.',
+  },
+  {
+    question: 'Why is self-storage considered resilient?',
+    answer:
+      'Storage demand is tied to life events and small-business needs rather than discretionary spending, and month-to-month leases allow operators to adjust rents. That said, local supply and operator execution still drive performance.',
+  },
+  {
+    question: 'How does Murivest assess operator quality?',
+    answer:
+      'We review the management platform, brand and revenue management systems, fee structures, staff and marketing approach, and track record in comparable markets. Operating capability is central to storage performance.',
+  },
+  {
+    question: 'What is the difference between climate-controlled and drive-up storage?',
+    answer:
+      'Climate-controlled units offer temperature and humidity control for higher-value goods and a rent premium, but require specialized mechanical systems and higher operating costs. Drive-up units are simpler and cheaper to operate but face more direct competition.',
+  },
+  {
+    question: 'How does new supply affect self-storage underwriting?',
+    answer:
+      'New facilities can quickly pressure occupancy and street rates because tenants can move easily. We review existing and planned competitive supply and stress occupancy, rates and marketing costs accordingly.',
+  },
+  {
+    question: 'Can self-storage be acquired through a 1031 exchange?',
+    answer:
+      'Self-storage real property held for investment may qualify as like-kind replacement property. We coordinate with your qualified intermediary and tax counsel and do not provide tax advice.',
+  },
+  {
+    question: 'Which self-storage markets do you follow?',
+    answer:
+      'We follow growth and gateway markets across Texas, Florida, California, Georgia, Nevada, the Carolinas and select Mountain West metros, with attention to population, supply and operating fundamentals.',
+  },
+  {
+    question: 'Does Murivest guarantee self-storage returns or occupancy?',
+    answer:
+      'No. Self-storage carries operating, supply and capital risks. We do not guarantee returns, occupancy or rate outcomes.',
+  },
+];
+
+const RELATED = [
+  { label: 'All Property Sectors', href: '/usa/properties' },
+  { label: 'Commercial Real Estate Services', href: '/usa/commercial-real-estate' },
+  { label: 'Multifamily Sector Brief', href: '/usa/properties/multifamily' },
+  { label: 'Net Lease Sector Brief', href: '/usa/properties/net-lease' },
+  { label: '1031 Exchange Advisory', href: '/usa/1031-exchange' },
+  { label: 'Request a Confidential Briefing', href: '/usa/contact' },
+];
+
+const NOTICE =
+  'This page is general information and is not tax, legal, operational, environmental, investment or appraisal advice. Murivest provides mandate-based commercial real estate advisory and sourcing, working alongside the investor’s own advisers and licensed US professionals. All engagements are subject to written scope, KYC/AML verification and confidentiality. No return is guaranteed.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${URL}#webpage`,
+      url: URL,
+      name: TITLE,
+      description: DESCRIPTION,
+      inLanguage: 'en-US',
+      dateModified: LAST_REVIEWED,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${URL}#breadcrumb`,
+      itemListElement: CRUMBS.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: `${BASE}${c.path === '/' ? '' : c.path}`,
+      })),
+    },
+    {
+      '@type': 'Service',
+      '@id': `${URL}#service`,
+      name: 'US Self-Storage Real Estate Advisory',
+      serviceType: 'Commercial real estate advisory',
+      description: DESCRIPTION,
+      provider: { '@type': 'Organization', name: 'Murivest Group Ltd', url: BASE },
+      areaServed: { '@type': 'Country', name: 'United States' },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${URL}#faq`,
+      mainEntity: FAQS.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    },
+  ],
+};
 
 export default function SelfStoragePage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: "Self-Storage Real Estate — USA CRE Advisory — Murivest Group",
-    description:
-      "Murivest's U.S. self-storage real estate advisory for climate-controlled and drive-up facilities.",
-    url: `https://${SITE.domain}/usa/properties/self-storage`,
-    about: {
-      "@type": "Service",
-      name: "Self-Storage Real Estate Investment Sales Advisory",
-      provider: { "@type": "Organization", name: SITE.name },
-    },
-  };
-
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-[#1B4332] py-24">
-        <div className="absolute inset-0">
-          <img
-            src="https://images.pexels.com/photos/111887/pexels-photo-111887.jpeg?auto=compress&cs=tinysrgb&w=1920"
-            alt="Self-storage facility"
-            className="h-full w-full object-cover opacity-30"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/50" />
-        </div>
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <Eyebrow className="text-gold-400">
-              Self-Storage — U.S. Commercial Real Estate
-            </Eyebrow>
-            <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight text-white sm:text-5xl text-balance">
-              Self-storage real estate advisory for institutional investors
-            </h1>
-            <p className="mt-6 text-lg leading-relaxed text-white">
-              Investment sales advisory for climate-controlled and drive-up
-              self-storage facilities in dense urban and suburban markets with
-              persistent demand drivers.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/usa/contact"
-                className="group flex items-center gap-2 rounded-lg bg-gold-400 px-6 py-3 text-sm font-semibold text-[#0F2E22] transition-all hover:bg-[#C9A87C]"
-              >
-                Discuss a Self-Storage Mandate
-                <ArrowRight
-                  size={16}
-                  className="transition-transform group-hover:translate-x-0.5"
-                />
-              </Link>
-              <Link
-                href="/usa/properties"
-                className="flex items-center justify-center rounded-lg border border-[#C9A87C] px-6 py-3 text-sm font-semibold text-white transition-all hover:border-ink-400 hover:bg-[#2D5A45]"
-              >
-                All Property Types
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Market context */}
-      <Section className="py-20">
-        <div className="grid gap-12 lg:grid-cols-3 lg:items-start">
-          <div className="lg:col-span-2">
-            <SectionHeading
-              eyebrow="Market Context"
-              title="Self-storage demonstrates resilient, non-cyclical demand"
-            />
-            <p className="mt-6 text-lg leading-relaxed text-[#8B8680]">
-              {MARKET_CONTEXT}
-            </p>
-            <div className="mt-8">
-              <h3 className="font-serif text-lg font-semibold text-[#2C2C2C]">
-                Key market drivers
-              </h3>
-              <ul className="mt-4 space-y-3">
-                {KEY_DRIVERS.map((driver) => (
-                  <li
-                    key={driver}
-                    className="flex items-start gap-3 text-base text-[#C9A87C]"
-                  >
-                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-gold-400" />
-                    {driver}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-[#E8E6E1] bg-[#FAF9F6] p-8">
-            <h3 className="font-serif text-lg font-semibold text-[#2C2C2C]">
-              Advisory scope
-            </h3>
-            <ul className="mt-4 space-y-3">
-              {ADVISORY_SCOPE.map((scope) => (
-                <li
-                  key={scope}
-                  className="flex items-start gap-2.5 text-sm text-[#C9A87C]"
-                >
-                  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FAF9F6]0" />
-                  {scope}
-                </li>
-              ))}
-            </ul>
-            <Link
-              href="/usa/contact"
-              className="mt-6 flex items-center gap-2 text-sm font-medium text-[#B8956B] hover:text-[#C9A87C] transition-colors"
-            >
-              Discuss a self-storage mandate
-              <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </Section>
-
-      {/* Related markets */}
-      <Section className="py-20 bg-[#FAF9F6]">
-        <SectionHeading
-          eyebrow="Markets"
-          title="Key self-storage markets"
-          description="Murivest covers self-storage investment sales across high-density and growth markets."
-        />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {RELATED_MARKETS.map((m) => (
-            <Link
-              key={m.name}
-              href={m.href}
-              className="group flex items-center justify-between rounded-xl border border-[#E8E6E1] bg-white p-5 transition-all hover:border-[#B8956B] hover:shadow-md"
-            >
-              <div className="flex items-center gap-3">
-                <MapPin size={18} className="text-[#C9A87C]" />
-                <span className="font-serif text-lg font-semibold text-[#2C2C2C] group-hover:text-[#B8956B] transition-colors">
-                  {m.name}
-                </span>
-              </div>
-              <ArrowRight
-                size={18}
-                className="text-[#FAF9F6] transition-all group-hover:translate-x-1 group-hover:text-[#C9A87C]"
-              />
-            </Link>
-          ))}
-        </div>
-      </Section>
-
-      <CTABanner
-        title="Engage Murivest for self-storage real estate advisory"
-        description="Whether acquiring, disposing, or financing self-storage assets, our team is ready to advise."
-        primaryLabel="Request a Mandate"
-        secondaryLabel="View All Properties"
-        secondaryHref="/usa/properties"
-      />
-    </>
+    <EditorialPage
+      eyebrow="Self-Storage · US Commercial Real Estate"
+      title="Self-storage is an operating business in"
+      titleEm="real estate clothing."
+      description="Murivest advises institutions, family offices and private principals on US self-storage real estate — climate-controlled and drive-up facilities. We test demand, competitive supply, operator capability and expense control before you commit."
+      crumbs={CRUMBS}
+      stats={STATS}
+      sections={SECTIONS}
+      faqs={FAQS}
+      related={RELATED}
+      notice={NOTICE}
+      reviewed={LAST_REVIEWED}
+      closingTitle="Self-storage mandates begin with the operator and submarket."
+      closingEm="Let us frame yours."
+      closingDescription="Share the market, facility profile and capital programme you are considering. We will outline the opportunity set and the diligence path before any commitment is made."
+      primaryLabel="Discuss a Self-Storage Mandate"
+      primaryHref="/usa/contact"
+      secondaryLabel="All Property Sectors"
+      secondaryHref="/usa/properties"
+      midCtaAfter={-1}
+      jsonLd={jsonLd}
+    />
   );
 }
-

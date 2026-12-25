@@ -201,7 +201,7 @@ const SERVICES = [
     tag: 'Standards',
     title: 'Independent by Design',
     desc: 'No listings to feed, no dual agency, no pooled capital. Every recommendation is biased only to your position — and the mandate that governs it is in writing.',
-    href: '/governance',
+    href: '/compliance',
   },
 ];
 
@@ -298,7 +298,7 @@ const FAQS = [
 const RELATED = [
   { label: 'Acquisition Strategies — Stabilized to Distressed', href: '/usa/acquire' },
   { label: 'Capital Markets & Financing', href: '/usa/capital' },
-  { label: 'Governance & Mandate Standards', href: '/governance' },
+  { label: 'Governance & Mandate Standards', href: '/compliance' },
   { label: 'About Murivest USA', href: '/usa/about' },
 ];
 
@@ -697,7 +697,7 @@ export default function AdvisoryPage() {
                   ))}
                 </ul>
                 <div className="mt-8 pt-8 border-t border-[#E5E2DC]">
-                  <TextLink href="/governance">
+                  <TextLink href="/compliance">
                     Governance &amp; Mandate Standards
                   </TextLink>
                 </div>
@@ -855,7 +855,7 @@ export default function AdvisoryPage() {
           </div>
 
           <div className="mt-14">
-            <TextLink href="/governance" dark>
+            <TextLink href="/compliance" dark>
               Governance &amp; Mandate Standards
             </TextLink>
           </div>

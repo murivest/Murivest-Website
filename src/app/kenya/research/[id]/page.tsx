@@ -33,7 +33,7 @@ function articleSchema(post: researchPostData, id: string) {
     headline: post.title,
     description,
     image,
-    author: { '@type': 'Person', name: post.author, url: 'https://murivest.com/about' },
+    author: { '@type': 'Person', name: post.author, url: 'https://murivest.com/kenya/about' },
     publisher: { '@type': 'Organization', name: 'Murivest Group Ltd', url: 'https://murivest.com', logo: { '@type': 'ImageObject', url: 'https://murivest.com/logo.webp' } },
     datePublished: post.date,
     dateModified: post.dateModified || post.date,

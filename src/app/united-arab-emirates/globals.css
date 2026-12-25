@@ -90,18 +90,6 @@ html {
     color: #fafaf9;
   }
 
-  ::-webkit-scrollbar {
-    width: 5px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #0c0a09;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: rgba(180, 140, 100, 0.35);
-    border-radius: 3px;
-  }
 }
 
 @layer components {

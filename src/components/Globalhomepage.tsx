@@ -448,12 +448,12 @@ const COMMITMENTS = [
   {
     title: 'Governance',
     desc: 'Formal scope documentation, KYC/AML verification, and transparent fee structures on every mandate. Upholding the highest standards in the way we do business.',
-    href: '/governance',
+    href: '/compliance',
   },
   {
     title: 'Sustainability',
     desc: 'Minimizing the environmental impact of the built environment is both a responsibility and an opportunity. ESG-integrated analysis and property services.',
-    href: '/sustainability',
+    href: '/esg-policy',
   },
   {
     title: 'Culture',
@@ -563,8 +563,8 @@ const SEARCH_ITEMS: { title: string; crumb: string; href: string; keywords: stri
   { title: 'Investor Suite — Enter', crumb: 'External · investors.murivest.com', href: 'https://investors.murivest.com', keywords: 'login credentials sign in platform' },
   { title: 'Request Investor Access', crumb: 'External · Registration', href: 'https://investors.murivest.com/register', keywords: 'admission private client principal nominated representative' },
   { title: 'Our Story', crumb: 'Page', href: '/about', keywords: 'established nairobi mark muriithi kenya' },
-  { title: 'Governance', crumb: 'Page', href: '/governance', keywords: 'kyc aml scope documentation fees standards' },
-  { title: 'Sustainability', crumb: 'Page', href: '/sustainability', keywords: 'esg environmental built environment responsibility' },
+  { title: 'Governance', crumb: 'Page', href: '/compliance', keywords: 'kyc aml scope documentation fees standards' },
+  { title: 'Sustainability', crumb: 'Page', href: '/esg-policy', keywords: 'esg environmental built environment responsibility' },
   { title: 'Culture', crumb: 'Careers', href: '/careers', keywords: 'people inclusive valued heard empowered lead' },
   ...FAQS.map((f) => ({ title: f.question, crumb: 'FAQ', href: '/#faq', keywords: f.answer.slice(0, 120) })),
 ];

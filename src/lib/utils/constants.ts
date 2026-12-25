@@ -8,8 +8,8 @@ export const SITE_CONFIG = {
   tagline: 'Premium Real Estate Investment',
   description: 'Exclusive investment opportunities in commercial real estate across East Africa and key global markets.',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://murivest.com',
-  supportEmail: 'investors@ murivest.com',
-  adminEmail: 'admin@ murivest.com'
+  supportEmail: 'capital@murivest.com',
+  adminEmail: 'capital@murivest.com'
 }
 
 // Investor status hierarchy

@@ -175,7 +175,7 @@ const InvestmentProcess = () => {
             </Link>
 
             <Link
-              href="/legal-compliance"
+              href="/compliance"
               className="px-10 py-4 border border-[#2a4a2e] text-[#2a4a2e] text-[11px] tracking-[0.25em] uppercase hover:bg-[#2a4a2e] hover:text-[#FAF9F6] transition-colors duration-300"
             >
               View Compliance Framework

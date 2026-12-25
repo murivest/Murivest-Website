@@ -132,8 +132,8 @@ const SchedulePage = () => {
                 <Phone size={14} /> +254 115 277 610
               </a>
 
-              <a href="mailto:capital@murivest.co.ke" className="flex items-center gap-3 text-white">
-                <Mail size={14} /> capital@murivest.co.ke
+              <a href="mailto:capital@murivest.com" className="flex items-center gap-3 text-white">
+                <Mail size={14} /> capital@murivest.com
               </a>
 
               <div className="flex items-start gap-3 text-white/80">
@@ -198,7 +198,7 @@ const SchedulePage = () => {
 
       {/* FOOTER */}
       <footer className="border-t py-8 text-center text-xs text-gray-500">
-        © {new Date().getFullYear()} Murivest Realty · Nairobi
+        © {new Date().getFullYear()} Murivest Group Ltd · Nairobi
       </footer>
     </div>
   );

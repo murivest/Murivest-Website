@@ -676,7 +676,7 @@ export default function StabilizedPage() {
                 {WHY[0]}
               </p>
               <p className={`${BODY} mb-8`}>{WHY[1]}</p>
-              <TextLink href="/usa/multifamily">Core Focus: US Multifamily</TextLink>
+              <TextLink href="/usa/properties/multifamily">Core Focus: US Multifamily</TextLink>
             </div>
 
             <div className="lg:col-span-5">
@@ -812,7 +812,7 @@ export default function StabilizedPage() {
           </div>
 
           <div className="mt-14">
-            <TextLink href="/governance" dark>
+            <TextLink href="/compliance" dark>
               Governance & Mandate Standards
             </TextLink>
           </div>

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     images: ['/kenya-night.webp'],
   },
   alternates: {
-    canonical: 'https://murivest.com/country-focus',
+    canonical: 'https://murivest.com/kenya/country-focus',
   },
 }
 

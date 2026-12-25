@@ -16,8 +16,8 @@
  *       SMTP_PORT=587
  *       SMTP_USER=your@gmail.com
  *       SMTP_PASS=your_app_password
- *       ADMIN_EMAIL=admin@ murivest.com
- *       COMPANY_NAME=Murivest Realty Ltd
+ *       ADMIN_EMAIL=capital@murivest.com
+ *       COMPANY_NAME=Murivest Group Ltd
  */
 
 import { NextRequest, NextResponse } from "next/server";
@@ -100,7 +100,7 @@ export async function POST(req: NextRequest) {
     SMTP_USER: process.env.SMTP_USER ?? "",
     SMTP_PASS: process.env.SMTP_PASS ?? "",
     ADMIN_EMAIL: process.env.ADMIN_EMAIL ?? "",
-    COMPANY_NAME: process.env.COMPANY_NAME ?? "Murivest Realty Ltd",
+    COMPANY_NAME: process.env.COMPANY_NAME ?? "Murivest Group Ltd",
   };
 
   try {

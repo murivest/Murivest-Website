@@ -98,7 +98,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Murivest" }],
   openGraph: {
     type: "website",
-    url: "https://murivest.co.ke/property-management",
+    url: "https://murivest.com/kenya/property-management",
     title: "Institutional Property Management | Asset Performance & Occupancy | Murivest",
     description:
       "We do not manage properties. We protect income, engineer occupancy, and compound asset value for institutional capital.",
@@ -110,7 +110,7 @@ export const metadata: Metadata = {
     description:
       "We do not manage properties. We protect income, engineer occupancy, and compound asset value for institutional capital.",
   },
-  alternates: { canonical: "https://murivest.co.ke/property-management" },
+  alternates: { canonical: "https://murivest.com/kenya/property-management" },
 };
 
 // ─── Helpers ───────────────────────────────────────────────────
@@ -131,14 +131,14 @@ function SchemaOrg() {
     "@type": "ProfessionalService",
     name: "Murivest Property Management",
     legalName: "Murivest",
-    url: "https://murivest.co.ke/property-management",
-    logo: "https://murivest.co.ke/logo.png",
-    sameAs: ["https://www.linkedin.com/company/murivest"],
+    url: "https://murivest.com/kenya/property-management",
+    logo: "https://murivest.com/logo.png",
+    sameAs: ["https://www.linkedin.com/company/murivest-realty-group"],
     description:
       "Institutional property and asset management for HNWI, family offices and sovereign capital. Occupancy-first management across premium commercial and residential real estate.",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Riverside Drive",
+      streetAddress: "14th Floor, The Lofts, Riverside Drive, Parklands",
       addressLocality: "Nairobi",
       addressCountry: "KE",
     },

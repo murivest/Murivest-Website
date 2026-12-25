@@ -9,13 +9,13 @@ export default {
       name: 'siteName',
       title: 'Site Name',
       type: 'string',
-      initialValue: 'Murivest Realty',
+      initialValue: 'Murivest Group Ltd',
     },
     {
       name: 'contactEmail',
       title: 'Contact Email',
       type: 'string',
-      initialValue: 'info@murivest.co.ke',
+      initialValue: 'capital@murivest.com',
     },
     {
       name: 'contactPhone',

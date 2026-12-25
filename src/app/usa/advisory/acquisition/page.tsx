@@ -776,7 +776,7 @@ export default function AcquisitionAdvisoryPage() {
           </div>
 
           <div className="mt-14">
-            <TextLink href="/governance" dark>
+            <TextLink href="/compliance" dark>
               Governance &amp; Mandate Standards
             </TextLink>
           </div>

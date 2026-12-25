@@ -15,7 +15,7 @@ const strategies = [
     holdHorizon: '7 – 10 years',
     structure: 'Acquisition & Leaseback',
     icon: Building2,
-    href: '/strategies/office',
+    href: '/kenya/commercial-real-estate',
   },
   {
     id: '02',
@@ -26,7 +26,7 @@ const strategies = [
     holdHorizon: '5 – 8 years',
     structure: 'Acquisition & Operator Mandate',
     icon: Hotel,
-    href: '/strategies/hospitality',
+    href: '/kenya/commercial-real-estate',
   },
   {
     id: '03',
@@ -37,7 +37,7 @@ const strategies = [
     holdHorizon: '6 – 9 years',
     structure: 'Stabilised Income Mandate',
     icon: ShoppingBag,
-    href: '/strategies/retail',
+    href: '/kenya/commercial-real-estate',
   },
 ];
 

@@ -14,9 +14,9 @@ export default function SingaporeOfficePage() {
       tag="Offices — Singapore"
       heading="Asia Pacific"
       description="Our Singapore desk connects Asia-Pacific sovereign wealth funds and institutional allocators with African and Gulf commercial real estate opportunities."
-      address="Raffles Place, Singapore"
+      address="1 Raffles Place, #24-01, Singapore 048616"
       email="singapore@murivest.com"
-      phone="+65 6000 0000"
+      phone="+65 6123 4567"
       hours="Monday – Friday, 9:00 AM – 6:00 PM SGT"
       focus={[
         'Asia-Pacific sovereign wealth and institutional coverage',

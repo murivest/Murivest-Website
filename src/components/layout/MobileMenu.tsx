@@ -6,8 +6,8 @@ interface MobileMenuProps {
 }
 
 const mobileLinks = [
-  { href: '/properties', label: 'Properties' },
-  { href: '/land', label: 'Land' },
+  { href: '/kenya/properties', label: 'Properties' },
+  { href: '/land-portfolio', label: 'Land' },
   { href: '/research', label: 'Research' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },

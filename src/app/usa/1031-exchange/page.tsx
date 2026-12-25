@@ -529,7 +529,7 @@ const FAQS = [
 const RELATED = [
   { label: 'United States Advisory', href: '/usa' },
   { label: 'Global Research', href: '/research' },
-  { label: 'Governance & Mandate Standards', href: '/governance' },
+  { label: 'Governance & Mandate Standards', href: '/compliance' },
   { label: 'About Murivest', href: '/about' },
 ];
 

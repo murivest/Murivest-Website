@@ -787,7 +787,7 @@ export default function UaeAssetClassesPage() {
                 outcomes across a portfolio.
               </p>
               <Link
-                href="/united-arab-emirates/market-outlook"
+                href="/united-arab-emirates/research"
                 className="inline-flex items-center gap-2 text-sm text-[#1B4332] border border-[#1B4332]/20 px-5 py-3 hover:bg-[#1B4332] hover:text-white hover:border-[#1B4332] transition-all"
               >
                 Read UAE Market Outlook

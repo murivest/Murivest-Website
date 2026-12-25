@@ -123,7 +123,7 @@ export default function UaePropertySidebar({
                 initial={{ opacity: 0, x: 8 }} whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }} transition={{ delay: i * 0.05 }}
               >
-                <Link href={`/uae-properties/${prop.slug}`}
+                <Link href={`/united-arab-emirates/listings/${prop.slug}`}
                   className="group flex gap-3 px-5 py-4 hover:bg-[#FAF9F6] transition-colors duration-200"
                 >
                   {/* Thumbnail */}
@@ -183,7 +183,7 @@ export default function UaePropertySidebar({
           </div>
 
           <div className="px-5 py-4 border-t border-[#E8E6E1]">
-            <Link href="/uae-properties"
+            <Link href="/united-arab-emirates/listings"
               className="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase text-[#8B8680] hover:text-[#1B4332] transition-colors group"
             >
               <span>View UAE Portfolio</span>
@@ -208,7 +208,7 @@ export default function UaePropertySidebar({
 
           <div className="divide-y divide-[#E8E6E1]">
             {popularProperties.slice(0, 8).map((prop, i) => (
-              <Link key={prop.slug} href={`/uae-properties/${prop.slug}`}
+              <Link key={prop.slug} href={`/united-arab-emirates/listings/${prop.slug}`}
                 className="group flex items-center gap-3 px-5 py-3.5 hover:bg-[#FAF9F6] transition-colors"
               >
                 <span className="flex-shrink-0 font-serif text-[13px] text-[#E8E6E1] group-hover:text-[#B8956B] transition-colors w-5 text-right">

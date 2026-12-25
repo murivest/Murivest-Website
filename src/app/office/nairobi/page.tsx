@@ -14,9 +14,9 @@ export default function NairobiOfficePage() {
       tag="Offices — Nairobi"
       heading="Nairobi Headquarters"
       description="Our founding office and the seat of Murivest's East African advisory practice."
-      address="Westlands Business District, Nairobi, Kenya"
-      email="capital@murivest.co.ke"
-      phone="+254 700 000 000"
+      address="14th Floor, The Lofts, Riverside Drive, Parklands, Nairobi, Kenya"
+      email="capital@murivest.com"
+      phone="+254 115 277 610"
       hours="Monday – Friday, 8:00 AM – 6:00 PM EAT"
       focus={[
         'Commercial real estate advisory across Kenya, Tanzania, and Uganda',

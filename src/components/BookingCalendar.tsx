@@ -148,11 +148,11 @@ const BookingCalendar = () => {
                 </a>
 
                 <a
-                  href="mailto:info@murivest.co.ke"
+                  href="mailto:capital@murivest.com"
                   className={`group flex items-center gap-3 text-white hover:text-[#C9A87C] transition-colors ${FOCUS}`}
                 >
                   <Mail className="h-4 w-4 text-[#C9A87C]" aria-hidden="true" />
-                  <span className="tnr text-[14px] tracking-wide">info@murivest.co.ke</span>
+                  <span className="tnr text-[14px] tracking-wide">capital@murivest.com</span>
                   <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
                 </a>
               </div>

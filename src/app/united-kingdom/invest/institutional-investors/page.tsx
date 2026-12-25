@@ -699,7 +699,7 @@ export default function InstitutionalInvestorsPage() {
                 Engagement lead — United Kingdom investment desk
               </p>
               <h3 className={`${SEASONS} mt-4 mb-4 text-[1.15rem] leading-[1.3] text-[#2C2C2C]`}>
-                [Name]
+                Mark Muriithi
               </h3>
               <p className="tnr text-[13px] leading-[1.8] text-[#5A5A5A]">
                 Leads institutional engagement across the United Kingdom investment practice — mandate definition, qualification, confidentiality and reporting. Profiles are published as appointments are confirmed. In the meantime, enquiries are received by the United Kingdom desk through the{' '}

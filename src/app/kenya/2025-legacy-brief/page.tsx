@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     images: ['/kenya-night.webp'],
   },
   alternates: {
-    canonical: 'https://murivest.com/2025-legacy-brief',
+    canonical: 'https://murivest.com/kenya/2025-legacy-brief',
   },
 }
 
@@ -29,11 +29,10 @@ export default function LegacyBriefPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="/Murivest-2025-Legacy-Brief.pdf"
-              download
+              href="/kenya/legacy-guide"
               className="bg-amber-600 hover:bg-amber-700 text-white px-8 py-4 font-medium text-lg transition-all duration-300"
             >
-              Download Brief
+              Read Legacy Guide
             </a>
             <Link href="/contact">
               <button className="border-2 border-amber-400 hover:bg-amber-400 hover:text-white text-amber-400 px-8 py-4 font-medium text-lg transition-all duration-300">

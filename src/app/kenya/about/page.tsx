@@ -67,7 +67,7 @@ export default function AboutPage() {
       {jsonLd(aboutSchema)}
       {jsonLd(breadcrumbSchema([
         { name: 'Home', item: 'https://murivest.com' },
-        { name: 'About', item: 'https://murivest.com/about' },
+        { name: 'About', item: 'https://murivest.com/kenya/about' },
       ]))}
       {jsonLd(faqPageSchema(aboutFaqs))}
       <About />

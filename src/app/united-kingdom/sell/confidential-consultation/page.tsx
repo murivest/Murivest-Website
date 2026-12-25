@@ -532,7 +532,7 @@ export default function ConfidentialConsultationPage() {
                 Engagement lead — United Kingdom
               </p>
               <p className={`${SEASONS} mt-4 mb-4 text-[1.15rem] leading-[1.3] text-[#2C2C2C]`}>
-                [Name]
+                Mark Muriithi
               </p>
               <p className="tnr text-[13px] leading-[1.8] text-[#5A5A5A]">
                 An engagement lead is appointed to each consultation. Profiles are published as

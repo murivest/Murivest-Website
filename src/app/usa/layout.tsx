@@ -72,7 +72,7 @@ export const metadata: Metadata = {
   },
   other: {
     "format-detection": "telephone=no",
-    "theme-color": "#1B4332",
+    "theme-color": "#17251D",
   },
 };
 

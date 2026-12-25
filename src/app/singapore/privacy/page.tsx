@@ -36,7 +36,7 @@ export default function PrivacyPage() {
               <div className="bg-white border border-[#E8E6E1] p-8 md:p-12 space-y-8">
                 <div>
                   <p className="text-[10px] tracking-[0.2em] uppercase text-[#B8956B] mb-3 font-medium">Effective Date</p>
-                  <p className="text-sm text-[#5A5A5A] font-light">This Privacy Policy is effective as of 1 January 2026 and applies to all services provided by Murivest Realty Pte Ltd in Singapore.</p>
+                  <p className="text-sm text-[#5A5A5A] font-light">This Privacy Policy is effective as of 1 January 2026 and applies to all services provided by Murivest Group Ltd Pte Ltd in Singapore.</p>
                 </div>
 
                 <div className="h-px bg-[#E8E6E1]" />
@@ -44,7 +44,7 @@ export default function PrivacyPage() {
                 <div>
                   <h2 className="font-serif text-xl text-[#2C2C2C] mb-3">1. Introduction</h2>
                   <p className="text-sm text-[#5A5A5A] font-light leading-relaxed">
-                    Murivest Realty Pte Ltd ("Murivest", "we", "us", or "our") respects your privacy and is committed to protecting your personal data. 
+                    Murivest Group Ltd Pte Ltd ("Murivest", "we", "us", or "our") respects your privacy and is committed to protecting your personal data. 
                     This Privacy Policy explains how we collect, use, disclose, and safeguard your personal data when you visit our website, 
                     use our services, or engage with our Singapore advisory team. We operate in compliance with the Singapore Personal Data Protection Act 2012 (PDPA).
                   </p>

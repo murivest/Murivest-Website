@@ -32,7 +32,7 @@ export function organizationSchema(overrides: Record<string, any> = {}) {
       'Murivest is an independent institutional commercial real estate advisory firm. We advise on capital markets, investment sales, tenant representation, and development projects across all major global markets.',
     sameAs: [
       'https://www.linkedin.com/company/murivest-realty-group',
-      'https://www.instagram.com/murivest_realty',
+      'https://www.instagram.com/murivest_group',
     ],
     contactPoint: {
       '@type': 'ContactPoint',
@@ -112,10 +112,10 @@ export function professionalServiceSchema(data: Record<string, any> = {}) {
     name: 'Murivest',
     image: 'https://murivest.com/logo.webp',
     telephone: '+254-115-277-610',
-    email: 'capital@murivest.co.ke',
+    email: 'capital@murivest.com',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Murivest House, Riverside Drive',
+      streetAddress: '14th Floor, The Lofts, Riverside Drive, Parklands',
       addressLocality: 'Nairobi',
       addressRegion: 'Nairobi County',
       postalCode: '00100',
@@ -138,7 +138,7 @@ export function realEstateAgentSchema(data: Record<string, any> = {}) {
       'Independent institutional commercial real estate advisory firm based in Nairobi.',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Westlands Business District',
+      streetAddress: '14th Floor, The Lofts, Riverside Drive, Parklands',
       addressLocality: 'Nairobi',
       addressRegion: 'Nairobi County',
       postalCode: '00100',
@@ -153,9 +153,9 @@ export function realEstateAgentSchema(data: Record<string, any> = {}) {
     },
     sameAs: [
       'https://www.linkedin.com/company/murivest-realty-group',
-      'https://www.instagram.com/murivest_realty',
+      'https://www.instagram.com/murivest_group',
     ],
-    foundingDate: '2015',
+    foundingDate: '2025',
     ...data,
   };
 }
@@ -172,7 +172,7 @@ export function localBusinessSchema(data: Record<string, any> = {}) {
     priceRange: '$$$$',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Murivest House, Riverside Drive',
+      streetAddress: '14th Floor, The Lofts, Riverside Drive, Parklands',
       addressLocality: 'Nairobi',
       addressRegion: 'Nairobi County',
       postalCode: '00100',
@@ -191,7 +191,7 @@ export function localBusinessSchema(data: Record<string, any> = {}) {
     },
     sameAs: [
       'https://www.linkedin.com/company/murivest-realty-group',
-      'https://www.instagram.com/murivest_realty',
+      'https://www.instagram.com/murivest_group',
     ],
     ...data,
   };

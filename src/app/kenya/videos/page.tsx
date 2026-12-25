@@ -412,7 +412,7 @@ export default function VideosPage() {
                   </div>
                 </div>
                 <Link 
-                  href="/properties/best-western-meridian-hotel"
+                  href="/kenya/properties"
                   className="block w-full py-3 text-center text-[10px] uppercase tracking-widest font-bold border border-[#1B4332] text-[#1B4332] hover:bg-[#1B4332] hover:text-[#F9F8F5] transition-all"
                 >
                   View Offering

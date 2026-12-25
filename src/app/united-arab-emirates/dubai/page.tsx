@@ -228,7 +228,7 @@ function QuickLinksBar() {
   return (
     <section className="bg-stone-100 border-b border-stone-200 sticky top-[104px] z-30">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
-        <div className="flex items-center gap-0 overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-0 overflow-x-auto">
           {links.map((link) => (
             <a
               key={link.label}
@@ -464,7 +464,7 @@ function Districts() {
       thesis: 'Ground-floor positioning in Dubai\'s next growth corridor. Industrial and logistics land with direct airport access. Residential development land for build-to-rent mandates.',
       sectors: 'Aviation-Linked, Logistics, Residential Land',
       yield: '8.0 – 10.0%',
-      href: '/united-arab-emirates/dubai/dubai-south',
+      href: '#dubai-south',
     },
     {
       id: 'palm-jebel-ali',
@@ -474,7 +474,7 @@ function Districts() {
       thesis: 'Ultra-prime residential for principal occupation or trophy rental. Hospitality with scarcity value. Generational land banking on the Arabian Gulf coastline.',
       sectors: 'Ultra-Luxury Residential, Hospitality, Marina',
       yield: '5.0 – 6.5%',
-      href: '/united-arab-emirates/dubai/palm-jebel-ali',
+      href: '#palm-jebel-ali',
     },
   ]
 
@@ -1023,7 +1023,7 @@ function CTA() {
 
           <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-6">
             <a
-              href="/united-arab-emirates/dubai/contact"
+              href="/united-arab-emirates/contact"
               className="group inline-flex items-center gap-3 bg-gold-600 text-stone-50 px-10 py-5 text-[11px] tracking-[0.2em] uppercase font-medium hover:bg-gold-500 transition-colors duration-300"
             >
               Request a Private Briefing
@@ -1144,7 +1144,7 @@ function Footer() {
                 </a>
               </li>
               <li>
-                <a href="/united-arab-emirates/dubai/contact" className="text-stone-600 text-sm hover:text-gold-500 transition-colors font-body">
+                <a href="/united-arab-emirates/contact" className="text-stone-600 text-sm hover:text-gold-500 transition-colors font-body">
                   DIFC Gate Village
                 </a>
               </li>

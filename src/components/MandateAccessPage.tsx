@@ -166,7 +166,7 @@ export default function MandateAccessPage() {
   const [formStep, setFormStep] = useState(0);
 
   const WA_LINK = 'https://wa.me/254729170156';
-  const DESK_EMAIL = 'capital@murivest.co.ke';
+  const DESK_EMAIL = 'capital@murivest.com';
 
   const { register, handleSubmit, watch, formState: { errors }, setValue } = useForm<LeadFormSchema>({
     resolver: zodResolver(leadFormSchema),
@@ -820,7 +820,7 @@ export default function MandateAccessPage() {
             <div>
               <h5 className="text-[#B8956B] text-[11px] tracking-widest uppercase mb-4" style={{ fontFamily: "'Jost', sans-serif", fontWeight: 500 }}>Contact</h5>
               <ul className="space-y-2 text-sm" style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300 }}>
-                <li>capital@murivest.co.ke</li>
+                <li>capital@murivest.com</li>
                 <li><a href={WA_LINK} className="hover:text-[#B8956B] transition-colors">WhatsApp +254 729 170156</a></li>
                 <li>Westlands, Nairobi</li>
               </ul>
@@ -830,7 +830,7 @@ export default function MandateAccessPage() {
               <ul className="space-y-2 text-sm" style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300 }}>
                 <li><a href="/privacy" className="hover:text-[#B8956B] transition-colors">Privacy Policy</a></li>
                 <li><a href="/terms" className="hover:text-[#B8956B] transition-colors">Terms of Engagement</a></li>
-                <li><a href="/disclaimer" className="hover:text-[#B8956B] transition-colors">Investment Disclaimer</a></li>
+                <li><a href="/terms" className="hover:text-[#B8956B] transition-colors">Investment Disclaimer</a></li>
               </ul>
             </div>
           </div>

@@ -12,7 +12,7 @@ const transactions = [
     location: 'Nairobi CBD',
     strategy: 'Acquisition & Structuring',
     status: 'Completed',
-    href: '/transactions/txn-001',
+    href: '/kenya/our-portfolio',
   },
   {
     year: '2024',
@@ -20,7 +20,7 @@ const transactions = [
     location: 'Nairobi Metropolitan',
     strategy: 'Capital Structuring & JV Formation',
     status: 'Active',
-    href: '/transactions/txn-002',
+    href: '/kenya/our-portfolio',
   },
   {
     year: '2023',
@@ -28,7 +28,7 @@ const transactions = [
     location: 'Mombasa Road',
     strategy: 'Portfolio Assembly & Optimisation',
     status: 'Completed',
-    href: '/transactions/txn-003',
+    href: '/kenya/our-portfolio',
   },
   {
     year: '2023',
@@ -36,7 +36,7 @@ const transactions = [
     location: 'Nairobi CBD',
     strategy: 'Operator Mandate & Recapitalisation',
     status: 'Completed',
-    href: '/transactions/txn-004',
+    href: '/kenya/our-portfolio',
   },
 ];
 

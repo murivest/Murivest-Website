@@ -128,7 +128,7 @@ export async function POST(req: NextRequest) {
         const resend = new Resend(resendKey);
 
         const { error: emailError } = await resend.emails.send({
-          from: process.env.RESEND_FROM_EMAIL || "Murivest Realty <onboarding@resend.dev>",
+          from: process.env.RESEND_FROM_EMAIL || "Murivest Group Ltd <onboarding@resend.dev>",
           to: email,
           subject: "Your Murivest Verification Code",
           html: buildOtpEmailHtml(fullName, otpPlain),
@@ -214,7 +214,7 @@ function buildOtpEmailHtml(name: string, otp: string): string {
     </div>
     <div style="max-width:480px;margin:16px auto 0;font-family:monospace;font-size:10px;
                 color:rgba(13,13,11,0.4);text-align:center;letter-spacing:0.1em;">
-      © ${new Date().getFullYear()} Murivest Realty Ltd · Nairobi, Kenya · Governed by the Laws of Kenya
+      © ${new Date().getFullYear()} Murivest Group Ltd · Nairobi, Kenya · Governed by the Laws of Kenya
     </div>
   </body>
 </html>`;

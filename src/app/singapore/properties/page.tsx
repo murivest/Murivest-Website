@@ -78,7 +78,7 @@ export default function PropertiesPage() {
             <p className="text-[10px] text-[#8B8680] leading-relaxed text-center max-w-3xl mx-auto">
               All information is provided for informational purposes only and does not constitute investment advice. 
               Past performance is not indicative of future returns. All figures are indicative and subject to final due diligence. 
-              Available exclusively to qualified institutional investors under NDA. Murivest Realty Pte Ltd is a licensed real estate agency.
+              Available exclusively to qualified institutional investors under NDA. Murivest Group Ltd Pte Ltd is a licensed real estate agency.
             </p>
           </div>
         </section>

@@ -20,7 +20,7 @@ export const MandatePDF = ({ data, mandateRef }: { data: any, mandateRef: string
   <Document>
     <Page size="A4" style={styles.page}>
       <View style={styles.header}>
-        <Text style={styles.title}>MURIVEST REALTY LIMITED</Text>
+        <Text style={styles.title}>MURIVEST GROUP LTD</Text>
         <Text style={styles.subtitle}>Authority to Sell Mandate | Cap 533 Compliance</Text>
       </View>
 
@@ -77,7 +77,7 @@ export const MandatePDF = ({ data, mandateRef }: { data: any, mandateRef: string
       <View style={styles.signature}>
         <Text style={styles.label}>Authorization & Electronic Execution</Text>
         <Text style={[styles.value, { fontSize: 9, lineHeight: 1.4, marginTop: 5 }]}>
-          I hereby grant Murivest Realty Limited the irrevocable authority to market and sell the above-described property. 
+          I hereby grant Murivest Group Ltd the irrevocable authority to market and sell the above-described property. 
           I confirm that all information provided is accurate, complete, and true. This document serves as a binding digital execution.
         </Text>
         <View style={{ marginTop: 15, borderTop: 1, borderTopColor: '#cbd5e1', paddingTop: 10 }}>
@@ -90,7 +90,7 @@ export const MandatePDF = ({ data, mandateRef }: { data: any, mandateRef: string
       </View>
 
       <Text style={styles.footer}>
-        Murivest Realty Limited | Nairobi, Kenya | info@murivest.co.ke | +254 115 277 610
+        Murivest Group Ltd | Nairobi, Kenya | capital@murivest.com | +254 115 277 610
       </Text>
     </Page>
   </Document>

@@ -19,12 +19,12 @@ export const metadata: Metadata = {
     'office space absorption Nairobi',
     'Kenya real estate sector comparison',
   ].join(', '),
-  alternates: { canonical: 'https://murivest.com/sector-performance' },
+  alternates: { canonical: 'https://murivest.com/kenya/sector-performance' },
   openGraph: {
     title: 'Nairobi CRE Sector Performance 2026 | Murivest',
     description: 'Office, industrial, retail, and serviced apartment sectors — comparative yield and absorption analysis for Nairobi CRE investors. Q2 2026.',
     type: 'article',
-    url: 'https://murivest.com/sector-performance',
+    url: 'https://murivest.com/kenya/sector-performance',
     siteName: 'Murivest Group Ltd',
   },
   twitter: {
@@ -48,7 +48,7 @@ const articleSchema = {
   },
   datePublished: '2026-05-12',
   dateModified: '2026-05-12',
-  mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://murivest.com/sector-performance' },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://murivest.com/kenya/sector-performance' },
 };
 
 const faqSchema = {
@@ -95,8 +95,8 @@ const breadcrumbSchema = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://murivest.com' },
-    { '@type': 'ListItem', position: 2, name: 'Research', item: 'https://murivest.com/research' },
-    { '@type': 'ListItem', position: 3, name: 'Sector Performance 2026', item: 'https://murivest.com/sector-performance' },
+    { '@type': 'ListItem', position: 2, name: 'Research', item: 'https://murivest.com/kenya/research' },
+    { '@type': 'ListItem', position: 3, name: 'Sector Performance 2026', item: 'https://murivest.com/kenya/sector-performance' },
   ],
 };
 

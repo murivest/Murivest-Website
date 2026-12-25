@@ -14,9 +14,9 @@ export default function DubaiOfficePage() {
       tag="Offices — Dubai"
       heading="Middle East Hub"
       description="Our Dubai desk connects Gulf institutional and family office capital with vetted opportunities across the UAE and East Africa."
-      address="DIFC, Dubai, United Arab Emirates"
+      address="DIFC Gate Village, Dubai, United Arab Emirates"
       email="dubai@murivest.com"
-      phone="+971 4 000 0000"
+      phone="By appointment"
       hours="Sunday – Thursday, 9:00 AM – 6:00 PM GST"
       focus={[
         'Gulf sovereign wealth and family office coverage',

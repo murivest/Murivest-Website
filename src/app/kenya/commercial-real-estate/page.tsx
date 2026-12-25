@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_KE',
   },
-  alternates: { canonical: 'https://murivest.com/commercial-real-estate' },
+  alternates: { canonical: 'https://murivest.com/kenya/commercial-real-estate' },
 };
 
 const jsonLd = {
@@ -27,13 +27,13 @@ const jsonLd = {
     },
     {
       '@type': 'WebPage',
-      url: 'https://murivest.com/commercial-real-estate',
+      url: 'https://murivest.com/kenya/commercial-real-estate',
       name: 'Commercial Real Estate Kenya | Office Space Nairobi',
       breadcrumb: {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://murivest.com' },
-          { '@type': 'ListItem', position: 2, name: 'Commercial Real Estate', item: 'https://murivest.com/commercial-real-estate' },
+          { '@type': 'ListItem', position: 2, name: 'Commercial Real Estate', item: 'https://murivest.com/kenya/commercial-real-estate' },
         ],
       },
     },

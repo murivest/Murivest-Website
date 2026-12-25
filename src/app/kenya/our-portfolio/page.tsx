@@ -22,13 +22,13 @@ export const metadata: Metadata = {
     'commercial real estate services',
     'Murivest Group Ltd',
   ].join(', '),
-  alternates: { canonical: 'https://murivest.com/our-portfolio' },
+  alternates: { canonical: 'https://murivest.com/kenya/our-portfolio' },
   openGraph: {
     title: 'Commercial Properties for Sale | Murivest Group Ltd',
     description:
       'Grade A income-producing commercial properties. Brokerage, asset management and investment property services across East Africa, the UK and international markets.',
     type: 'website',
-    url: 'https://murivest.com/our-portfolio',
+    url: 'https://murivest.com/kenya/our-portfolio',
     siteName: 'Murivest Group Ltd',
   },
   twitter: {
@@ -46,7 +46,7 @@ const webPageSchema = {
   name: 'Commercial Properties for Sale | Murivest Group Ltd',
   description:
     'Verified Grade A income-producing commercial properties available through Murivest Group Ltd across East Africa, the UK and international markets.',
-  url: 'https://murivest.com/our-portfolio',
+  url: 'https://murivest.com/kenya/our-portfolio',
   publisher: {
     '@type': 'Organization',
     name: 'Murivest Group Ltd',
@@ -69,7 +69,7 @@ const breadcrumbSchema = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://murivest.com' },
-    { '@type': 'ListItem', position: 2, name: 'Our Portfolio', item: 'https://murivest.com/our-portfolio' },
+    { '@type': 'ListItem', position: 2, name: 'Our Portfolio', item: 'https://murivest.com/kenya/our-portfolio' },
   ],
 };
 

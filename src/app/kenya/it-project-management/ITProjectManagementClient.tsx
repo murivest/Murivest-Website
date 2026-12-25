@@ -34,7 +34,7 @@ export default function ITProjectManagementClient() {
             </h1>
             <p className="text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed mb-8">
               Managing property doesn't have to be stressful, messy, or expensive.
-              At Murivest Realty, we built a smarter way: IT Property Management designed for today's landlords and tenants.
+              At Murivest Group Ltd, we built a smarter way: IT Property Management designed for today's landlords and tenants.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
               <button
@@ -172,7 +172,7 @@ export default function ITProjectManagementClient() {
               onClick={() => handleWhatsAppContact("I'm ready to switch to IT Property Management and save 50% on fees.")}
               className="bg-amber-600 hover:bg-amber-700 text-white px-8 py-4 rounded-lg font-medium transition-all duration-300 flex items-center justify-center mx-auto group shadow-2xl hover:shadow-amber-500/25"
             >
-              🚀 Take control of your properties with Murivest Realty
+              🚀 Take control of your properties with Murivest Group Ltd
               <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </button>
           </div>

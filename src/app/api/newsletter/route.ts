@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
     // 1. Internal notification (refined design)
     await transporter.sendMail({
       from: `"Murivest Intelligence" <${process.env.SMTP_USER}>`,
-      to: process.env.NEWSLETTER_EMAIL || process.env.CONTACT_EMAIL || 'info@murivest.co.ke',
+      to: process.env.NEWSLETTER_EMAIL || process.env.CONTACT_EMAIL || 'capital@murivest.com',
       subject: `New Subscriber: ${email}`,
       html: `<!DOCTYPE html>
 <html>
@@ -149,7 +149,7 @@ export async function POST(request: NextRequest) {
     <div class="footer">
       <p><strong>Murivest Group Ltd</strong></p>
       <p>Westlands Business District<br />Nairobi, Kenya</p>
-      <p>+254 115 277 610<br />info@murivest.co.ke</p>
+      <p>+254 115 277 610<br />capital@murivest.com</p>
     </div>
   </div>
 </body>
@@ -340,7 +340,7 @@ export async function POST(request: NextRequest) {
     <div class="footer">
       <p><strong>Murivest Group Ltd</strong></p>
       <p>Westlands Business District, Nairobi, Kenya</p>
-      <p>+254 115 277 610 | info@murivest.co.ke</p>
+      <p>+254 115 277 610 | capital@murivest.com</p>
       <p style="margin-top:12px; font-size:10px;">You received this email because you subscribed to Murivest Market Intelligence. To unsubscribe, reply with "Unsubscribe" in the subject line.</p>
     </div>
   </div>

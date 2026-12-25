@@ -470,7 +470,7 @@ export default function OffMarketPage() {
                   exclusively to mandated partners and qualified institutional investors under NDA.
                 </p>
                 <a
-                  href="mailto:capital@murivest.co.ke?subject=Off-Market Portfolio Access Request"
+                  href="mailto:capital@murivest.com?subject=Off-Market Portfolio Access Request"
                   className="flex items-center justify-between w-full py-4 px-5 border border-white/20 hover:border-[#B8956B] text-[10px] tracking-[0.25em] uppercase text-white/80 hover:text-white transition-all group"
                 >
                   <span>Request Portfolio Access</span>
@@ -528,7 +528,7 @@ export default function OffMarketPage() {
           <p className="text-[11px] text-[#8B8680] leading-relaxed max-w-2xl mx-auto font-light">
             All properties are subject to availability and require qualified investor verification.
             Full due diligence materials provided under NDA. Past performance is not indicative of
-            future returns. Murivest Realty Ltd is a licensed real estate agency regulated by the
+            future returns. Murivest Group Ltd is a licensed real estate agency regulated by the
             Estate Agents Registration Board of Kenya.
           </p>
         </div>

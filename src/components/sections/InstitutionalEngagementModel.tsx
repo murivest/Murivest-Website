@@ -19,7 +19,7 @@ const platforms = [
       'Prime Commercial Nodes',
     ],
     image: '/nairobi.webp',
-    href: '/platforms/core-office',
+    href: '/kenya/commercial-real-estate',
   },
   {
     id: '02',
@@ -33,7 +33,7 @@ const platforms = [
       'Defensive Structure',
     ],
     image: '/mall.avif',
-    href: '/platforms/mixed-use',
+    href: '/kenya/commercial-real-estate',
   },
   {
     id: '03',
@@ -47,7 +47,7 @@ const platforms = [
       'Transport Corridors',
     ],
     image: '/p/IMG-20250813-WA0001.jpg',
-    href: '/platforms/logistics',
+    href: '/kenya/commercial-real-estate',
   },
   {
     id: '04',

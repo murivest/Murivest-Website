@@ -250,17 +250,37 @@ CREATE TABLE IF NOT EXISTS newsletter_subscriptions (
 
 CREATE TABLE IF NOT EXISTS contact_inquiries (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    reference TEXT,
     name TEXT NOT NULL,
     email TEXT NOT NULL,
     phone TEXT,
     organisation TEXT,
-    subject TEXT,
-    message TEXT NOT NULL,
+    subject TEXT DEFAULT 'General inquiry',
+    message TEXT NOT NULL DEFAULT '',
     status TEXT DEFAULT 'new' CHECK (status IN ('new', 'contacted', 'qualified', 'closed')),
     assigned_to UUID REFERENCES profiles(id),
+    country_code TEXT,
+    country_of_residence TEXT,
+    investment_range TEXT,
+    property_type TEXT,
+    budget TEXT,
+    objectives TEXT,
+    page_url TEXT,
+    referrer TEXT,
+    source TEXT,
+    medium TEXT,
+    campaign TEXT,
+    marketing_consent BOOLEAN NOT NULL DEFAULT false,
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_contact_inquiries_reference
+    ON contact_inquiries(reference) WHERE reference IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_contact_inquiries_country ON contact_inquiries(country_code);
+CREATE INDEX IF NOT EXISTS idx_contact_inquiries_country_of_residence ON contact_inquiries(country_of_residence);
+CREATE INDEX IF NOT EXISTS idx_contact_inquiries_created_at ON contact_inquiries(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_contact_inquiries_email ON contact_inquiries(email);
 
 -- ============================================
 -- INDEXES FOR PERFORMANCE

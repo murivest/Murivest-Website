@@ -270,7 +270,7 @@ export default async function PropertyDetailPage({ params }: Props) {
             <p className="text-[10px] text-[#8B8680] leading-relaxed text-center max-w-3xl mx-auto">
               All information is confidential and provided for qualified investors only. 
               Past performance is not indicative of future returns. All figures are indicative and subject to final due diligence.
-              Murivest Realty Pte Ltd — Licensed Real Estate Agency.
+              Murivest Group Ltd Pte Ltd — Licensed Real Estate Agency.
             </p>
           </div>
         </section>

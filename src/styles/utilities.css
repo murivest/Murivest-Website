@@ -35,15 +35,6 @@
     overflow: hidden;
   }
 
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-
   /* Luxury Design Utilities */
   .luxury-spacing {
     @apply py-24 lg:py-32;

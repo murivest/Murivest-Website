@@ -597,7 +597,7 @@ export default function BookConsultationPage() {
                 Engagement lead — United Kingdom desk
               </p>
               <h3 className={`${SEASONS} mt-4 mb-4 text-[1.15rem] leading-[1.3] text-[#2C2C2C]`}>
-                [Name]
+                Mark Muriithi
               </h3>
               <p className="tnr text-[13px] leading-[1.8] text-[#5A5A5A]">
                 Leads consultations and subsequent engagements across the United Kingdom practice — requirement, qualification, mandate definition and reporting. Profiles are published as appointments are confirmed. In the meantime, consultations are requested through this page and general enquiries are received through the <Link href="/united-kingdom/contact" className={INLINE_LINK}>contact</Link> desk.

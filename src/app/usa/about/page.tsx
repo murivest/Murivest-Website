@@ -128,7 +128,7 @@ const SERVICES = [
   {
     title: 'Acquisition Advisory',
     desc: 'Defined acquisition briefs, off-market and brokered sourcing, and institutional underwriting before a letter of intent is signed.',
-    href: '/usa/multifamily',
+    href: '/usa/properties/multifamily',
   },
   {
     title: 'Disposition & Exit Strategy',
@@ -161,7 +161,7 @@ const SECTORS = [
   {
     title: 'Multifamily',
     desc: 'Our core US focus. Stabilised and value-add apartment communities, 1031 exchange replacements and portfolio sequencing.',
-    href: '/usa/multifamily',
+    href: '/usa/properties/multifamily',
     primary: true,
   },
   { title: 'Industrial & Logistics', desc: 'Warehouse, distribution and last-mile assets.', href: '/usa', primary: false },
@@ -253,9 +253,9 @@ const FAQS = [
 
 const RELATED = [
   { label: '1031 Exchange into Multifamily', href: '/usa/1031-exchange' },
-  { label: 'US Multifamily Advisory', href: '/usa/multifamily' },
+  { label: 'US Multifamily Advisory', href: '/usa/properties/multifamily' },
   { label: 'Global Research', href: '/research' },
-  { label: 'Governance & Mandate Standards', href: '/governance' },
+  { label: 'Governance & Mandate Standards', href: '/compliance' },
 ];
 
 /* ─── SHARED STYLES ───────────────────────────────────────────── */
@@ -751,7 +751,7 @@ export default function USAAboutPage() {
           </div>
 
           <div className="mt-14">
-            <TextLink href="/governance" dark>
+            <TextLink href="/compliance" dark>
               Governance & Mandate Standards
             </TextLink>
           </div>

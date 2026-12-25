@@ -131,7 +131,7 @@ export default function UaePropertyClientView({
       <nav className="bg-[#1B4332] border-b border-[#2D5A45]">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-4">
           <div className="flex items-center justify-between">
-            <Link href="/uae-properties" className="group flex items-center gap-3 hover:opacity-80 transition-opacity">
+            <Link href="/united-arab-emirates/listings" className="group flex items-center gap-3 hover:opacity-80 transition-opacity">
               <div className="w-9 h-9 border border-white/20 flex items-center justify-center group-hover:border-white/50 transition-colors">
                 <ArrowLeft size={14} className="text-white" strokeWidth={1.5} />
               </div>
@@ -145,7 +145,7 @@ export default function UaePropertyClientView({
               <span className="hidden lg:flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase text-white/40">
                 <Link href="/" className="hover:text-white/70 transition-colors">Murivest</Link>
                 <span>/</span>
-                <Link href="/uae-properties" className="hover:text-white/70 transition-colors">UAE</Link>
+                <Link href="/united-arab-emirates/listings" className="hover:text-white/70 transition-colors">UAE</Link>
                 <span>/</span>
                 <span className="text-white/70 max-w-[200px] truncate">{property.title}</span>
               </span>

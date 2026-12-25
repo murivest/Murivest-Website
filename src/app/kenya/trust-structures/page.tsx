@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     images: ['/kenya-night.webp'],
   },
   alternates: {
-    canonical: 'https://murivest.com/trust-structures',
+    canonical: 'https://murivest.com/kenya/trust-structures',
   },
 }
 

@@ -1,355 +1,329 @@
-﻿import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, Target, FileText, ShieldCheck, TrendingUp } from "lucide-react";
-import { Section, SectionHeading, Eyebrow } from "../components/Section";
-import CTABanner from "../components/CTABanner";
-import { SITE } from "../lib/site";
+﻿import type { Metadata } from 'next';
+import EditorialPage, {
+  type EditorialFaq,
+  type EditorialSection,
+  type EditorialStat,
+} from '../components/EditorialPage';
+
+const BASE = 'https://murivest.com';
+const PATH = '/usa/invest';
+const URL = `${BASE}${PATH}`;
+const LAST_REVIEWED = '2026-11-21';
+
+const TITLE = 'Invest | US Commercial Real Estate Investment Advisory | Murivest';
+const DESCRIPTION =
+  'Murivest’s US invest platform: mandate-led strategies, investment criteria, written mandates and confidential opportunities in commercial real estate for institutions, family offices and private capital.';
 
 export const metadata: Metadata = {
-  title: "Invest — USA Commercial Real Estate Investment Advisory",
-  description:
-    "Murivest Group's USA invest platform: investment strategies, criteria, mandates, and opportunities for institutional investors, family offices, and private equity.",
-  alternates: { canonical: `https://${SITE.domain}/usa/invest` },
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: [
+    'US commercial real estate investment advisory',
+    'institutional real estate mandates',
+    'commercial real estate investment criteria',
+    'off-market commercial real estate opportunities',
+    'family office real estate advisory USA',
+    'private equity real estate sourcing',
+    'mandate-based real estate advisory',
+    'commercial real estate underwriting',
+    'Murivest Group Ltd',
+  ],
+  alternates: { canonical: URL },
   openGraph: {
-    title: "Invest — USA Commercial Real Estate Investment Advisory",
-    description:
-      "Explore Murivest's investment strategies, criteria, mandates, and opportunities across U.S. commercial real estate.",
-    url: `https://${SITE.domain}/usa/invest`,
+    title: TITLE,
+    description: DESCRIPTION,
+    url: URL,
+    siteName: 'Murivest Group Ltd',
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
+  robots: {
+    index: true,
+    follow: true,
+    'max-snippet': -1,
+    'max-image-preview': 'large',
   },
 };
 
-const INVEST_PILLARS = [
+const CRUMBS = [
+  { name: 'Home', path: '/' },
+  { name: 'United States', path: '/usa' },
+  { name: 'Invest', path: PATH },
+];
+
+const STATS: EditorialStat[] = [
+  { value: '4 Pillars', label: 'Strategy, criteria, mandate, opportunity' },
+  { value: '6 Sectors', label: 'Multifamily, industrial, logistics, office, retail, data centres' },
+  { value: 'Mandate-only', label: 'Written scope before any work begins' },
+  { value: 'KYC/AML', label: 'Verification before confidential disclosure' },
+];
+
+const SECTIONS: EditorialSection[] = [
   {
-    href: "/usa/invest/strategies",
-    icon: TrendingUp,
-    title: "Strategies",
-    description:
-      "From core-plus to opportunistic and development, our mandate-driven strategies are tailored to specific return, risk, and hold-period objectives.",
+    id: 'platform',
+    eyebrow: 'The Invest Platform',
+    title: 'Capital meets discipline',
+    titleEm: 'before it meets a deal.',
+    paragraphs: [
+      'Murivest’s US invest platform is built for investors who treat commercial real estate as a long-term institutional allocation rather than a transaction. We do not carry inventory, manage a proprietary fund or earn a spread on the other side of a trade. We work by written mandate, representing one principal at a time.',
+      'The platform has four connected parts: the strategy that sets the income and risk profile, the criteria that translate it into an acquisition brief, the mandate that governs how we act, and the opportunity set that reaches qualified investors confidentially. Each part is documented, and each decision is recorded against the brief.',
+      'Every engagement is advisory and mandate-based. We work alongside your investment committee, family advisers, tax counsel and lenders; we do not replace them. KYC/AML verification and confidentiality precede any asset-level disclosure, and no engagement begins until scope, fees and reporting are agreed in writing.',
+    ],
+    atAGlance:
+      'A mandate-led investment advisory for US commercial real estate. Four pillars — strategies, criteria, mandates and opportunities — give institutional investors, family offices, private equity and private principals a single, disciplined route from allocation decision to executed transaction.',
   },
   {
-    href: "/usa/invest/criteria",
-    icon: FileText,
-    title: "Criteria",
-    description:
-      "Clear, institutional-grade investment criteria across asset types, markets, and deal structures — serving as the foundation of every Murivest engagement.",
+    id: 'pillars',
+    variant: 'cards',
+    eyebrow: 'Four Pillars',
+    title: 'One platform,',
+    titleEm: 'four connected disciplines.',
+    intro:
+      'Each pillar answers a different question a principal must settle before capital is committed: what profile, by what standard, under what authority, and through which opportunities.',
+    cards: [
+      {
+        tag: 'Allocation',
+        title: 'Strategies',
+        desc: 'Core-plus, value-add, opportunistic and development mandates matched to your income, risk and hold-period objectives — with the trade-offs stated plainly.',
+      },
+      {
+        tag: 'Underwriting',
+        title: 'Criteria',
+        desc: 'Sector-specific and market-specific parameters written into a brief, so every opportunity is tested against the same institutional standard.',
+      },
+      {
+        tag: 'Governance',
+        title: 'Mandates',
+        desc: 'Acquisition, disposition, financing and development engagements documented under written scope, with defined decision gates and reporting.',
+      },
+      {
+        tag: 'Access',
+        title: 'Opportunities',
+        desc: 'Off-market and brokered opportunities presented confidentially to qualified investors whose criteria, strategy and timing fit.',
+      },
+    ],
   },
   {
-    href: "/usa/invest/mandates",
-    icon: ShieldCheck,
-    title: "Mandates",
-    description:
-      "How we engage with investors. Confidential, structured mandates aligned to your objectives — whether acquiring, disposing, financing, or developing.",
+    id: 'sectors',
+    variant: 'table',
+    eyebrow: 'Sector Coverage',
+    title: 'Six sectors, one underwriting discipline.',
+    intro:
+      'Coverage is deliberately concentrated where we can test a transaction properly: rent, vacancy, capital expenditure, exit liquidity and the debt market that supports it.',
+    table: {
+      caption: 'Exhibit A · Sector coverage at a glance',
+      sideNote: 'Typical mandate focus only',
+      columns: ['Sector', 'Typical mandate', 'Capital profile', 'Principal risks'],
+      rows: [
+        ['Office', 'Value-add, opportunistic', 'Selective, repositioning-led', 'Occupancy, refinancing, capex'],
+        ['Industrial', 'Core-plus, value-add', 'Manufacturing and flex', 'Tenant concentration, reversion'],
+        ['Logistics', 'Core-plus, development', 'Big-box and last-mile', 'Rent benchmarks, supply pipeline'],
+        ['Multifamily', 'Core-plus, value-add, development', 'Agency debt, long holds', 'Supply pipeline, rent regulation'],
+        ['Retail', 'Core-plus, value-add', 'Grocery-anchored, necessity', 'Lease rollover, e-commerce'],
+        ['Data Centres', 'Opportunistic, development', 'Contracted power, long leases', 'Power costs, obsolescence'],
+      ],
+      note:
+        'Sector summaries describe typical mandate parameters only. Income, capital outcomes and exit proceeds depend on asset selection, execution and market conditions, and are not promised. Each mandate is calibrated to the individual investor’s written brief.',
+    },
   },
   {
-    href: "/usa/invest/opportunities",
-    icon: Target,
-    title: "Opportunities",
-    description:
-      "A curated view of mandates and opportunities currently being executed or sourced. Accessible to qualified investors on a confidential basis.",
+    id: 'process',
+    variant: 'steps',
+    eyebrow: 'How a Mandate Works',
+    title: 'From first briefing to closing,',
+    titleEm: 'a documented path.',
+    intro:
+      'The sequence below is the same whether the mandate is a single acquisition or a multi-asset programme. What changes is the scope, not the standard.',
+    steps: [
+      {
+        step: '01',
+        title: 'Confidential briefing',
+        desc: 'We establish objectives, constraints, time horizon, tax position (in coordination with your advisers) and reporting expectations in one structured conversation.',
+      },
+      {
+        step: '02',
+        title: 'Written scope and KYC/AML',
+        desc: 'Scope, fee basis, exclusivity (if any), decision gates and reporting cadence are documented. KYC/AML verification is completed before asset-level information is exchanged.',
+      },
+      {
+        step: '03',
+        title: 'Sourcing and underwriting',
+        desc: 'Opportunities are sourced through our off-market and brokered network, tested against your written criteria, and presented with a clear recommendation or a clear rejection.',
+      },
+      {
+        step: '04',
+        title: 'Execution and reporting',
+        desc: 'We coordinate diligence, financing, legal counsel and counterparties through closing, and report against the mandate at the agreed cadence until the engagement is complete.',
+      },
+    ],
+  },
+  {
+    id: 'governance',
+    variant: 'dark',
+    eyebrow: 'Governance and Conflicts',
+    title: 'Advice without',
+    titleEm: 'a captive product.',
+    intro:
+      'Institutional capital should not have to decode its adviser’s incentives. Our model is deliberately narrow so that the recommendation can be tested against the brief alone.',
+    cards: [
+      {
+        title: 'No proprietary inventory',
+        desc: 'We do not sell our own assets or prioritise a captive fund. Every recommendation is tested against your written brief and nothing else.',
+      },
+      {
+        title: 'Mandate-only engagements',
+        desc: 'We act only under written scope, with defined fees and reporting. No engagement begins on a handshake or an implied exclusivity.',
+      },
+      {
+        title: 'Conflicts disclosed in writing',
+        desc: 'Where an existing relationship touches a transaction, we disclose it before work begins and step back where that is the cleaner course.',
+      },
+      {
+        title: 'Advisory, not exemption',
+        desc: 'We provide commercial real estate advice and sourcing. Tax, legal, accounting and securities advice remain with your appointed professional advisers.',
+      },
+      {
+        title: 'Confidentiality by default',
+        desc: 'Your objectives, portfolio and identity are shared only with parties you approve, under NDA where required and always on a need-to-know basis.',
+      },
+      {
+        title: 'Independent of capital',
+        desc: 'We do not depend on a single lender, fund or sponsor to complete a mandate, which keeps our recommendation honest and our sequencing independent.',
+      },
+    ],
+    quote:
+      'A mandate is not a sales instruction. It is a written record of how capital should be advised, and by whom.',
+  },
+  {
+    id: 'engage',
+    variant: 'cta',
+    eyebrow: 'Engage Murivest',
+    title: 'Begin a confidential briefing.',
+    ctaTitle: 'Start with a confidential briefing.',
+    ctaEm: 'Then commit only to a written scope.',
+    ctaLabel: 'Request a Confidential Briefing',
+    ctaHref: '/usa/contact',
   },
 ];
 
-export default function InvestPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": `https://${SITE.domain}/usa/invest/#webpage`,
-    url: `https://${SITE.domain}/usa/invest`,
-    name: "Invest — USA Commercial Real Estate Investment Advisory",
-    description:
-      "Investment strategies, criteria, mandates, and opportunities for institutional investors across U.S. commercial real estate.",
-    isPartOf: { "@type": "WebSite", "@id": `https://${SITE.domain}/#website` },
-    inLanguage: "en-US",
-    about: { "@id": `https://${SITE.domain}/usa/#organization` },
-    breadcrumb: {
-      "@id": `https://${SITE.domain}/usa/invest/#breadcrumb`,
+const FAQS: EditorialFaq[] = [
+  {
+    question: 'What is the Murivest US invest platform?',
+    answer:
+      'It is our mandate-led advisory platform for US commercial real estate. It brings together four connected disciplines — investment strategies, investment criteria, written mandates and confidential opportunities — so that institutional investors, family offices, private equity and private principals can move from an allocation decision to an executed transaction under one documented standard.',
+  },
+  {
+    question: 'Is Murivest a fund, a broker or an adviser?',
+    answer:
+      'Murivest is a mandate-based commercial real estate advisory and sourcing firm. We do not manage a proprietary fund, hold inventory or act as a licensed US real estate broker or dealer. Where a transaction requires licensed brokerage, securities or tax advice, we coordinate with appropriately licensed US professionals appointed by the investor.',
+  },
+  {
+    question: 'What size of mandate do you accept?',
+    answer:
+      'We do not publish a minimum ticket. We consider mandates where the investment programme is large enough to support institutional-quality underwriting, diligence and reporting, and where the brief fits our sector and market coverage. Each engagement is assessed individually, and we will say plainly when we are not the right adviser for a requirement.',
+  },
+  {
+    question: 'How are your fees structured?',
+    answer:
+      'Fees are agreed in writing before work begins, typically combining a retainer with success-based elements or a fixed-scope fee. Every component is set out in the mandate letter. We do not accept undisclosed compensation from counterparties, and any third-party fee payable in a transaction is disclosed to the principal.',
+  },
+  {
+    question: 'Which sectors and markets do you cover?',
+    answer:
+      'We focus on six sectors — office, industrial, logistics, multifamily, retail and data centres — across primary and secondary US metropolitan areas. Market selection within a mandate is driven by employment depth, supply discipline, transaction liquidity and the availability of debt on sensible terms, not by a national headline.',
+  },
+  {
+    question: 'Do you provide tax, legal or securities advice?',
+    answer:
+      'No. Murivest provides commercial real estate advisory and sourcing only. Nothing on this page or in our reports is tax, legal, accounting or investment advice, and nothing constitutes an offer of securities. We work with your tax counsel, lawyers and licensed professionals and can coordinate with them throughout a mandate.',
+  },
+  {
+    question: 'How is confidentiality protected?',
+    answer:
+      'KYC/AML verification is completed and confidentiality terms are agreed before any asset-level disclosure. Your objectives, portfolio composition and identity are shared only with counterparties you approve, on a need-to-know basis, under NDA where required. Data-room access is logged and controlled.',
+  },
+  {
+    question: 'How do I begin a conversation?',
+    answer:
+      'Submit a confidential enquiry through our contact page setting out the broad objective, the sectors and markets under consideration, and the timeline. We will arrange a briefing to test the fit and, if it makes sense, follow with a short written scope proposal before any engagement letter is signed.',
+  },
+];
+
+const RELATED = [
+  { label: 'Investment Strategies', href: '/usa/invest/strategies' },
+  { label: 'Investment Criteria', href: '/usa/invest/criteria' },
+  { label: 'Investor Mandates', href: '/usa/invest/mandates' },
+  { label: 'Investment Opportunities', href: '/usa/invest/opportunities' },
+  { label: 'Investor Profiles', href: '/usa/investors' },
+  { label: '1031 Exchange Advisory', href: '/usa/1031-exchange' },
+];
+
+const NOTICE =
+  'This page is general information about Murivest’s US investment advisory platform. It is not tax, legal, accounting, investment or securities advice, and nothing here promises a return or an investment outcome. Murivest provides advisory and sourcing services on a mandate-only basis under written scope, subject to KYC/AML verification and confidentiality. All transactions depend on asset selection, execution and market conditions, and are undertaken alongside the investor’s own licensed US professionals.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${URL}#webpage`,
+      url: URL,
+      name: TITLE,
+      description: DESCRIPTION,
+      inLanguage: 'en-US',
+      dateModified: LAST_REVIEWED,
+      isPartOf: { '@id': `${BASE}/#website` },
+      about: { '@id': `${BASE}/#organization` },
+      breadcrumb: { '@id': `${URL}#breadcrumb` },
+      mainEntity: { '@id': `${URL}#faq` },
     },
-  };
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${URL}#breadcrumb`,
+      itemListElement: CRUMBS.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: `${BASE}${c.path === '/' ? '' : c.path}`,
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${URL}#faq`,
+      mainEntity: FAQS.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    },
+  ],
+};
 
+export default function InvestPage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-[#1B4332] py-24">
-        <div className="absolute inset-0 bg-gradient-to-br from-navy-950 via-ink-950 to-ink-900" />
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <Eyebrow className="text-gold-400">Invest Platform</Eyebrow>
-            <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight text-white sm:text-5xl text-balance">
-              Institutional-grade investment advisory across U.S. commercial real estate
-            </h1>
-            <p className="mt-6 text-lg leading-relaxed text-white">
-              Murivest's invest platform connects sophisticated capital with
-              structured mandates, disciplined underwriting, and outcome-first
-              advisory across every major U.S. CRE sector.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/usa/contact"
-                className="group flex items-center justify-center gap-2 rounded-lg bg-gold-400 px-6 py-3 text-sm font-semibold text-[#0F2E22] transition-all hover:bg-[#C9A87C]"
-              >
-                Discuss a Mandate
-                <ArrowRight
-                  size={16}
-                  className="transition-transform group-hover:translate-x-0.5"
-                />
-              </Link>
-              <Link
-                href="/usa/invest/strategies"
-                className="flex items-center justify-center rounded-lg border border-[#C9A87C] px-6 py-3 text-sm font-semibold text-white transition-all hover:border-ink-400 hover:bg-[#2D5A45]"
-              >
-                Explore Strategies
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Pillars */}
-      <Section className="py-20">
-        <SectionHeading
-          eyebrow="The Invest Platform"
-          title="Four pillars of institutional investment advisory"
-          description="From strategy through execution, Murivest's invest platform provides a structured framework for sophisticated capital."
-        />
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {INVEST_PILLARS.map((pillar) => (
-            <Link
-              key={pillar.href}
-              href={pillar.href}
-              className="group flex flex-col rounded-xl border border-[#E8E6E1] bg-white p-6 transition-all hover:border-[#B8956B] hover:shadow-lg hover:shadow-ink-900/5"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#1B4332] text-gold-400 transition-colors group-hover:bg-[#B8956B]">
-                <pillar.icon size={22} />
-              </div>
-              <h3 className="mt-4 font-serif text-xl font-semibold text-[#2C2C2C] group-hover:text-[#B8956B] transition-colors">
-                {pillar.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#8B8680]">
-                {pillar.description}
-              </p>
-              <span className="mt-4 flex items-center gap-1.5 text-sm font-medium text-[#B8956B]">
-                Learn more
-                <ArrowRight
-                  size={16}
-                  className="transition-all group-hover:translate-x-1"
-                />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </Section>
-
-      {/* Mandate mindset */}
-      <Section className="py-20 bg-[#FAF9F6]">
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div>
-            <Eyebrow>Mandate-Driven Advisory</Eyebrow>
-            <h2 className="mt-3 font-serif text-3xl font-semibold leading-tight text-[#2C2C2C] sm:text-4xl">
-              Outcome-first thinking for every engagement
-            </h2>
-            <div className="mt-6 space-y-4 text-lg leading-relaxed text-[#8B8680]">
-              <p>
-                Institutional investors do not need another adviser with a
-                proprietary fund to sell or a balance sheet to manage. They need
-                a disciplined, mandate-driven intermediary whose only agenda is
-                to represent their interests with precision and transparency.
-              </p>
-              <p>
-                Every Murivest engagement begins with a clearly defined mandate:
-                the specific outcome you seek, the risk parameters you accept,
-                and the metrics by which success is measured. From there, we
-                execute with the underwriting discipline, market intelligence,
-                and counterparty relationships that institutional capital
-                requires.
-              </p>
-            </div>
-            <div className="mt-8 flex items-center gap-2 text-sm font-medium text-[#B8956B]">
-              <ShieldCheck size={18} className="text-gold-500" />
-              <span>Independent. Conflict-free. Mandate-driven.</span>
-            </div>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {[
-              { stat: "6", label: "Property type specializations" },
-              { stat: "40+", label: "U.S. metro markets covered" },
-              { stat: "100%", label: "Mandate-based engagements" },
-              { stat: "0", label: "Proprietary fund conflicts" },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-xl border border-[#E8E6E1] bg-white p-6 transition-shadow hover:shadow-md"
-              >
-                <div className="font-serif text-4xl font-semibold text-[#B8956B]">
-                  {item.stat}
-                </div>
-                <div className="mt-2 text-sm text-[#8B8680]">{item.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </Section>
-
-      {/* Who we serve */}
-      <Section className="py-20 bg-[#0F2E22]">
-        <div className="max-w-3xl">
-          <Eyebrow className="text-gold-400">Who We Serve</Eyebrow>
-          <h2 className="mt-3 font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl">
-            Sophisticated capital across the institutional spectrum
-          </h2>
-          <p className="mt-4 text-lg leading-relaxed text-[#C9A87C]">
-            Murivest serves a focused client base — from pension funds and
-            endowments to private equity and family offices — with the
-            analytical rigor and confidentiality that institutional investors
-            demand.
-          </p>
-        </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          <div className="rounded-xl border border-navy-700 bg-[#1B4332]/50 p-6">
-            <h3 className="font-serif text-xl font-semibold text-white">
-              Institutional Investors
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#C9A87C]">
-              Pension funds, endowments, insurance companies, and registered
-              investment advisors pursuing acquisition, disposition, and
-              portfolio rebalancing across U.S. commercial real estate.
-            </p>
-          </div>
-          <div className="rounded-xl border border-navy-700 bg-[#1B4332]/50 p-6">
-            <h3 className="font-serif text-xl font-semibold text-white">
-              Private Equity & Family Offices
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#C9A87C]">
-              Private equity real estate funds, single-family offices, and
-              multi-family offices seeking direct investments with
-              institutional-quality underwriting and execution.
-            </p>
-          </div>
-          <div className="rounded-xl border border-navy-700 bg-[#1B4332]/50 p-6">
-            <h3 className="font-serif text-xl font-semibold text-white">
-              Operating Partners & Sponsors
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#C9A87C]">
-              Developers and operating partners seeking capital partners,
-              disposition advisory, or leasing strategy for institutional-grade
-              commercial real estate projects.
-            </p>
-          </div>
-        </div>
-      </Section>
-
-      {/* Connected pages */}
-      <Section className="py-20">
-        <SectionHeading
-          eyebrow="Explore Further"
-          title="Related advisory resources"
-          description="Dive deeper into Murivest's invest platform through our dedicated strategy, criteria, mandate, and opportunity pages."
-        />
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <Link
-            href="/usa/invest/strategies"
-            className="group flex flex-col rounded-xl border border-[#E8E6E1] bg-white p-6 transition-all hover:border-[#B8956B] hover:shadow-lg"
-          >
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-500">
-              Strategy
-            </span>
-            <h3 className="mt-2 font-serif text-2xl font-semibold text-[#2C2C2C] group-hover:text-[#B8956B] transition-colors">
-              Investment Strategies
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#8B8680]">
-              Core-plus, value-add, opportunistic, and development strategies
-              tailored to specific return, risk, and hold-period objectives.
-            </p>
-            <span className="mt-4 flex items-center gap-1.5 text-sm font-medium text-[#B8956B]">
-              View strategies
-              <ArrowRight
-                size={16}
-                className="transition-all group-hover:translate-x-1"
-              />
-            </span>
-          </Link>
-          <Link
-            href="/usa/invest/criteria"
-            className="group flex flex-col rounded-xl border border-[#E8E6E1] bg-white p-6 transition-all hover:border-[#B8956B] hover:shadow-lg"
-          >
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-500">
-              Criteria
-            </span>
-            <h3 className="mt-2 font-serif text-2xl font-semibold text-[#2C2C2C] group-hover:text-[#B8956B] transition-colors">
-              Investment Criteria
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#8B8680]">
-              Institutional-grade criteria across asset types, markets, and deal
-              structures — the foundation of every Murivest mandate.
-            </p>
-            <span className="mt-4 flex items-center gap-1.5 text-sm font-medium text-[#B8956B]">
-              View criteria
-              <ArrowRight
-                size={16}
-                className="transition-all group-hover:translate-x-1"
-              />
-            </span>
-          </Link>
-          <Link
-            href="/usa/invest/mandates"
-            className="group flex flex-col rounded-xl border border-[#E8E6E1] bg-white p-6 transition-all hover:border-[#B8956B] hover:shadow-lg"
-          >
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-500">
-              Mandates
-            </span>
-            <h3 className="mt-2 font-serif text-2xl font-semibold text-[#2C2C2C] group-hover:text-[#B8956B] transition-colors">
-              Investor Mandates
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#8B8680]">
-              How we engage with sophisticated capital — confidential,
-              structured mandates aligned to your acquisition, disposition,
-              financing, or development objectives.
-            </p>
-            <span className="mt-4 flex items-center gap-1.5 text-sm font-medium text-[#B8956B]">
-              Learn about mandates
-              <ArrowRight
-                size={16}
-                className="transition-all group-hover:translate-x-1"
-              />
-            </span>
-          </Link>
-          <Link
-            href="/usa/invest/opportunities"
-            className="group flex flex-col rounded-xl border border-[#E8E6E1] bg-white p-6 transition-all hover:border-[#B8956B] hover:shadow-lg"
-          >
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-500">
-              Opportunities
-            </span>
-            <h3 className="mt-2 font-serif text-2xl font-semibold text-[#2C2C2C] group-hover:text-[#B8956B] transition-colors">
-              Current Opportunities
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#8B8680]">
-              A curated view of mandates and opportunities currently being
-              executed or sourced. Accessible to qualified investors on a
-              confidential basis.
-            </p>
-            <span className="mt-4 flex items-center gap-1.5 text-sm font-medium text-[#B8956B]">
-              View opportunities
-              <ArrowRight
-                size={16}
-                className="transition-all group-hover:translate-x-1"
-              />
-            </span>
-          </Link>
-        </div>
-      </Section>
-
-      <CTABanner
-        title="Engage Murivest on your next commercial real estate mandate"
-        description="Whether you are acquiring, disposing, financing, or developing, our team is ready to advise. Start with a confidential consultation."
-        primaryLabel="Request a Mandate"
-        secondaryLabel="Explore Strategies"
-        secondaryHref="/usa/invest/strategies"
-      />
-    </>
+    <EditorialPage
+      eyebrow="Invest Platform"
+      title="A single standard for US real estate"
+      titleEm="capital deployment."
+      description="Strategies, criteria, written mandates and confidential opportunities — the four disciplines that turn an institutional allocation to US commercial real estate into an executed, accountable programme."
+      crumbs={CRUMBS}
+      stats={STATS}
+      sections={SECTIONS}
+      faqs={FAQS}
+      faqsIntro="Direct answers to the questions principals and their advisers ask before appointing Murivest to an investment mandate."
+      related={RELATED}
+      notice={NOTICE}
+      reviewed={LAST_REVIEWED}
+      jsonLd={jsonLd}
+      midCtaAfter={-1}
+      primaryLabel="Request a Mandate"
+      primaryHref="/usa/contact"
+      secondaryLabel="Explore Strategies"
+      secondaryHref="/usa/invest/strategies"
+      closingTitle="Define the brief first."
+      closingEm="The right assets follow."
+      closingDescription="Begin with a confidential briefing. We will map the mandate parameters, the sector and market fit, and the decision gates before any commitment is made."
+    />
   );
 }

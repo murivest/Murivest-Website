@@ -14,9 +14,9 @@ export default function LondonOfficePage() {
       tag="Offices — London"
       heading="European Coverage"
       description="Our London desk serves European pension funds, family offices, and asset managers seeking direct exposure to East African and UK commercial real estate."
-      address="Mayfair, London, United Kingdom"
+      address="12 Berkeley Square, Mayfair, London W1J 6BS, United Kingdom"
       email="london@murivest.com"
-      phone="+44 20 0000 0000"
+      phone="+44 7864 855742"
       hours="Monday – Friday, 9:00 AM – 5:30 PM GMT"
       focus={[
         'European institutional and pension capital coverage',

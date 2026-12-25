@@ -4,17 +4,17 @@ export const SITE_CONFIG = {
   url: 'https://murivest.com',
   ogImage: 'https://murivest.com/image.webp',
   links: {
-    twitter: 'https://twitter.com/murivest',
+    twitter: 'https://twitter.com/murivestrealty',
     linkedin: 'https://linkedin.com/company/murivest-realty-group',
-    facebook: 'https://facebook.com/murivest',
-    instagram: 'https://instagram.com/murivest_realty'
+    facebook: 'https://www.facebook.com/MurivestAfrica',
+    instagram: 'https://www.instagram.com/murivest_group'
   }
 };
 
 export const CONTACT_INFO = {
   phone: '+254 115 277 610',
-  email: 'info@murivest.co.ke',
-  address: 'Westlands Business District, Nairobi, Kenya'
+  email: 'capital@murivest.com',
+  address: '14th Floor, The Lofts, Riverside Drive, Parklands, Nairobi, Kenya'
 };
 
 export const NAVIGATION_ITEMS = [

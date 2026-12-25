@@ -1,43 +1,23 @@
 import type { Metadata } from 'next'
 import Contact from '@/components/Contact'
-import {
-  professionalServiceSchema,
-  breadcrumbSchema,
-  jsonLd,
-} from '@/lib/schema'
 
 export const metadata: Metadata = {
-  title: 'Contact Murivest Group Ltd - Premier Real Estate Investment Consultations',
-  description:
-    'Contact Murivest, East Africa\'s premier commercial real estate services and investment firm. Schedule private consultations for institutional investors, family offices and UHNWI seeking investment services, capital markets, and development strategy across Kenya, UAE, UK, US and Singapore markets. Mandate-based engagements only.',
-  keywords:
-    'contact Murivest Group Ltd, real estate consultation Kenya, property investment advice Kenya, commercial real estate experts Kenya, investment consultation Nairobi, property advisory services Africa, institutional real estate contact, mandate submission',
+  title: 'Contact Murivest Kenya | Murivest Group Ltd',
+  description: 'Contact the Murivest Group Ltd Kenya desk in Nairobi for general enquiries, investment enquiries and institutional advisory mandates.',
+  alternates: { canonical: 'https://murivest.com/kenya/contact' },
   openGraph: {
-    title: 'Contact Murivest - Institutional Real Estate Advisory',
-    description:
-      'Private consultation for institutional real estate investment across East Africa, Middle East, Europe and Asia Pacific. Mandate-based advisory for qualified investors only.',
-    images: ['/image.webp'],
+    title: 'Contact Murivest Kenya | Murivest Group Ltd',
+    description: 'Contact the Murivest Group Ltd Kenya desk in Nairobi for general enquiries, investment enquiries and institutional advisory mandates.',
+    url: 'https://murivest.com/kenya/contact',
+    type: 'website',
+    siteName: 'Murivest Kenya',
   },
 }
 
-const contactSchema = professionalServiceSchema({
-  '@id': 'https://murivest.com/#contact',
-  name: 'Murivest Group Ltd - Contact',
-  description:
-    'Schedule a private consultation with Murivest\'s Capital Analyst team. Mandate-based engagements for institutional investors, family offices, and UHNWI.',
-  telephone: '+254-115-277-610',
-  email: 'capital@murivest.com',
-})
-
 export default function ContactPage() {
   return (
-    <>
-      {jsonLd(contactSchema)}
-      {jsonLd(breadcrumbSchema([
-        { name: 'Home', item: 'https://murivest.com' },
-        { name: 'Contact', item: 'https://murivest.com/contact' },
-      ]))}
-      <Contact />
-    </>
+    <div className="bg-[#FAF9F6] pt-24">
+      <Contact defaultCountry="KE" />
+    </div>
   )
 }

@@ -208,7 +208,7 @@ const Footer: React.FC<FooterProps> = ({ copyrightYear }) => {
   const year = copyrightYear ?? new Date().getFullYear();
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   useEffect(() => {
@@ -410,7 +410,7 @@ const Footer: React.FC<FooterProps> = ({ copyrightYear }) => {
 
           {/* Legal links */}
           <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-4 text-[9px] uppercase tracking-[0.2em] lg:gap-5">
-            <Link href="/legal-compliance" className="text-white/70 transition-colors duration-300 hover:text-[#C9A87C]">
+            <Link href="/compliance" className="text-white/70 transition-colors duration-300 hover:text-[#C9A87C]">
               Compliance
             </Link>
             <span aria-hidden="true" className="h-3 w-px bg-white/20" />

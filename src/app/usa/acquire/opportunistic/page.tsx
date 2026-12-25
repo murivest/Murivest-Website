@@ -779,7 +779,7 @@ export default function OpportunisticPage() {
           </div>
 
           <div className="mt-14">
-            <TextLink href="/governance" dark>
+            <TextLink href="/compliance" dark>
               Governance & Mandate Standards
             </TextLink>
           </div>

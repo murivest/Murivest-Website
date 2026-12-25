@@ -107,7 +107,7 @@ export async function POST(request: Request) {
               ${body.qualificationStatus === 'qualified' ? '<div style="background: rgba(34,197,94,0.1); border-left: 3px solid #22c55e; padding: 15px; margin-top: 30px;"><p style="margin: 0; color: #22c55e;"><strong>PDF ATTACHED & AUTO-DOWNLOAD TRIGGERED</strong></p></div>' : ''}
             </div>
             <div class="footer">
-              <p>Murivest Realty Ltd • Private Capital Advisory</p>
+              <p>Murivest Group Ltd • Private Capital Advisory</p>
             </div>
           </div>
         </body>
@@ -161,7 +161,7 @@ export async function POST(request: Request) {
                 <p style="margin-top: 40px;">Regards,<br><strong style="color: #B8956B;">Murivest Advisory Team</strong></p>
               </div>
               <div class="footer">
-                <p>Murivest Realty Ltd • Nairobi, Kenya</p>
+                <p>Murivest Group Ltd • Nairobi, Kenya</p>
                 <p style="margin-top: 10px; font-size: 0.65rem; color: rgba(250,249,246,0.3);">Confidential. Intended solely for the named recipient.</p>
               </div>
             </div>

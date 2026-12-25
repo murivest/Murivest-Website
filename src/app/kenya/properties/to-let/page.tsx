@@ -513,7 +513,7 @@ export default function PropertiesForRentPage() {
           </div>
           <p className="text-[11px] text-[#8B8680] leading-relaxed max-w-2xl mx-auto font-light">
             All properties are subject to availability and require qualified tenant verification.
-            Full due diligence materials provided upon request. Murivest Realty Ltd is a licensed
+            Full due diligence materials provided upon request. Murivest Group Ltd is a licensed
             real estate agency regulated by the Estate Agents Registration Board of Kenya.
           </p>
         </div>

@@ -102,7 +102,7 @@ const GLOBAL_NAV: NavItem[] = [
         title: 'Leadership',
         links: [
           { label: 'Video Commentary', href: '/videos', sub: 'Market briefings' },
-          { label: 'Murivest Team', href: '/team', sub: 'Cross-border' },
+          { label: 'Murivest Team', href: '/people', sub: 'Cross-border' },
         ],
       },
     ],
@@ -140,7 +140,7 @@ const GLOBAL_NAV: NavItem[] = [
         title: 'Governance',
         links: [
           { label: 'ESG Commitment', href: '/esg-policy', sub: 'Sustainability' },
-          { label: 'Investor Brief', href: '/investor-brief', sub: 'Partners' },
+          { label: 'Investor Relations', href: '/investor-relations', sub: 'Partners' },
         ],
       },
     ],

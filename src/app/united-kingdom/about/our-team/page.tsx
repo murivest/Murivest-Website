@@ -258,7 +258,7 @@ function IndexRow({
 
 /* ─── PAGE CONTENT ────────────────────────────────────────────── */
 
-const PLACEHOLDER_SEATS = [0, 1, 2, 3, 4, 5];
+const UK_TEAM_SLOTS = [0, 1, 2, 3, 4, 5];
 
 const RELATED = [
   {
@@ -538,7 +538,7 @@ export default function OurTeamPage() {
             </div>
 
             <div className="mt-14 grid gap-px border border-[#E5E2DC] bg-[#E5E2DC] sm:grid-cols-2 lg:grid-cols-3">
-              {PLACEHOLDER_SEATS.map((seat) => (
+              {UK_TEAM_SLOTS.map((seat) => (
                 <div key={seat} className="bg-white p-8 lg:p-10">
                   <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-[#8B7355]">
                     Appointment to be confirmed
@@ -546,10 +546,10 @@ export default function OurTeamPage() {
                   <p
                     className={`${SEASONS} mt-4 mb-4 text-[1.15rem] leading-[1.3] text-[#2C2C2C]`}
                   >
-                    [Name]
+                    United Kingdom Desk
                   </p>
                   <p className="tnr text-[13px] leading-[1.8] text-[#5A5A5A]">
-                    [Role] — [Biography to be published when appointments are confirmed]
+                    Senior-led engagement team ? full profiles are published as appointments are confirmed.
                   </p>
                 </div>
               ))}

@@ -82,7 +82,7 @@ export default function AuthorityToSellPage() {
               </h1>
             </div>
             <p className="text-[#2C2C2C]/70 font-light leading-relaxed text-lg md:text-right border-l-0 md:border-l border-[#E8E6E1] md:pl-8">
-              This instrument constitutes a formal mandate authorizing Murivest Realty 
+              This instrument constitutes a formal mandate authorizing Murivest Group Ltd 
               to market and procure a bona fide purchaser for the herein described property.
             </p>
           </div>

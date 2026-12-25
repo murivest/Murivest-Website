@@ -281,7 +281,7 @@ const FAQS = [
 ];
 
 const RELATED = [
-  { label: 'US Multifamily Advisory', href: '/usa/multifamily' },
+  { label: 'US Multifamily Advisory', href: '/usa/properties/multifamily' },
   { label: '1031 Exchange Advisory', href: '/usa/1031-exchange' },
   { label: 'Capital Markets & Financing', href: '/usa/capital' },
   { label: 'About Murivest USA', href: '/usa/about' },
@@ -656,7 +656,7 @@ export default function OffMarketPage() {
                 {WHY[0]}
               </p>
               <p className={`${BODY} mb-8`}>{WHY[1]}</p>
-              <TextLink href="/usa/multifamily">Core Focus: US Multifamily</TextLink>
+              <TextLink href="/usa/properties/multifamily">Core Focus: US Multifamily</TextLink>
             </div>
 
             <div className="lg:col-span-5">
@@ -776,7 +776,7 @@ export default function OffMarketPage() {
           </div>
 
           <div className="mt-14">
-            <TextLink href="/governance" dark>
+            <TextLink href="/compliance" dark>
               Governance & Mandate Standards
             </TextLink>
           </div>

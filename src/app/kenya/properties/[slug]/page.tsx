@@ -187,7 +187,7 @@ export async function generateMetadata({
 
   const canonical =
     seo.canonicalUrl ||
-    `https://murivest.com/properties/${property.slug}`;
+    `https://murivest.com/kenya/properties/${property.slug}`;
 
   return {
     title,
@@ -303,7 +303,7 @@ export default async function PropertyPage({
       popularProperties={(popular || []) as SidebarProperty[]}
       brokerEmail={
         property.broker?.email ||
-        "capital@murivest.co.ke"
+        "capital@murivest.com"
       }
       brokerPhone={
         property.broker?.phone ||

@@ -7,12 +7,6 @@ import React from 'react';
 export async function POST(req: Request) {
   try {
     const data = await req.json();
-    
-    console.log('Received mandate data:', {
-      vendorName: data.vendorName,
-      email: data.email,
-      titleNumber: data.titleNumber
-    });
 
     // Validate required fields
     const requiredFields = ['vendorName', 'vendorId', 'email', 'phone', 
@@ -68,7 +62,7 @@ export async function POST(req: Request) {
 
     // Email recipients
     const sellerEmail = data.email;
-    const companyEmail = 'capital@murivest.co.ke';
+    const companyEmail = 'capital@murivest.com';
     
     console.log('Sending emails to:', { seller: sellerEmail, company: companyEmail });
 
@@ -91,7 +85,7 @@ export async function POST(req: Request) {
                 <tr>
                   <td style="text-align: center; padding: 20px;">
                     <h1 style="color: #d4af37; font-size: 32px; margin: 0; font-weight: 700; letter-spacing: 2px;">
-                      MURIVEST REALTY LIMITED
+                      MURIVEST GROUP LTD
                     </h1>
                     <p style="color: #ffffff; font-size: 14px; margin: 10px 0 0 0; font-weight: 300; letter-spacing: 1px;">
                       Transforming Real Estate Transactions
@@ -131,7 +125,7 @@ export async function POST(req: Request) {
                     </h2>
                     
                     <p style="color: #475569; font-size: 15px; margin: 0 0 35px 0; line-height: 1.7;">
-                      This communication serves as official confirmation that <strong style="color: #0a192f;">Murivest Realty Limited</strong> 
+                      This communication serves as official confirmation that <strong style="color: #0a192f;">Murivest Group Ltd</strong> 
                       has been granted formal authority to market and facilitate the sale of the property detailed below, 
                       pursuant to the terms and conditions herein contained.
                     </p>
@@ -224,7 +218,7 @@ export async function POST(req: Request) {
                             <strong>Authorization & Verification:</strong> By execution of this mandate, the Vendor hereby 
                             confirms that all information provided herein is true, accurate, and complete to the best of 
                             their knowledge. The Vendor further warrants that they possess the requisite legal authority 
-                            to effect the sale of the aforementioned property. Murivest Realty Limited is hereby 
+                            to effect the sale of the aforementioned property. Murivest Group Ltd is hereby 
                             authorized to commence marketing activities immediately upon receipt of this formal acknowledgment.
                           </p>
                         </td>
@@ -267,7 +261,7 @@ export async function POST(req: Request) {
                 <tr>
                   <td style="text-align: center; padding-bottom: 25px;">
                     <h3 style="color: #d4af37; font-size: 22px; margin: 0 0 12px 0; font-weight: 800;">
-                      Murivest Realty Limited
+                      Murivest Group Ltd
                     </h3>
                     <p style="color: #e2e8f0; font-size: 14px; margin: 0; font-weight: 500;">
                       Licensed Real Estate Agency | Estate Agents Registration Board (EARB) Kenya
@@ -282,7 +276,7 @@ export async function POST(req: Request) {
                     </p>
                     <p style="margin: 0 0 12px 0; color: #cbd5e1; font-size: 13px; font-weight: 500;">
                       <strong style="color: #d4af37;">Investments & Mandates:</strong> 
-                       <a href="mailto:capital@murivest.co.ke" style="color: #d4af37; text-decoration: none;">capital@murivest.co.ke</a>
+                       <a href="mailto:capital@murivest.com" style="color: #d4af37; text-decoration: none;">capital@murivest.com</a>
                       | <strong style="color: #d4af37;">Tel:</strong> +254 115 277 610
                     </p>
                     <p style="margin: 25px 0 0 0; color: #94a3b8; font-size: 11px; line-height: 1.6; text-align: justify;">
@@ -294,7 +288,7 @@ export async function POST(req: Request) {
                       <strong>DISCLAIMER:</strong> This mandate acknowledgment does not constitute a legally binding contract until a formal Authority to Sell agreement is executed by both parties.
                     </p>
                     <p style="margin: 25px 0 0 0; color: #94a3b8; font-size: 11px; font-weight: 600;">
-                      © ${new Date().getFullYear()} Murivest Realty Limited. All Rights Reserved. 
+                      © ${new Date().getFullYear()} Murivest Group Ltd. All Rights Reserved. 
                       | <a href="#" style="color: #94a3b8;">Privacy Policy</a> | <a href="#" style="color: #94a3b8;">Terms of Service</a>
                     </p>
                   </td>
@@ -311,8 +305,8 @@ export async function POST(req: Request) {
     // Send email to seller and CC company
     const mailOptions = {
       from: {
-        name: 'Murivest Realty Limited',
-         address: process.env.SMTP_USER || 'capital@murivest.co.ke'
+        name: 'Murivest Group Ltd',
+         address: process.env.SMTP_USER || 'capital@murivest.com'
       },
       to: sellerEmail,
       cc: companyEmail,

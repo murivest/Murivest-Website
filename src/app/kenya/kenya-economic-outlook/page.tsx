@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     'Kenya CRE yields 2026',
     'East Africa property investment',
   ].join(', '),
-  alternates: { canonical: 'https://murivest.com/kenya-economic-outlook' },
+  alternates: { canonical: 'https://murivest.com/kenya/kenya-economic-outlook' },
   openGraph: {
     title: 'Kenya Economic Outlook 2026 | Nairobi CRE Investment Analysis',
     description:
       'Macro intelligence for institutional investors in Kenyan commercial real estate. GDP, KES, inflation, and sector yield impact.',
     type: 'article',
-    url: 'https://murivest.com/kenya-economic-outlook',
+    url: 'https://murivest.com/kenya/kenya-economic-outlook',
     siteName: 'Murivest Group Ltd',
   },
   twitter: {
@@ -55,7 +55,7 @@ const articleSchema = {
   },
   datePublished: '2026-05-12',
   dateModified: '2026-05-12',
-  mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://murivest.com/kenya-economic-outlook' },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://murivest.com/kenya/kenya-economic-outlook' },
 };
 
 const faqSchema = {
@@ -110,12 +110,12 @@ const breadcrumbSchema = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://murivest.com' },
-    { '@type': 'ListItem', position: 2, name: 'Research', item: 'https://murivest.com/research' },
+    { '@type': 'ListItem', position: 2, name: 'Research', item: 'https://murivest.com/kenya/research' },
     {
       '@type': 'ListItem',
       position: 3,
       name: 'Kenya Economic Outlook 2026',
-      item: 'https://murivest.com/kenya-economic-outlook',
+      item: 'https://murivest.com/kenya/kenya-economic-outlook',
     },
   ],
 };

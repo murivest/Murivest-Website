@@ -24,17 +24,17 @@ export default function ContactNairobiPage() {
       <section className="py-20 px-6 md:px-12 max-w-2xl mx-auto space-y-6">
         <div className="flex items-start gap-3">
           <MapPin className="w-5 h-5 text-[#B8956B] mt-0.5 shrink-0" aria-hidden="true" />
-          <span className="font-sans text-sm text-[#1B4332]/80 leading-relaxed">Westlands Business District, Nairobi, Kenya</span>
+          <span className="font-sans text-sm text-[#1B4332]/80 leading-relaxed">14th Floor, The Lofts, Riverside Drive, Parklands, Nairobi, Kenya</span>
         </div>
         <div className="flex items-start gap-3">
           <Mail className="w-5 h-5 text-[#B8956B] mt-0.5 shrink-0" aria-hidden="true" />
-          <a href="mailto:capital@murivest.co.ke" className="font-sans text-sm text-[#1B4332]/80 hover:text-[#B8956B]">
-            capital@murivest.co.ke
+          <a href="mailto:capital@murivest.com" className="font-sans text-sm text-[#1B4332]/80 hover:text-[#B8956B]">
+            capital@murivest.com
           </a>
         </div>
         <div className="flex items-start gap-3">
           <Phone className="w-5 h-5 text-[#B8956B] mt-0.5 shrink-0" aria-hidden="true" />
-          <span className="font-sans text-sm text-[#1B4332]/80">+254 700 000 000</span>
+          <span className="font-sans text-sm text-[#1B4332]/80">+254 115 277 610</span>
         </div>
       </section>
     </div>

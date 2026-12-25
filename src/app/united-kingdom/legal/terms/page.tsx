@@ -485,7 +485,7 @@ export default function TermsPage() {
                   official government resources, and the firm’s Investor Suite portal
                   at investors.murivest.com, which is a separate site reached through
                   the{' '}
-                  <Link href="/united-kingdom/login" className="text-[#8B7355] underline decoration-[#C9A87C]/60 underline-offset-4 transition-colors hover:text-[#2C2C2C]">
+                  <Link href="/united-kingdom/investor" className="text-[#8B7355] underline decoration-[#C9A87C]/60 underline-offset-4 transition-colors hover:text-[#2C2C2C]">
                     access page
                   </Link>
                   . An external site is governed by its own terms, and linking to it is

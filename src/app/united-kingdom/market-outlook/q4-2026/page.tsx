@@ -231,9 +231,9 @@ export default function UKMarketOutlookPage() {
             </div>
 
             <div className="space-y-3 text-[13px]">
-              <a href="mailto:office@murivest.com" className="flex items-center gap-3 text-[#2C2C2C] hover:text-[#8B7355] transition-colors">
+              <a href="mailto:capital@murivest.com" className="flex items-center gap-3 text-[#2C2C2C] hover:text-[#8B7355] transition-colors">
                 <Mail className="h-4 w-4 text-[#8B7355]" />
-                office@murivest.com
+                capital@murivest.com
               </a>
               <a href="tel:+254115277610" className="flex items-center gap-3 text-[#2C2C2C] hover:text-[#8B7355] transition-colors">
                 <Phone className="h-4 w-4 text-[#8B7355]" />

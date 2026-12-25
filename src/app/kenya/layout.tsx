@@ -122,7 +122,7 @@ const kenyaOrganizationSchema = {
     addressCountry: 'KE',
     addressLocality: 'Nairobi',
     addressRegion: 'Nairobi County',
-    streetAddress: '14 Riverside Drive, 5th Floor',   // update with real address
+    streetAddress: '14th Floor, The Lofts, Riverside Drive, Parklands',
     postalCode: '00100',
     postOfficeBoxNumber: '',
   },
@@ -134,22 +134,22 @@ const kenyaOrganizationSchema = {
   contactPoint: [
     {
       '@type': 'ContactPoint',
-      telephone: '+254-20-1234567',  // replace
+      telephone: '+254-115-277-610',
       contactType: 'sales',
       areaServed: 'KE',
       availableLanguage: ['English', 'Swahili'],
     },
     {
       '@type': 'ContactPoint',
-      telephone: '+254-20-1234567',
+      telephone: '+254-115-277-610',
       contactType: 'customer service',
       areaServed: 'KE',
       availableLanguage: ['English', 'Swahili'],
     },
   ],
   sameAs: [
-    'https://www.linkedin.com/company/murivest',
-    'https://twitter.com/Murivest',
+    'https://www.linkedin.com/company/murivest-realty-group',
+    'https://twitter.com/murivestrealty',
     'https://www.facebook.com/MurivestAfrica',
     // add other verified social profiles
   ],
@@ -177,14 +177,14 @@ const kenyaLocalBusinessSchema = {
   name: 'Murivest Kenya',
   image: 'https://murivest.com/logo.webp',
   url: 'https://murivest.com/kenya',
-  telephone: '+254-20-1234567',
+  telephone: '+254-115-277-610',
   email: 'capital@murivest.com',          // if applicable
   address: {
     '@type': 'PostalAddress',
     addressCountry: 'KE',
     addressLocality: 'Nairobi',
     addressRegion: 'Nairobi County',
-    streetAddress: '14 Riverside Drive, 5th Floor',
+    streetAddress: '14th Floor, The Lofts, Riverside Drive, Parklands',
     postalCode: '00100',
   },
   geo: {

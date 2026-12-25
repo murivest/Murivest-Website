@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Murivest profile placeholder">
+  <rect width="600" height="800" fill="#E5E2DC"/>
+  <rect x="32" y="32" width="536" height="736" fill="none" stroke="#8B7355" stroke-opacity="0.45" stroke-width="1"/>
+  <circle cx="300" cy="320" r="92" fill="#F8F7F4" stroke="#8B7355" stroke-width="2"/>
+  <path d="M214 320a86 86 0 0 1 172 0c0 34-18 63-45 78 8-20 12-42 12-66h-106c0 24 4 46 12 66-27-15-45-44-45-78z" fill="#8B7355" opacity="0.35"/>
+  <circle cx="300" cy="292" r="44" fill="#8B7355" opacity="0.45"/>
+  <path d="M224 514c12-52 42-82 76-82s64 30 76 82c4 18-8 30-24 30H248c-16 0-28-12-24-30z" fill="#8B7355" opacity="0.35"/>
+  <text x="300" y="640" text-anchor="middle" font-family="Georgia, serif" font-size="28" letter-spacing="8" fill="#5A5A5A">MURIVEST</text>
+  <text x="300" y="676" text-anchor="middle" font-family="Georgia, serif" font-size="14" letter-spacing="4" fill="#8B7355">PROFILE TO BE PUBLISHED</text>
+</svg>

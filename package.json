@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "cross-env NODE_OPTIONS='--max-old-space-size=4096' next build && next-sitemap && opennextjs-cloudflare build --skipNextBuild",
+    "dev:webpack": "next dev --webpack",
+    "clean": "node -e \"require('fs').rmSync('.next',{recursive:true,force:true})\"",
+    "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 next build && next-sitemap && opennextjs-cloudflare build --skipNextBuild",
     "preview": "opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare deploy",
     "start": "next start",
