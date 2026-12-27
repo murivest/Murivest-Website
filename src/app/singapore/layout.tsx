@@ -38,6 +38,12 @@ export const metadata: Metadata = {
     'Singapore shophouse',
     'URA Master Plan Singapore',
     'Singapore real estate underwriting',
+    'Singapore commercial property investment',
+    'Singapore office investment',
+    'Singapore industrial property',
+    'Singapore logistics property',
+    'Singapore strata office investment',
+    'Singapore shophouse investment',
   ],
 
 

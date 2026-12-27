@@ -449,4 +449,49 @@ export const researchData: Record<string, researchPostData> = {
 </script>
 `
 },
+  'us-warehouse-industrial-investment-guide-2027': {
+    title: 'US Warehouse and Industrial Investment Guide 2027: Logistics, Yields and Underwriting',
+    excerpt: 'A guide to US warehouse and industrial property investment in 2027 ? big-box distribution, last-mile logistics, cold storage, lease structure, supply pipelines and 1031 exchange considerations.',
+    author: getAuthor('market'),
+    authorRole: 'US Industrial & Logistics Research',
+    authorBio: 'Murivest Research publishes independent analysis of US commercial real estate, industrial logistics, multifamily and capital markets.',
+    date: '2026-12-27',
+    dateModified: '2026-12-27',
+    readTime: '10 min read',
+    category: 'US Industrial & Logistics',
+    image: '/research-images/kenya-industrial-logistics-institutional-2026.webp',
+    imageAlt: 'US warehouse and industrial real estate investment guide 2027',
+    featured: true,
+    tags: ['warehouse investment USA', 'industrial real estate USA', 'logistics real estate USA', 'warehouse for sale USA', 'US commercial real estate'],
+    focusKeyword: 'warehouse investment USA',
+    secondaryKeywords: ['warehouse for sale USA', 'industrial real estate USA', 'US logistics real estate', 'distribution center investment USA', 'warehouse 1031 exchange'],
+    metaTitle: 'US Warehouse & Industrial Investment Guide 2027 | Murivest',
+    metaDescription: 'US warehouse investment guide: industrial and logistics property underwriting, big-box vs last-mile, cold storage, lease risk, supply pipeline and 1031 exchange.',
+    content: `
+      <p><strong>Warehouse investment USA</strong> is a commercial real estate strategy, not a consumer property search. The relevant questions are tenant credit, lease term, building specification, transport access, power, labour and the asset's role in a supply chain. Generic warehouse demand data is noisy; institutional underwriting focuses on modern industrial and logistics stock.</p>
+      <h2>Three segments of the US industrial market</h2>
+      <p><strong>Big-box distribution</strong> serves regional and national fulfilment networks. <strong>Last-mile logistics</strong> sits close to dense population centres and trades on delivery speed and infill scarcity. <strong>Cold storage</strong> is specialised, capital-intensive and operator-specific. Each carries a different risk profile, lease structure and exit buyer pool.</p>
+      <h2>Underwriting US warehouses and logistics assets</h2>
+      <ul>
+        <li><strong>Location and network role:</strong> highway, rail, port and airport access; labour availability; population catchments.</li>
+        <li><strong>Building specification:</strong> clear height, loading docks, yard depth, power capacity and column spacing.</li>
+        <li><strong>Tenant and lease:</strong> covenant strength, remaining term, escalations, renewal options and re-leasing alternatives.</li>
+        <li><strong>Supply pipeline:</strong> competing speculative development and submarket vacancy can cap rent growth.</li>
+        <li><strong>Environmental and specialised plant:</strong> contamination history, refrigeration, racking and automation.</li>
+      </ul>
+      <h2>Warehouse 1031 exchange considerations</h2>
+      <p>US industrial and warehouse real estate can be like-kind replacement property for a <a href="/usa/1031-exchange">1031 exchange</a>, subject to the investor's tax position and counsel's advice. The 45-day identification and 180-day closing deadlines mean sourcing should begin before the relinquished property closes. Our <a href="/usa/1031-exchange">1031 exchange advisory hub</a> covers the process, and our <a href="/usa/properties/logistics">US logistics property page</a> sets out the formats we advise on.</p>
+      <h2>Industrial versus multifamily</h2>
+      <p>Industrial assets typically have longer leases and lower management intensity than apartments, but they carry tenant concentration and re-leasing risk. Multifamily offers deeper buyer liquidity and more frequent mark-to-market but higher operating intensity. Compare both against your mandate's income, duration and leverage objectives.</p>
+      <h2>Where to start</h2>
+      <p>Review our <a href="/usa/properties/industrial">US industrial property overview</a>, <a href="/usa/markets">state market guides</a> and <a href="/usa/research">US research hub</a>. Murivest provides mandate-only advisory and does not guarantee returns or provide tax advice. To discuss a US warehouse or logistics mandate, <a href="/usa/contact">contact the US desk</a>.</p>
+    `,
+    citations: [
+      { source: 'US Census Bureau ? housing and business data', url: 'https://www.census.gov' },
+      { source: 'Bureau of Labor Statistics', url: 'https://www.bls.gov' },
+      { source: 'Federal Reserve Bank of St. Louis (FRED)', url: 'https://fred.stlouisfed.org' },
+    ],
+    eeat: { reviewedBy: 'Murivest Research', expertise: ['US industrial real estate', 'logistics underwriting', '1031 exchange'], lastReviewed: '2026-12-27' },
+  },
+
 }

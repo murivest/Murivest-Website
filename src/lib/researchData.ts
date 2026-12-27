@@ -18214,4 +18214,46 @@ content: `
 <div class="disclaimer"><p><em>This article provides general information only and does not constitute personalised legal, tax, investment or financial advice, an offer to sell any investment, or a guarantee of performance. Murivest Group Ltd is an independent real estate advisory firm. We are a Capital Analyst and do not offer regulated financial products or collective investment schemes. We do not pool capital from multiple investors. All advisory engagements are mandate-based, subject to formal documentation, KYC/AML verification and explicit scope definition. Past advisory outcomes do not guarantee future results.</em></p></div>
 `
   },
+  'kenya-warehouse-industrial-investment-guide-2027': {
+    title: 'Kenya Warehouse and Industrial Property Investment Guide 2027: Nairobi, Mombasa Road and Logistics Corridors',
+    excerpt: 'A guide to warehouse investment in Kenya ? Nairobi industrial property, Mombasa Road logistics, tenant demand, lease structures, land tenure and the risks institutional investors should test.',
+    author: getAuthor('market'),
+    authorRole: 'Kenya Industrial & Logistics Research',
+    authorBio: 'Murivest Research publishes independent analysis of Kenyan commercial real estate, industrial logistics, land and capital markets.',
+    date: '2026-12-27',
+    dateModified: '2026-12-27',
+    readTime: '9 min read',
+    category: 'Kenya Industrial & Logistics',
+    image: '/research-images/kenya-industrial-logistics-institutional-2026.webp',
+    imageAlt: 'Kenya warehouse and industrial property investment guide 2027',
+    featured: true,
+    tags: ['warehouse for sale Nairobi', 'warehouse investment Kenya', 'industrial property Kenya', 'logistics property Nairobi', 'commercial real estate Kenya'],
+    focusKeyword: 'warehouse for sale Nairobi',
+    secondaryKeywords: ['warehouse investment Kenya', 'industrial property Kenya', 'logistics property Nairobi', 'Nairobi industrial property', 'warehouse yield Kenya'],
+    metaTitle: 'Kenya Warehouse & Industrial Property Guide 2027 | Murivest',
+    metaDescription: 'Kenya warehouse investment guide: Nairobi industrial property, Mombasa Road logistics, tenant demand, leases, land tenure and key risks for institutional investors.',
+    content: `
+      <p><strong>Warehouse for sale Nairobi</strong> searches can mean anything from a small storage shed to a modern distribution facility. For institutional capital, <strong>warehouse investment Kenya</strong> is an industrial real estate decision: location, clear height, loading, power, title, tenant covenant and the asset's role in the East African logistics network.</p>
+      <h2>Where Kenya industrial demand is concentrated</h2>
+      <p>Nairobi's industrial and logistics activity clusters along Mombasa Road, the Nairobi Expressway corridor, Industrial Area and selected satellite nodes. The Standard Gauge Railway, Northern Corridor trade and port access at Mombasa shape where distribution and warehousing demand is strongest. Secondary towns along transport corridors can offer higher yields but thinner tenant pools.</p>
+      <h2>What to underwrite in a Kenyan warehouse</h2>
+      <ul>
+        <li><strong>Location and transport:</strong> highway access, congestion, port and rail connectivity, labour supply.</li>
+        <li><strong>Building specification:</strong> clear height, loading docks, yard, power reliability and water.</li>
+        <li><strong>Title and tenure:</strong> freehold versus leasehold, ground rent, zoning and encumbrances.</li>
+        <li><strong>Tenant and lease:</strong> covenant strength, lease term, rent escalations, service charges and vacancy risk.</li>
+        <li><strong>Operating costs:</strong> security, maintenance, power backup, rates and management intensity.</li>
+      </ul>
+      <h2>Industrial versus land and residential</h2>
+      <p>Warehouses produce income but require active asset management and credit underwriting. Land banking can offer appreciation but no current income and carries title and liquidity risk. Residential apartments offer steady rental demand but different regulation and management intensity. Review our <a href="/kenya/industrial-properties">Kenya industrial properties page</a>, <a href="/kenya/properties">Kenya properties</a>, <a href="/kenya/land-portfolio">land portfolio</a> and <a href="/kenya/commercial-real-estate">commercial real estate hub</a>.</p>
+      <h2>Kenya logistics and the wider commercial market</h2>
+      <p>Warehousing is one component of Kenya's commercial real estate market alongside Grade A offices, retail, hospitality and land. Our <a href="/kenya/research">Kenya research hub</a> publishes market reports and dated analysis. Murivest provides mandate-based advisory and does not guarantee returns or provide tax or legal advice. To discuss a Kenya warehouse or industrial mandate, <a href="/kenya/contact">contact the Kenya desk</a>.</p>
+    `,
+    citations: [
+      { source: 'Kenya National Bureau of Statistics', url: 'https://www.knbs.or.ke' },
+      { source: 'Kenya Ports Authority', url: 'https://www.kpa.co.ke' },
+    ],
+    eeat: { reviewedBy: 'Murivest Research', expertise: ['Kenya industrial real estate', 'warehouse underwriting', 'Nairobi logistics'], lastReviewed: '2026-12-27' },
+  },
+
 };

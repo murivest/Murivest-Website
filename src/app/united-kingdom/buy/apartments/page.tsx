@@ -9,8 +9,18 @@ const PAGE_PATH = '/united-kingdom/buy/apartments';
 const PAGE_NAME = 'Apartments for sale in the United Kingdom';
 
 export const metadata: Metadata = {
-  title: 'Apartments for Sale in the UK | Murivest',
-  description: 'Apartments for sale across the United Kingdom, from studio and one-bedroom units to penthouses, with guidance on tenure, service charges and process.',
+  title: 'Apartments for Sale in the UK | UK Apartment Investment | Murivest',
+  description: 'Apartments for sale across the United Kingdom, from studio and one-bedroom units to penthouses, with guidance on tenure, service charges, yields and process for UK apartment investment.',
+  keywords: [
+    'apartments for sale UK',
+    'UK apartment investment',
+    'buy-to-let apartment UK',
+    'UK apartment yields',
+    'London apartment investment',
+    'leasehold apartment UK',
+    'new-build apartments UK',
+    'apartment service charges UK',
+  ],
   alternates: { canonical: 'https://murivest.com/united-kingdom/buy/apartments' },
   openGraph: {
     title: 'Apartments for Sale in the UK | Murivest',
@@ -320,6 +330,7 @@ const RELATED_ROUTES = [
   { title: 'Developments', desc: 'Development pages with construction status published where verified.', href: '/united-kingdom/developments' },
   { title: 'New-build apartments', desc: 'Reservation schedules, tenure and the risks of buying off plan.', href: '/united-kingdom/buy/new-build-apartments' },
   { title: 'Leasehold vs freehold guide', desc: 'What each tenure form means for an apartment owner in practice.', href: '/united-kingdom/property-guides/leasehold-vs-freehold' },
+  { title: 'UK apartment investment guide 2027', desc: 'Yields, service charges, lease length and city selection for UK apartment investors.', href: '/united-kingdom/research/uk-apartment-investment-guide-2027' },
 ];
 
 /* ─── MAIN PAGE ───────────────────────────────────────────────── */

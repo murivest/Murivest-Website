@@ -13,6 +13,15 @@ const PAGE_NAME = 'UK industrial and logistics research';
 export const metadata: Metadata = {
   title: 'UK Industrial and Logistics Research | Murivest United Kingdom',
   description: 'Industrial and logistics research from the Murivest Group Ltd United Kingdom desk — distribution, manufacturing and urban industrial demand, dated and sourced.',
+  keywords: [
+    'UK industrial property investment',
+    'UK warehouse investment',
+    'warehouse for sale UK',
+    'UK logistics property',
+    'UK distribution centre investment',
+    'UK industrial real estate research',
+    'urban logistics UK',
+  ],
   alternates: { canonical: `${SITE_URL}${PAGE_PATH}` },
   openGraph: {
     title: 'UK Industrial and Logistics Research | Murivest United Kingdom',

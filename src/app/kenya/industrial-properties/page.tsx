@@ -3,9 +3,20 @@ import Link from 'next/link';
 import { ArrowLeft, Warehouse, Truck, Factory, BarChart3 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Industrial Properties Kenya | Warehouse Investment Nairobi | Murivest',
-  description: 'Invest in industrial properties and warehouses in Nairobi, Kenya. Modern logistics facilities with guaranteed returns and professional management.',
-  keywords: 'industrial properties Kenya, warehouse investment Nairobi, logistics facilities Kenya, industrial real estate investment, warehouse returns Kenya',
+  title: 'Industrial Properties Kenya | Warehouse for Sale Nairobi | Murivest',
+  description: 'Mandate-based advisory on industrial properties, warehouses and logistics facilities in Nairobi and Kenya. Underwritten for tenant demand, location, lease structure and downside risk. No guaranteed returns.',
+  keywords: [
+    'industrial properties Kenya',
+    'warehouse for sale Nairobi',
+    'warehouse investment Kenya',
+    'warehouse for rent Nairobi',
+    'logistics property Nairobi',
+    'industrial real estate Kenya',
+    'Nairobi industrial property',
+    'distribution centre Kenya',
+    'warehouse yield Kenya',
+  ],
+  alternates: { canonical: 'https://murivest.com/kenya/industrial-properties' },
 };
 
 export default function IndustrialPropertiesPage() {
@@ -216,16 +227,22 @@ export default function IndustrialPropertiesPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              href="/contact"
+              href="/kenya/contact"
               className="bg-amber-600 hover:bg-amber-700 text-white px-8 py-3 rounded-lg font-medium transition-colors"
             >
               Schedule Consultation
             </Link>
             <Link
-              href="/properties"
+              href="/kenya/properties"
               className="border border-amber-600 text-amber-400 hover:bg-amber-600 hover:text-white px-8 py-3 rounded-lg font-medium transition-all"
             >
               View Industrial Properties
+            </Link>
+            <Link
+              href="/kenya/research/kenya-warehouse-industrial-investment-guide-2027"
+              className="border border-amber-600 text-amber-400 hover:bg-amber-600 hover:text-white px-8 py-3 rounded-lg font-medium transition-all"
+            >
+              Read Industrial Investment Guide
             </Link>
           </div>
         </div>

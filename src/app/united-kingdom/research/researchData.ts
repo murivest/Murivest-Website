@@ -3179,4 +3179,48 @@ export const researchData: Record<string, researchPostData> = {
 </script>
 `
   },
+  'uk-apartment-investment-guide-2027': {
+    title: 'UK Apartment Investment Guide 2027: Yields, Costs and City Selection',
+    excerpt: 'A practical guide to UK apartment investment in 2027 ? how to assess gross and net yields, service charges, lease length, regional city selection and the ownership costs that decide the outcome.',
+    author: getAuthor('market'),
+    authorRole: 'UK Residential & Commercial Property Research',
+    authorBio: 'Murivest Research publishes independent, dated analysis on UK property investment, rental yields, ownership costs and cross-border capital allocation.',
+    date: '2026-12-27',
+    dateModified: '2026-12-27',
+    readTime: '9 min read',
+    category: 'UK Apartment Investment',
+    image: '/research-images/uk-first-time-buyers-2026.webp',
+    imageAlt: 'UK apartment investment guide 2027 ? yields, costs and city selection',
+    featured: true,
+    tags: ['UK apartment investment', 'buy-to-let apartment UK', 'apartments for sale UK', 'UK apartment yields', 'UK property investment'],
+    focusKeyword: 'uk apartment investment',
+    secondaryKeywords: ['buy-to-let apartment UK', 'apartments for sale UK', 'UK apartment yields', 'best UK cities for apartment investment', 'leasehold apartment UK'],
+    metaTitle: 'UK Apartment Investment Guide 2027 | Yields, Costs & Cities | Murivest',
+    metaDescription: 'UK apartment investment guide for 2027: gross vs net yields, service charges, leasehold risk, city selection and overseas buyer considerations.',
+    content: `
+      <p><strong>UK apartment investment</strong> is not a single market. A one-bedroom leasehold flat in a regional city and a prime London apartment can share the same postcode category while behaving like different asset classes. The difference sits in the detail: lease length, service charge trajectory, building management, tenant demand and the gap between gross and net yield.</p>
+      <h2>Start with net yield, not headline yield</h2>
+      <p>Gross yield divides annual rent by purchase price. Net yield deducts service charges, ground rent where applicable, management, maintenance, voids, insurance and compliance costs. For many UK apartments the gap between the two is wide enough to change the investment decision. Our <a href="/united-kingdom/property-guides/rental-yields">rental yield guide</a> shows how to work the numbers on your own inputs.</p>
+      <h2>What to check before buying a UK apartment</h2>
+      <ul>
+        <li><strong>Lease term:</strong> shorter leases can restrict mortgage availability and resale liquidity.</li>
+        <li><strong>Service charge accounts:</strong> read recent budgets, reserve funds and any planned major works.</li>
+        <li><strong>Building management:</strong> cladding, insurance and maintenance history matter.</li>
+        <li><strong>Tenant demand:</strong> transport, employment and university anchors support rental depth.</li>
+        <li><strong>Regulation:</strong> landlord rules differ across England, Scotland, Wales and Northern Ireland.</li>
+      </ul>
+      <h2>City selection: London versus regional cities</h2>
+      <p>London offers liquidity and international tenant demand but often carries lower headline yields and higher entry costs. Regional cities can offer stronger income yields but require careful submarket analysis, especially where new-build supply is concentrated. Review our <a href="/united-kingdom/buy/apartments">UK apartment buying guide</a> and <a href="/united-kingdom/buy/buy-to-let">buy-to-let analysis</a> before committing capital.</p>
+      <h2>Apartments versus industrial and warehouse assets</h2>
+      <p>Investors comparing UK apartment investment with industrial property should compare income durability, management intensity and lease structure. Apartments are income-producing residential assets with higher management touchpoints; warehouses and logistics assets are typically let to businesses on longer leases. Our <a href="/united-kingdom/research/industrial">UK industrial and logistics research</a> covers that alternative.</p>
+      <h2>How Murivest can help</h2>
+      <p>Murivest provides mandate-based commercial real estate advisory and sourcing, coordinating with your solicitor, tax adviser and regulated mortgage adviser. We do not provide regulated financial advice or promise returns. To discuss a UK apartment or residential investment brief, <a href="/united-kingdom/contact">contact the United Kingdom desk</a>.</p>
+    `,
+    citations: [
+      { source: 'GOV.UK ? EPC and private rented sector guidance', url: 'https://www.gov.uk' },
+      { source: 'House of Commons Library ? Renters Rights Act', url: 'https://commonslibrary.parliament.uk' },
+    ],
+    eeat: { reviewedBy: 'Murivest Research', expertise: ['UK property investment', 'residential yields', 'leasehold analysis'], lastReviewed: '2026-12-27' },
+  },
+
 }

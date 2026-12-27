@@ -14,11 +14,11 @@ interface researchPost {
 
 // Example: this could come from a CMS or static props
 const researchPost: researchPost = {
-  title: "Property Insights: Global Real Estate Market Trends 2026",
-  description: "Get expert analysis of Global's real estate market, including REITs, residential and commercial property investment insights.",
+  title: "Global Commercial Real Estate Research & Market Insights 2027",
+  description: "Independent research on global commercial real estate: UK apartments, US industrial and logistics, UAE warehouses, Kenya commercial property and capital markets.",
   author: "Murivest Group Ltd",
-  datePublished: "2026-05-11T08:00:00Z",
-  slug: "nairobi-real-estate-trends-2026",
+  datePublished: "2026-12-27T08:00:00Z",
+  slug: "global-commercial-real-estate-2026",
   image: "/default-research-image.webp",
 };
 
@@ -26,20 +26,21 @@ export const metadata: Metadata = {
   title: researchPost.title + ' | Murivest Group Ltd',
   description: researchPost.description,
   keywords: [
-    'real estate research Kenya',
-    'property investment insights Kenya',
-    'REITs Kenya',
-    'commercial real estate trends Nairobi',
-    'residential property investment Kenya',
-    'property market analysis Kenya',
-    'real estate investment advice Kenya',
-    'Nairobi property market news',
-    'commercial property insights Kenya',
-    'apartment investment Kenya'
+    'global commercial real estate research',
+    'commercial real estate investment',
+    'UK apartment investment',
+    'warehouse investment USA',
+    'warehouse investment Dubai',
+    'warehouse for sale Nairobi',
+    'industrial real estate research',
+    'commercial property market analysis',
+    'institutional real estate research',
   ],
+  alternates: { canonical: 'https://murivest.com/research' },
   openGraph: {
     title: researchPost.title,
     description: researchPost.description,
+    url: 'https://murivest.com/research',
     images: [
       {
         url: researchPost.image || '/default-research-image.webp',

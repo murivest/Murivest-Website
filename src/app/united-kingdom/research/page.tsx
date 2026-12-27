@@ -12,7 +12,18 @@ const PAGE_NAME = 'Murivest United Kingdom Research';
 
 export const metadata: Metadata = {
   title: 'UK Property Research and Market Analysis | Murivest United Kingdom',
-  description: 'Research publications from the Murivest Group Ltd United Kingdom desk — investment analysis, market reports, case studies and economics, dated and sourced.',
+  description: 'Research publications from the Murivest Group Ltd United Kingdom desk - investment analysis, market reports, case studies and economics, dated and sourced.',
+  keywords: [
+    'UK property research',
+    'UK commercial real estate research',
+    'UK apartment investment',
+    'buy-to-let apartment UK',
+    'UK apartment yields',
+    'warehouse investment UK',
+    'UK industrial property research',
+    'UK logistics property',
+    'UK property market analysis',
+  ],
   alternates: { canonical: `${SITE_URL}${PAGE_PATH}` },
   openGraph: {
     title: 'UK Property Research and Market Analysis | Murivest United Kingdom',

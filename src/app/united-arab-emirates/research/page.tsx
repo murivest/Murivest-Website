@@ -14,48 +14,43 @@ interface researchPost {
 
 // Example: this could come from a CMS or static props
 const researchPost: researchPost = {
-  title: "Property Insights: Global Real Estate Market Trends 2026",
-  description: "Get expert analysis of Global's real estate market, including REITs, residential and commercial property investment insights.",
+  title: "UAE Warehouse and Logistics Investment Guide 2027",
+  description: "Independent analysis of Dubai and UAE warehouse investment, logistics demand, free zones and commercial real estate risks.",
   author: "Murivest Group Ltd",
-  datePublished: "2026-05-11T08:00:00Z",
-  slug: "nairobi-real-estate-trends-2026",
-  image: "/default-research-image.webp",
+  datePublished: "2026-12-27T08:00:00Z",
+  slug: "uae-warehouse-logistics-investment-guide-2027",
+  image: "/research-images/dubai-global-allocation-2026.webp",
 };
 
 export const metadata: Metadata = {
-  title: researchPost.title + ' | Murivest Group Ltd',
-  description: researchPost.description,
+  title: 'UAE Commercial Real Estate Research | Dubai & Abu Dhabi | Murivest',
+  description: 'Independent research on UAE commercial real estate: Dubai offices, logistics and warehouses, Abu Dhabi, industrial property, cap rates and the GCC outlook.',
   keywords: [
-    'real estate research Kenya',
-    'property investment insights Kenya',
-    'REITs Kenya',
-    'commercial real estate trends Nairobi',
-    'residential property investment Kenya',
-    'property market analysis Kenya',
-    'real estate investment advice Kenya',
-    'Nairobi property market news',
-    'commercial property insights Kenya',
-    'apartment investment Kenya'
+    'UAE commercial real estate research',
+    'Dubai commercial property research',
+    'Dubai office rents',
+    'UAE logistics property',
+    'warehouse investment Dubai',
+    'UAE industrial property',
+    'Abu Dhabi commercial real estate',
+    'UAE cap rates',
+    'GCC real estate outlook',
+    'Dubai warehouse for sale',
   ],
+  alternates: { canonical: 'https://murivest.com/united-arab-emirates/research' },
   openGraph: {
-    title: researchPost.title,
-    description: researchPost.description,
-    images: [
-      {
-        url: researchPost.image || '/default-research-image.webp',
-        width: 1200,
-        height: 630,
-        alt: researchPost.title
-      }
-    ],
-    type: 'article',
+    title: 'UAE Commercial Real Estate Research | Murivest',
+    description: 'Independent, dated analysis of UAE commercial real estate, Dubai offices, logistics and GCC capital markets.',
+    url: 'https://murivest.com/united-arab-emirates/research',
+    type: 'website',
+    siteName: 'Murivest UAE',
   },
   twitter: {
     card: 'summary_large_image',
-    title: researchPost.title,
-    description: researchPost.description,
-    images: [researchPost.image || '/default-research-image.webp'],
+    title: 'UAE Commercial Real Estate Research | Murivest',
+    description: 'Independent analysis of UAE commercial real estate, Dubai offices, logistics and GCC capital markets.',
   },
+  robots: { index: true, follow: true },
 };
 
 export default function researchPage() {
@@ -78,8 +73,8 @@ export default function researchPage() {
     },
     "datePublished": researchPost.datePublished,
     "image": researchPost.image || "/image.webp",
-    "mainEntityOfPage": `https://murivest.com/research/${researchPost.slug}`,
-    "url": `https://murivest.com/research/${researchPost.slug}`
+    "mainEntityOfPage": `https://murivest.com/united-arab-emirates/research/${researchPost.slug}`,
+    "url": `https://murivest.com/united-arab-emirates/research/${researchPost.slug}`
   };
 
   return (

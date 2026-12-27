@@ -52,9 +52,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const description = buildDescription(post);
   const image = post.image || 'https://murivest.com/default-research-image.webp';
   const url = `https://murivest.com/kenya/research/${id}`;
+  const articleKeywords = [
+    post.focusKeyword,
+    ...(post.secondaryKeywords || []),
+    ...(post.tags || []),
+  ].filter(Boolean) as string[];
+  const metaTitle = post.metaTitle || `${post.title} | Murivest Group Ltd`;
+  const metaDescription = post.metaDescription || description;
   return {
-    title: `${post.title} | Murivest Group Ltd`,
-    description,
+    title: metaTitle,
+    description: metaDescription,
+    keywords: articleKeywords,
     alternates: { canonical: url },
     openGraph: { title: post.title, description, url, siteName: 'Murivest Group Ltd', images: [{ url: image, width: 1200, height: 630, alt: post.title }], type: 'article', publishedTime: post.date, modifiedTime: post.dateModified || post.date, authors: [post.author], section: post.category, tags: post.tags },
     twitter: { card: 'summary_large_image', title: post.title, description, images: [image], site: '@murivest' },

@@ -65,7 +65,8 @@ const pageConfig: UaePageConfig = {
       { label: "Asset Classes", href: "/united-arab-emirates/asset-classes" },
       { label: "Industrial", href: "/united-arab-emirates/asset-classes/industrial" },
       { label: "Jebel Ali", href: "/united-arab-emirates/dubai/jebel-ali" },
-      { label: "Off-Market Logistics", href: "/united-arab-emirates/off-market/logistics-assets" }
+      { label: "Off-Market Logistics", href: "/united-arab-emirates/off-market/logistics-assets" },
+      { label: "UAE Warehouse & Logistics Investment Guide 2027", href: "/united-arab-emirates/research/uae-warehouse-logistics-investment-guide-2027" }
     ],
     ctaTitle: "Discuss Logistics Investment",
     ctaDescription: "Speak with Murivest about UAE logistics investment opportunities in the highest-growth commercial sector."
@@ -79,5 +80,16 @@ export default function Page() {
 export const metadata: Metadata = {
   title: { absolute: pageConfig.title },
   description: pageConfig.description,
+  keywords: [
+    'warehouse investment Dubai',
+    'warehouse for sale Dubai',
+    'warehouse for rent Dubai',
+    'UAE logistics property',
+    'Dubai logistics warehouse',
+    'UAE industrial property',
+    'Jebel Ali logistics',
+    'Dubai South logistics',
+    'commercial real estate UAE',
+  ],
   alternates: { canonical: `https://murivest.com/${pageConfig.slug}` },
 };

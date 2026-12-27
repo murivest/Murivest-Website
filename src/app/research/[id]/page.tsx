@@ -79,13 +79,21 @@ export async function generateMetadata({
   const image = post.image || 'https://murivest.com/default-research-image.webp';
   const url = `https://murivest.com/research/${id}`;
 
+  const articleKeywords = [
+    post.focusKeyword,
+    ...(post.secondaryKeywords || []),
+    ...(post.tags || []),
+  ].filter(Boolean) as string[];
+  const metaTitle = post.metaTitle || `${post.title} | Murivest Group Ltd`;
+  const metaDescription = post.metaDescription || description;
   return {
-    title: `${post.title} | Murivest Group Ltd`,
-    description,
+    title: metaTitle,
+    description: metaDescription,
+    keywords: articleKeywords,
     alternates: { canonical: url },
     openGraph: {
-      title: post.title,
-      description,
+      title: metaTitle,
+      description: metaDescription,
       url,
       siteName: 'Murivest Group Ltd',
       images: [

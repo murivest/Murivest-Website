@@ -9,8 +9,18 @@ const PAGE_PATH = '/united-kingdom/buy/buy-to-let';
 const PAGE_NAME = 'Buy-to-let property in the United Kingdom';
 
 export const metadata: Metadata = {
-  title: 'Buy-to-Let Property in the UK | Murivest',
+  title: 'Buy-to-Let Property in the UK | UK Buy-to-Let Investment | Murivest',
   description: 'Buy-to-let property in the United Kingdom examined honestly: rental demand, gross and net yield discipline, ownership costs, regulation and the risks investors carry.',
+  keywords: [
+    'buy-to-let property UK',
+    'UK buy-to-let investment',
+    'buy-to-let apartment UK',
+    'UK apartment investment',
+    'UK rental yields',
+    'UK landlord regulations',
+    'UK property ownership costs',
+    'best UK cities for buy-to-let',
+  ],
   alternates: { canonical: 'https://murivest.com/united-kingdom/buy/buy-to-let' },
   openGraph: {
     title: 'Buy-to-Let Property in the UK | Murivest',
@@ -305,6 +315,7 @@ const RELATED_ROUTES = [
   { title: 'Ownership costs guide', desc: 'The recurring and episodic costs of holding UK property.', href: '/united-kingdom/property-guides/property-ownership-costs' },
   { title: 'Research', desc: 'Dated, sourced market analysis for investors who underwrite before they buy.', href: '/united-kingdom/research' },
   { title: 'Register interest', desc: 'The confidential route into qualified opportunities and research access.', href: '/united-kingdom/register-interest' },
+  { title: 'UK apartment investment guide 2027', desc: 'How to compare UK apartment yields, ownership costs and city selection.', href: '/united-kingdom/research/uk-apartment-investment-guide-2027' },
 ];
 
 /* ─── MAIN PAGE ───────────────────────────────────────────────── */

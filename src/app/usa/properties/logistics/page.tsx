@@ -26,6 +26,11 @@ export const metadata: Metadata = {
     'supply chain real estate USA',
     'logistics investment sales',
     'logistics 1031 exchange',
+    'warehouse investment USA',
+    'warehouse for sale USA',
+    'US industrial warehouse real estate',
+    'distribution center investment USA',
+    'fulfillment center real estate',
     'Murivest USA',
     'Murivest Group Ltd',
   ],
@@ -276,6 +281,7 @@ const RELATED = [
   { label: 'Industrial Sector Brief', href: '/usa/properties/industrial' },
   { label: 'Data Centers Sector Brief', href: '/usa/properties/data-centers' },
   { label: '1031 Exchange Advisory', href: '/usa/1031-exchange' },
+  { label: 'US Warehouse & Industrial Investment Guide 2027', href: '/usa/research/us-warehouse-industrial-investment-guide-2027' },
   { label: 'Request a Confidential Briefing', href: '/usa/contact' },
 ];
 

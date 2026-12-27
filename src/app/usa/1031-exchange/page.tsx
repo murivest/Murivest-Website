@@ -20,6 +20,9 @@ export const metadata: Metadata = {
   keywords: [
     '1031 exchange multifamily',
     '1031 exchange apartments',
+    'warehouse 1031 exchange',
+    'industrial 1031 exchange',
+    'US commercial real estate investment',
     'like-kind exchange advisory',
     'multifamily investment USA',
     'DST 1031 exchange',

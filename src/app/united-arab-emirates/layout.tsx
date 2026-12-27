@@ -35,6 +35,18 @@ export const metadata: Metadata = {
     'NRI real estate investment UAE',
     'off-plan property Dubai',
     'Sharjah industrial land',
+    'commercial real estate Dubai',
+    'commercial property for sale Dubai',
+    'Dubai commercial property investment',
+    'warehouse investment Dubai',
+    'warehouse for sale Dubai',
+    'warehouse for rent Dubai',
+    'UAE industrial property',
+    'Dubai logistics warehouse',
+    'DIFC office investment',
+    'Dubai office space investment',
+    'off-market commercial property Dubai',
+    'Abu Dhabi commercial property',
   ],
 
 

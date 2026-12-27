@@ -34,6 +34,15 @@ export const metadata: Metadata = {
     'commercial real estate broker London',
     'family office real estate UK',
     'UK property yield analysis',
+    'UK apartment investment',
+    'buy-to-let apartment UK',
+    'apartments for sale UK',
+    'UK apartment yields',
+    'warehouse investment UK',
+    'warehouse for sale UK',
+    'industrial property investment UK',
+    'UK logistics property',
+    'UK property investment for overseas buyers',
   ],
 
 

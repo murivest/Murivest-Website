@@ -14,11 +14,11 @@ interface researchPost {
 
 // Example: this could come from a CMS or static props
 const researchPost: researchPost = {
-  title: "Property Insights: Global Real Estate Market Trends 2026",
-  description: "Get expert analysis of Global's real estate market, including REITs, residential and commercial property investment insights.",
+  title: "Kenya Commercial Real Estate Research & Market Insights 2027",
+  description: "Independent research on Kenyan commercial real estate: Nairobi offices, industrial and warehouse property, residential, land and capital markets.",
   author: "Murivest Group Ltd",
-  datePublished: "2026-05-11T08:00:00Z",
-  slug: "nairobi-real-estate-trends-2026",
+  datePublished: "2026-12-27T08:00:00Z",
+  slug: "kenya-warehouse-industrial-investment-guide-2027",
   image: "/default-research-image.webp",
 };
 
@@ -26,20 +26,22 @@ export const metadata: Metadata = {
   title: researchPost.title + ' | Murivest Group Ltd',
   description: researchPost.description,
   keywords: [
-    'real estate research Kenya',
-    'property investment insights Kenya',
-    'REITs Kenya',
-    'commercial real estate trends Nairobi',
-    'residential property investment Kenya',
-    'property market analysis Kenya',
-    'real estate investment advice Kenya',
-    'Nairobi property market news',
-    'commercial property insights Kenya',
-    'apartment investment Kenya'
+    'Kenya commercial real estate research',
+    'commercial real estate Kenya',
+    'warehouse for sale Nairobi',
+    'warehouse investment Kenya',
+    'industrial property Kenya',
+    'Nairobi office space',
+    'Kenya property market report',
+    'Kenya real estate investment',
+    'Kenya capital markets',
+    'Nairobi apartment investment',
   ],
+  alternates: { canonical: 'https://murivest.com/kenya/research' },
   openGraph: {
     title: researchPost.title,
     description: researchPost.description,
+    url: 'https://murivest.com/kenya/research',
     images: [
       {
         url: researchPost.image || '/default-research-image.webp',

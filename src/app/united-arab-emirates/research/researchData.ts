@@ -1434,4 +1434,48 @@ export const researchData: Record<string, researchPostData> = {
 </script>
 `
   },
+  'uae-warehouse-logistics-investment-guide-2027': {
+    title: 'UAE Warehouse and Logistics Investment Guide 2027: Dubai, Jebel Ali and the GCC Trade Corridor',
+    excerpt: 'A guide to warehouse investment in Dubai and the UAE ? logistics demand drivers, free-zone and mainland locations, lease structures, cold chain and the risks investors should underwrite.',
+    author: getAuthor('market'),
+    authorRole: 'UAE Industrial & Logistics Research',
+    authorBio: 'Murivest Research publishes independent analysis of UAE commercial real estate, logistics, capital markets and cross-border investment.',
+    date: '2026-12-27',
+    dateModified: '2026-12-27',
+    readTime: '9 min read',
+    category: 'UAE Industrial & Logistics',
+    image: '/research-images/dubai-global-allocation-2026.webp',
+    imageAlt: 'UAE warehouse and logistics investment guide 2027',
+    featured: true,
+    tags: ['warehouse investment Dubai', 'warehouse for sale Dubai', 'UAE logistics property', 'Dubai commercial real estate', 'UAE industrial property'],
+    focusKeyword: 'warehouse investment Dubai',
+    secondaryKeywords: ['warehouse for sale Dubai', 'warehouse for rent Dubai', 'UAE industrial property', 'Dubai logistics warehouse', 'Jebel Ali logistics'],
+    metaTitle: 'UAE Warehouse & Logistics Investment Guide 2027 | Murivest',
+    metaDescription: 'UAE warehouse investment guide: Dubai logistics demand, Jebel Ali and Dubai South, lease structures, cold storage, free zones and key underwriting risks.',
+    content: `
+      <p><strong>Warehouse investment Dubai</strong> sits at the intersection of trade, e-commerce and regional distribution. The UAE's port and airport infrastructure, free-zone framework and position between Asia, Africa and Europe support demand for modern logistics facilities. But not every warehouse is institutional-grade: location, specification, tenure and tenant covenant decide the outcome.</p>
+      <h2>Where UAE logistics demand comes from</h2>
+      <p>E-commerce fulfilment, regional distribution, cold chain for food and pharmaceuticals, and trade corridor expansion through Jebel Ali Port and Al Maktoum International Airport are the principal demand drivers. Dubai South, Jebel Ali and selected free zones attract large-format distribution; urban last-mile sites are scarcer and more expensive.</p>
+      <h2>Free zone versus mainland ownership</h2>
+      <p>Free zones offer foreign ownership, customs benefits and established logistics clusters, while mainland ownership rules and licensing depend on the asset, emirate and activity. Title, zoning, permitted use and service charges require local legal and technical review before acquisition. No single structure is right for every investor.</p>
+      <h2>What to underwrite in a Dubai warehouse</h2>
+      <ul>
+        <li><strong>Location and access:</strong> port, airport, highway and labour catchment.</li>
+        <li><strong>Specification:</strong> clear height, loading docks, power, cold-chain capability and yard.</li>
+        <li><strong>Lease and tenant:</strong> covenant, term, escalations, service charges and renewal options.</li>
+        <li><strong>Ownership structure:</strong> free zone, mainland, strata or long leasehold.</li>
+        <li><strong>Operating risk:</strong> specialised plant, maintenance, cooling and regulatory compliance.</li>
+      </ul>
+      <h2>UAE logistics and the wider commercial market</h2>
+      <p>Warehouses are one part of the UAE commercial real estate picture alongside offices, residential, hospitality and data centres. Read our <a href="/united-arab-emirates/asset-classes/logistics">UAE logistics asset class page</a>, explore <a href="/united-arab-emirates/off-market/logistics-assets">off-market logistics assets</a> and review <a href="/united-arab-emirates/dubai">Dubai market intelligence</a>.</p>
+      <h2>How Murivest works with investors</h2>
+      <p>Murivest provides mandate-based advisory and sourcing, coordinating with licensed local partners, legal counsel and technical advisers where required. We do not provide tax or legal advice and do not guarantee returns. To discuss a UAE warehouse or logistics mandate, <a href="/united-arab-emirates/contact">contact the UAE desk</a>.</p>
+    `,
+    citations: [
+      { source: 'Dubai South', url: 'https://www.dubaisouth.ae' },
+      { source: 'DP World ? Jebel Ali Port', url: 'https://www.dpworld.com' },
+    ],
+    eeat: { reviewedBy: 'Murivest Research', expertise: ['UAE industrial real estate', 'logistics', 'free zone advisory'], lastReviewed: '2026-12-27' },
+  },
+
 }
