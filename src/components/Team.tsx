@@ -69,11 +69,11 @@ const defaultMembers: TeamMember[] = [
   {
     id: '3',
     name: 'Albright Lukhale',
-    title: 'Head of Asset Management',
+    title: 'Executive Secretary',
     bio: 'MSc Real Estate, University of Reading. RICS Member with 12+ years managing institutional portfolios exceeding $200M across East Africa.',
     image: '/p2/profile-placeholder.svg',
     linkedin: '#',
-    email: 'albright.lukale@murivest.com',
+    email: 'albright@murivest.com',
   },
   {
     id: '4',
@@ -86,13 +86,13 @@ const defaultMembers: TeamMember[] = [
   },
   {
     id: '5',
-    name: 'Sarah Wanjiku',
-    title: 'Head of Origination',
-    bio: 'MBA, INSEAD. Former investment banker with deep network Global commercial real estate markets.',
+    name: 'Susan Namikoye',
+    title: 'Associate Capital Analyst',
+    bio: 'A professional at Murivest Group Ltd, Bachelor of Social Work at Kibabii University. She holds a Certificate in Computer Applications with Distinction and brings experience in client relations, stakeholder communication, documentation and programme support through her involvement with the Kenya Red Cross Society. Her capabilities include information management, analytical documentation, research support and professional communication.',
     image: '/p2/profile-placeholder.svg',
     linkedin: '#',
-    email: 'sarah@murivest.com',
-  },
+    email: 'susan@murivest.com',
+},
 ];
 
 /* ─── COMPONENT CSS (self-contained, safe to duplicate) ───────── */

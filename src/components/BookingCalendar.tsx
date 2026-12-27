@@ -58,7 +58,7 @@ const EXPECTATIONS = [
   },
   {
     icon: MapPin,
-    title: 'Westlands or Video',
+    title: '4th Avenue Parklands, Diamond Plaza or Video',
     desc: 'In-person at our office or secure call',
   },
   {
