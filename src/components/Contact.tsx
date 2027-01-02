@@ -227,7 +227,7 @@ const Contact = ({ defaultCountry }: ContactProps) => {
                 <div>
                   <p className="mb-2 text-[12px] tracking-[0.15em] uppercase text-[#5A5A5A]">Nairobi Office</p>
                   <p className="tnr text-[14px] leading-[1.8] text-[#2C2C2C]">
-                    14th Floor, The Lofts<br />Riverside Drive, Parklands<br />Nairobi, Kenya
+                    4th Avenue Parklands, Diamond Plaza<br />Parklands<br />Nairobi, Kenya
                   </p>
                 </div>
               </div>

@@ -129,6 +129,17 @@ const research: ResearchEntry[] = [
       featured: false
     },
     {
+      id: 'kantaria-family-cleared-old-mutual-tower-2027',
+      title: 'Kantaria Family Cleared to Buy Old Mutual Tower in KES 5.6 Billion Deal',
+      excerpt: 'The Competition Authority of Kenya has unconditionally approved Zenithara Developments\' acquisition of Old Mutual Tower in Upper Hill for KES 5.6 billion, adding 322,169 square feet to the Kantaria family\'s Nairobi office portfolio.',
+      author: getAuthor('investment'),
+      image: '/research-images/kantaria-old-mutual-tower-2027.webp',
+      category: 'Institutional Transactions',
+      date: '2027-01-01',
+      readTime: '6 min read',
+      featured: false
+    },
+    {
       id: 'stamp-duty-commercial-property-rates-reliefs-2026',
       title: 'How the Stamp Duty on UK Commercial Property Rate Structures, Available Reliefs, and Strategic Calculation for 2026 Acquisitions can be avhieved',
       excerpt: 'Technical analysis of SDLT on UK commercial property, examining rate structures, calculation methodologies, TOGC reliefs, anti-avoidance provisions, and strategic structuring for legitimate tax efficiency.',

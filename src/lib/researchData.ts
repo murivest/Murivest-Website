@@ -442,6 +442,308 @@ export const researchData: Record<string, researchPostData> = {
 `
 },
 
+'kantaria-family-cleared-old-mutual-tower-2027': {
+  title: 'Kantaria Family Cleared to Buy Old Mutual Tower in KES 5.6 Billion Deal',
+  excerpt: 'The Competition Authority of Kenya has unconditionally approved Zenithara Developments\' acquisition of Old Mutual Tower in Upper Hill for KES 5.6 billion, adding 322,169 square feet to the Kantaria family\'s Nairobi office portfolio amid an oversupplied commercial market.',
+  author: getAuthor('investment'),
+  image: '/research-images/kantaria-old-mutual-tower-2027.webp',
+  category: 'Institutional Transactions',
+  date: '2027-01-01',
+  readTime: '6 min read',
+  featured: false,
+  content: `
+<article>
+  <h1>Kantaria Family Cleared to Buy Old Mutual Tower in KES 5.6 Billion Deal</h1>
+
+  <p class="author-date">By ${getAuthor('investment')} | 1 January 2027 | 6 min read</p>
+
+  <figure class="featured-image">
+    <img src="/research-images/kantaria-old-mutual-tower-2027.webp" alt="Old Mutual Tower in Upper Hill, Nairobi, subject of a KES 5.6 billion acquisition by Zenithara Developments">
+  </figure>
+
+  <p>
+    The Competition Authority of Kenya has unconditionally approved the sale of Old Mutual Tower in Upper Hill to a Kantaria family vehicle, in a deal Business Daily values at KES 5.6 billion.
+  </p>
+
+  <p>
+    The decision, published on 28 December 2026, clears Zenithara Developments Limited to buy the property and its rental business from Old Mutual Holdings Plc. The regulator found no threat to competition, jobs, small businesses or international competitiveness. The target has no direct employees because an independent manager and contractors run the building.
+  </p>
+
+  <p>
+    Old Mutual will remain a tenant. The tower also houses public institutions and financial firms and earns extra income from telecom operators using its rooftop and basement.
+  </p>
+
+  <h2>Who Is Buying</h2>
+
+  <p>
+    Zenithara was set up in Kenya for this purchase and is majority owned by Modways Limited, a property and hospitality company linked to the Kantarias. Dr Rasiklal Kantaria, who founded Prime Bank, and his son Amar, an executive director at the bank, hold minority stakes. The family traces its Kenyan business roots to 1896, and billionaire of Africa named Dr Kantaria Kenya's first dollar billionaire in December 2025.
+  </p>
+
+  <p>
+    The tower adds 322,169 sq ft to the 171,820 sq ft Modways controls at Capital Centre Mall on Mombasa Road, on Biashara Street and on Riverside Drive. The enlarged portfolio remains small against the city's 31.9 million sq ft of occupied offices in 2025.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Holding</th>
+        <th>Space (sq ft)</th>
+        <th>Share of occupied Nairobi offices</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Modways, before the deal</td>
+        <td>171,820</td>
+        <td>0.5%</td>
+      </tr>
+      <tr>
+        <td>Old Mutual Tower</td>
+        <td>322,169</td>
+        <td>1.0%</td>
+      </tr>
+      <tr>
+        <td>Combined</td>
+        <td>493,989</td>
+        <td>1.5%</td>
+      </tr>
+      <tr>
+        <td>All other landlords</td>
+        <td>31,406,011</td>
+        <td>98.5%</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    The deal crossed the KES 1 billion threshold for mandatory merger review. The authority assessed the market for rental office space in Nairobi and concluded that the buyer could not dominate pricing. Firms it cited as active in the market include Knight Frank Kenya, HassConsult, Pam Golding Properties, VAAL Real Estate and Dunhill Consulting.
+  </p>
+
+  <h2>What It Means for Old Mutual</h2>
+
+  <p>
+    The sale would turn a large, slow-earning asset into cash as the group's operating recovery gathers pace. Old Mutual reported a KES 882 million profit for the first half of 2026, more than its KES 856 million for all of 2025.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>KES, six months to June</th>
+        <th>2026</th>
+        <th>2025</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Profit after tax</td>
+        <td>882 million</td>
+        <td>5 million</td>
+      </tr>
+      <tr>
+        <td>Profit before tax</td>
+        <td>1.76 billion</td>
+        <td>380 million</td>
+      </tr>
+      <tr>
+        <td>Insurance service result</td>
+        <td>287 million</td>
+        <td>(303 million)</td>
+      </tr>
+      <tr>
+        <td>Net investment result</td>
+        <td>1.9 billion</td>
+        <td>1.7 billion</td>
+      </tr>
+      <tr>
+        <td>Commission, fees and other income</td>
+        <td>1.6 billion</td>
+        <td>1.2 billion</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    Debt is where the sale could matter most. The group has about KES 5.5 billion in external debt, and Chief Executive Arthur Oginga has said interest costs exceed its rental income. The gap between operating and pre-tax profit implies financing costs of about KES 500 million in the half.
+  </p>
+
+  <p>
+    The tower's reported value equals about 29 per cent of the KES 19.4 billion East African property portfolio marked for disposal. It is also about 7 per cent of group assets of KES 83.06 billion and 26 per cent of equity of KES 21.25 billion at June 2026.
+  </p>
+
+  <p>
+    Dividends are a separate hurdle. Retained losses stood at KES 7.06 billion at December 2025. Shareholders have approved using KES 4.67 billion of share premium to offset them, subject to High Court confirmation. Sale cash alone does not erase losses; only a gain above the tower's book value would add to earnings.
+  </p>
+
+  <p>
+    Old Mutual has not disclosed the price, book value, use of proceeds or new lease terms. Those will determine the effect on profit, since the group will give up rent from other tenants and start paying for its own space.
+  </p>
+
+  <h2>Nairobi's Office Market: Recovering, but Uneven</h2>
+
+  <p>
+    The Kantarias are buying into a firmer market where Upper Hill still trails. Cytonn's third-quarter 2026 review puts metropolitan office occupancy at 84.7 per cent, up from 82.4 per cent a year earlier. Average asking rent rose to KES 110 per sq ft a month from KES 105, and rental yield to 8.2 per cent from 7.8 per cent.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Q3 2026</th>
+        <th>Rent (KES per sq ft a month)</th>
+        <th>Occupancy</th>
+        <th>Rental yield</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Gigiri</td>
+        <td>140</td>
+        <td>82.2%</td>
+        <td>9.4%</td>
+      </tr>
+      <tr>
+        <td>Westlands</td>
+        <td>123</td>
+        <td>85.7%</td>
+        <td>8.8%</td>
+      </tr>
+      <tr>
+        <td>Upper Hill</td>
+        <td>109</td>
+        <td>79.5%</td>
+        <td>8.0%</td>
+      </tr>
+      <tr>
+        <td>Nairobi average</td>
+        <td>110</td>
+        <td>84.7%</td>
+        <td>8.2%</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    Cytonn still estimates an oversupply of about 3.4 million sq ft and rates the office outlook as neutral.
+  </p>
+
+  <p>
+    Knight Frank shows quality buildings pulling ahead. Its H1 2026 market update puts prime occupancy at 84.88 per cent in June, up from 81.58 per cent in December 2025, with rents flat at about US$1.20 per sq ft a month. Tenants still hold the stronger hand, winning rent-free periods and fit-out support, while older secondary space carries high vacancy. Khusoko has reported on this two-tier office market.
+  </p>
+
+  <p>
+    What the price implies. KES 5.6 billion works out to about KES 17,400 per sq ft, against Cytonn's Upper Hill average of KES 12,738. At the area's average rent and occupancy, 322,169 sq ft would earn about KES 335 million a year, a gross return near 6 per cent. This is a Khusoko estimate: it excludes parking, telecoms income and costs, and a prime tower may command above-average rent.
+  </p>
+
+  <p>
+    Land and retail. HassConsult's indices track land and housing, not office rents. Its land data, as cited in September, put an acre in Upper Hill at KES 568 million, the highest of any Nairobi suburb. Suburban land price growth then slowed to 0.7 per cent in Q3, even as suburban rents rose 2.7 per cent. For the buyer's Capital Centre, Cytonn data show Mombasa Road retail rents and yields slipping even as citywide retail improved.
+  </p>
+
+  <div class="cta-forest">
+    <a href="https://murivest.com/kenya/research" class="btn-forest">Explore Murivest Institutional Transactions Research</a>
+  </div>
+
+  <h2>Frequently Asked Questions</h2>
+
+  <h3>How much is the Old Mutual Tower deal worth?</h3>
+  <p>
+    Business Daily values the transaction at KES 5.6 billion. The Competition Authority of Kenya approved Zenithara Developments Limited's acquisition of the property and rental business from Old Mutual Holdings Plc.
+  </p>
+
+  <h3>Who is buying Old Mutual Tower?</h3>
+  <p>
+    Zenithara Developments Limited, a special purpose vehicle set up in Kenya for the purchase. It is majority owned by Modways Limited, with minority shareholders Dr Rasiklal Kantaria, founder of Prime Bank, and his son Amar Kantaria.
+  </p>
+
+  <h3>Will the deal affect competition in Nairobi's office market?</h3>
+  <p>
+    The Competition Authority found no threat to competition. Combining Modways' existing 171,820 sq ft with Old Mutual Tower's 322,169 sq ft gives the group about 1.54 per cent of Nairobi's 31.9 million sq ft of occupied office space, leaving competing landlords with 98.46 per cent of an oversupplied market.
+  </p>
+
+  <h3>Will Old Mutual remain in the tower?</h3>
+  <p>
+    Yes. Old Mutual will remain a tenant. The tower also houses public institutions and financial firms and earns extra income from telecom operators using its rooftop and basement.
+  </p>
+
+  <h3>What does the sale mean for Old Mutual?</h3>
+  <p>
+    The sale would turn a large, slow-earning asset into cash as the group's operating recovery gathers pace. Old Mutual has about KES 5.5 billion in external debt, and Chief Executive Arthur Oginga has said interest costs exceed its rental income. The group has not disclosed the price, book value, use of proceeds or new lease terms.
+  </p>
+
+  <div class="disclaimer">
+    <p><em>Disclaimer: This article is for informational purposes only and does not constitute investment advice. All real estate acquisition and allocation decisions should be made with independent professional guidance. Murivest Group Ltd is an independent real estate advisory firm. We do not act as a licensed investment advisor and do not offer regulated financial products or collective investment schemes. We do not pool capital from multiple investors. All advisory engagements are mandate-based, subject to formal documentation, comprehensive KYC/AML verification, and explicit scope definition. No investment decisions should be made based on information contained in our materials without independent verification, professional legal counsel, and comprehensive due diligence. Past outcomes do not guarantee future results. All investments carry inherent risks, including potential capital loss.</em></p>
+  </div>
+</article>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Kantaria Family Cleared to Buy Old Mutual Tower in KES 5.6 Billion Deal",
+  "description": "The Competition Authority of Kenya has unconditionally approved Zenithara Developments' acquisition of Old Mutual Tower in Upper Hill for KES 5.6 billion.",
+  "author": {
+    "@type": "Person",
+    "name": "${getAuthor('investment')}"
+  },
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "image": "/research-images/kantaria-old-mutual-tower-2027.webp",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://murivest.com/research/kantaria-family-cleared-old-mutual-tower-2027"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much is the Old Mutual Tower deal worth?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Business Daily values the transaction at KES 5.6 billion. The Competition Authority of Kenya approved Zenithara Developments Limited's acquisition of the property and rental business from Old Mutual Holdings Plc."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who is buying Old Mutual Tower?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Zenithara Developments Limited, a special purpose vehicle set up in Kenya for the purchase. It is majority owned by Modways Limited, with minority shareholders Dr Rasiklal Kantaria, founder of Prime Bank, and his son Amar Kantaria."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the deal affect competition in Nairobi's office market?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Competition Authority found no threat to competition. Combining Modways' existing 171,820 sq ft with Old Mutual Tower's 322,169 sq ft gives the group about 1.54 per cent of Nairobi's 31.9 million sq ft of occupied office space, leaving competing landlords with 98.46 per cent of an oversupplied market."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will Old Mutual remain in the tower?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Old Mutual will remain a tenant. The tower also houses public institutions and financial firms and earns extra income from telecom operators using its rooftop and basement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the sale mean for Old Mutual?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The sale would turn a large, slow-earning asset into cash as the group's operating recovery gathers pace. Old Mutual has about KES 5.5 billion in external debt, and Chief Executive Arthur Oginga has said interest costs exceed its rental income. The group has not disclosed the price, book value, use of proceeds or new lease terms."
+      }
+    }
+  ]
+}
+</script>
+`
+},
+
 'ally-awadh-waterfront-karen-mall-ksh7-5-billion': {
     title: 'Tanzanian Awadh: Tanzanian tycoon buys Waterfront Karen mall for KSh7.5bn',
     excerpt: 'Ally Awadh has acquired The Waterfront Karen for KSh 7.5 billion from the Muguku family, with a KSh 20 billion mixed-use master plan behind it. What the deal signals for East African cross-border capital.',

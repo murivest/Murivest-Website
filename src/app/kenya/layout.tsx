@@ -122,7 +122,7 @@ const kenyaOrganizationSchema = {
     addressCountry: 'KE',
     addressLocality: 'Nairobi',
     addressRegion: 'Nairobi County',
-    streetAddress: '14th Floor, The Lofts, Riverside Drive, Parklands',
+    streetAddress: '4th Avenue Parklands, Diamond Plaza',
     postalCode: '00100',
     postOfficeBoxNumber: '',
   },
@@ -184,7 +184,7 @@ const kenyaLocalBusinessSchema = {
     addressCountry: 'KE',
     addressLocality: 'Nairobi',
     addressRegion: 'Nairobi County',
-    streetAddress: '14th Floor, The Lofts, Riverside Drive, Parklands',
+    streetAddress: '4th Avenue Parklands, Diamond Plaza',
     postalCode: '00100',
   },
   geo: {
